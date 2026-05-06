@@ -192,3 +192,583 @@
     -\frac{1}{6}Q^{ij}_{(2)}\partial_i E_{\mathrm{ext}}^j(\bm0)+\cdots,
 \end{align*}
 这里假定源区附近没有外部电荷，使 $\nabla^2\phi_{\mathrm{ext}}=0$。第一项给总电荷在外势中的能量，第二项给偶极子在外电场中的能量，第三项说明四极矩耦合的不是均匀电场本身，而是电场梯度。
+
+\section{边值问题与唯一性定理}
+
+静电学中的基本求解问题可以统一写成：在某一区域 $\Omega$ 内给定电荷密度 $\rho$，求电势 $\phi$ 满足
+\eq{
+    \nabla^2\phi=-\frac{\rho}{\epsilon_0},\quad \bm E=-\grad\phi.
+}
+若 $\rho=0$，则退化为 Laplace 方程
+\eq{
+    \nabla^2\phi=0.
+}
+边界 $\partial\Omega$ 上的信息来自导体、介质界面、无穷远条件或外加电极。由于 Poisson 方程是二阶椭圆方程，一般只应在边界上给出一类合适的数据；若同时指定 $\phi$ 和法向导数，通常会过定。
+
+最常用的边界条件有三类。第一类是 Dirichlet 条件：
+\eq{
+    \phi|_{\partial\Omega}=f.
+}
+这表示边界电势已知，例如接地导体有 $f=0$，电极维持在给定电压时也属于此类。第二类是 Neumann 条件：
+\eq{
+    \partial_n\phi|_{\partial\Omega}=g,\quad
+    \partial_n\phi:=\grad\phi\vdot\bm n,
+}
+其中 $\bm n$ 是 $\Omega$ 的外法矢。由于 $E_n=-\partial_n\phi$，它等价于指定边界上的法向电场或面电荷。Neumann 问题必须满足相容条件
+\eq{
+    \oiint_{\partial\Omega}g\,\d S
+    =\iiint_\Omega\nabla^2\phi\,\d[3]x
+    =-\frac{1}{\epsilon_0}\iiint_\Omega\rho\,\d[3]x,
+}
+否则没有解；即使有解，$\phi$ 也只能确定到一个加法常数，因为电势零点本来任意。第三类是 Robin 条件：
+\eq{
+    a(\bm x)\phi+b(\bm x)\partial_n\phi=h(\bm x),
+}
+它在数学上把电势和法向场线性联系起来，在实际问题中可描述某些有效边界或界面模型。不同边界片上指定不同类型条件，称为混合边值问题。
+
+无穷远也应看成一种边界。对总电荷有限且孤立的体系，常取
+\eq{
+    \phi(\bm x)\to0,\quad r\to\infty.
+}
+若体系放在给定外场中，则无穷远条件不再是零，而应匹配外场电势。例如均匀外电场 $\bm E_0$ 对应
+\eq{
+    \phi(\bm x)\sim-\bm E_0\vdot\bm x,\quad r\to\infty.
+}
+这种条件决定了“哪一个解”代表所讨论的物理情形。
+
+导体给出最重要的静电边界条件。静电平衡时导体内部 $\bm E=\bm0$，因此每个连通导体内部电势为常数，导体表面也是等势面。若第 $a$ 个导体维持在电压 $V_a$，则
+\eq{
+    \phi|_{S_a}=V_a.
+}
+导体表面外侧的切向电场为零，法向电场由表面电荷密度决定。若 $\bm n_a$ 取为从导体指向外部空间的法矢，则
+\eq{
+    \sigma_a=\epsilon_0\bm E_{\mathrm{out}}\vdot\bm n_a
+    =-\epsilon_0\partial_{n_a}\phi_{\mathrm{out}}.
+}
+因此给定导体电势后，表面电荷通常不是先验给定的，而是解出来的。反过来，若导体是孤立的，常给定其总电荷
+\eq{
+    Q_a=\oiint_{S_a}\sigma_a\,\d S,
+}
+而导体电势 $V_a$ 成为待定常数。实际电容问题正是在这些电势和总电荷之间建立线性关系。
+
+唯一性定理保证了上述边值问题的物理解没有歧义。先考虑 Dirichlet 问题。设 $\phi_1,\phi_2$ 在 $\Omega$ 中满足同一个 Poisson 方程，并在边界上取同一个值。令
+\[
+    \psi=\phi_1-\phi_2.
+\]
+则
+\[
+    \nabla^2\psi=0,\quad \psi|_{\partial\Omega}=0.
+\]
+利用 Green 第一恒等式
+\eq{
+    \iiint_\Omega|\grad\psi|^2\,\d[3]x
+    =\oiint_{\partial\Omega}\psi\,\partial_n\psi\,\d S
+    -\iiint_\Omega\psi\nabla^2\psi\,\d[3]x,
+}
+右端两项都为零，故
+\[
+    \iiint_\Omega|\grad\psi|^2\,\d[3]x=0.
+\]
+于是 $\grad\psi=\bm0$，即 $\psi$ 是常数；再由边界上 $\psi=0$ 得 $\psi=0$。所以 Dirichlet 问题的解唯一。
+
+Neumann 问题类似。若 $\phi_1,\phi_2$ 满足同一个 Poisson 方程，并有相同的法向导数，则
+\[
+    \nabla^2\psi=0,\quad \partial_n\psi|_{\partial\Omega}=0.
+\]
+代入同一恒等式，边界项仍为零，得到 $\grad\psi=\bm0$。因此 $\psi$ 是常数。也就是说 Neumann 问题的解唯一到一个加法常数；这正是电势零点任意性的数学表述。若额外规定某点电势、平均电势
+\[
+    \iiint_\Omega\phi\,\d[3]x=0,
+\]
+或无穷远电势，就可把这个常数固定。
+
+混合边值问题的唯一性也由同一能量恒等式给出。若边界分成 Dirichlet 部分 $S_D$ 和 Neumann 部分 $S_N$，并在 $S_D$ 上给定 $\phi$、在 $S_N$ 上给定 $\partial_n\phi$，则两个解之差满足
+\[
+    \psi|_{S_D}=0,\quad \partial_n\psi|_{S_N}=0.
+\]
+于是 Green 恒等式中的边界项仍为零，$\psi$ 必为常数；只要 $S_D$ 非空，这个常数又必须为零。Robin 条件下，若两个解之差满足
+\[
+    a\psi+b\partial_n\psi=0,\quad a/b\geqslant0,
+\]
+则
+\[
+    \oiint_{\partial\Omega}\psi\partial_n\psi\,\d S
+    =-\oiint_{\partial\Omega}\frac{a}{b}\psi^2\,\d S\leqslant0.
+\]
+而左侧又等于 $\iiint_\Omega|\grad\psi|^2\,\d[3]x$，因此只能为零，解仍唯一。这里的 $a/b\geqslant0$ 是保证边界不向系统注入“负能量”的充分条件。
+
+还有一个常用等价观点是最大值原理。若 $\nabla^2\phi=0$，则 $\phi$ 在无电荷区域内部不能有严格的局部最大值或最小值，极值只能出现在边界上。否则若内部某点是最大值，直观上该点附近的平均值应低于中心值，但 Laplace 方程要求调和函数的中心值等于任意小球面上的平均值，矛盾。最大值原理说明：无电荷区域中的电势形状完全受边界控制；这也解释了为什么封闭导体腔若内部无电荷且边界为等势面，则腔内电势为常数，电场为零。
+
+唯一性定理的实用意义很大。它告诉我们，只要某个构造出来的函数满足 Poisson/Laplace 方程和正确边界条件，它就一定是物理解。因此镜像法、分离变量、Green 函数、数值解法虽然形式不同，但只要满足同一边值问题，得到的结果必然相同。也正因为如此，静电学的许多技巧不是在“猜一个可能的解”，而是在构造唯一解。
+
+从变分角度也可看出同一结构。对给定 Dirichlet 边界值，定义泛函
+\eq{
+    \mathcal F[\phi]=\iiint_\Omega\left(
+    \frac{\epsilon_0}{2}|\grad\phi|^2-\rho\phi
+    \right)\d[3]x.
+}
+在边界固定的变分 $\delta\phi|_{\partial\Omega}=0$ 下，
+\begin{align*}
+    \delta\mathcal F
+    &=\iiint_\Omega\left(\epsilon_0\grad\phi\vdot\grad\delta\phi-\rho\delta\phi\right)\d[3]x\\
+    &=-\iiint_\Omega(\epsilon_0\nabla^2\phi+\rho)\delta\phi\,\d[3]x.
+\end{align*}
+故驻点正是 Poisson 方程。又因为二阶变分为
+\[
+    \delta^2\mathcal F=\epsilon_0\iiint_\Omega|\grad\delta\phi|^2\,\d[3]x\geqslant0,
+\]
+Dirichlet 解也可理解为在给定边界电势下使静电能泛函取极小的电势分布。这种观点在连续介质、数值有限元方法和后续场论表述中都很有用。
+
+\section{Green 函数方法}
+
+Green 函数方法把边值问题转化为“点源响应”的叠加。先固定一个观测点 $\bm x\in\Omega$，把 Green 函数看作源点 $\bm x'$ 的函数，并约定
+\eq{
+    \nabla'^2G(\bm x,\bm x')=-\delta(\bm x-\bm x').
+}
+自由空间中的基本解为
+\eq{
+    G_0(\bm x,\bm x')=\frac{1}{4\pi|\bm x-\bm x'|},
+}
+因为
+\[
+    \nabla'^2\frac{1}{|\bm x-\bm x'|}=-4\pi\delta(\bm x-\bm x').
+\]
+所以 Green 函数可理解为单位点电荷（去掉 $1/\epsilon_0$ 因子后）在给定边界条件下产生的电势。
+
+核心公式来自 Green 第二恒等式。对任意足够光滑的函数 $u,v$，
+\eq{
+    \iiint_\Omega\left(u\nabla^2v-v\nabla^2u\right)\d[3]x'
+    =\oiint_{\partial\Omega}\left(u\partial_{n'}v-v\partial_{n'}u\right)\d S',
+}
+其中 $\partial_{n'}=\bm n'\vdot\grad'$，$\bm n'$ 是 $\Omega$ 的外法矢。令 $u=\phi(\bm x')$，$v=G(\bm x,\bm x')$，并用
+\[
+    \nabla'^2\phi(\bm x')=-\frac{\rho(\bm x')}{\epsilon_0},
+\]
+可得一般表示公式
+\eq{
+    \phi(\bm x)=\frac{1}{\epsilon_0}\iiint_\Omega G(\bm x,\bm x')\rho(\bm x')\,\d[3]x'
+    +\oiint_{\partial\Omega}\left[
+    G(\bm x,\bm x')\partial_{n'}\phi(\bm x')
+    -\phi(\bm x')\partial_{n'}G(\bm x,\bm x')
+    \right]\d S'.
+}
+第一项是体电荷的贡献，第二项是边界贡献。若取 $\Omega=\R^3$ 且孤立体系在无穷远处衰减，边界项消失，立即回到 Coulomb 积分
+\eq{
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}\iiint
+    \frac{\rho(\bm x')}{|\bm x-\bm x'|}\,\d[3]x'.
+}
+
+对有边界的问题，不能任意使用 $G_0$，而应把边界条件吸收到 Green 函数中。Dirichlet Green 函数定义为
+\eq{
+    \nabla'^2G_D(\bm x,\bm x')=-\delta(\bm x-\bm x'),\quad
+    G_D(\bm x,\bm x')|_{\bm x'\in\partial\Omega}=0.
+}
+若边界电势 $\phi|_{\partial\Omega}=f$ 已知，则一般表示公式化为
+\eq{
+    \phi(\bm x)=\frac{1}{\epsilon_0}\iiint_\Omega G_D(\bm x,\bm x')\rho(\bm x')\,\d[3]x'
+    -\oiint_{\partial\Omega} f(\bm x')\partial_{n'}G_D(\bm x,\bm x')\,\d S'.
+}
+此式只含已知的体电荷和边界电势，因而给出 Dirichlet 问题的解。物理上，$G_D$ 是单位点电荷放在 $\bm x$ 处，同时让边界保持接地所产生的势；为了满足接地边界，$G_D$ 往往可看成真实点源和一组“像源”的叠加。
+
+Neumann 问题稍微微妙，因为电势只确定到常数。若边界法向导数 $g=\partial_n\phi$ 已知，可取满足
+\eq{
+    \nabla'^2G_N(\bm x,\bm x')=-\delta(\bm x-\bm x')+\frac{1}{|\Omega|},\quad
+    \partial_{n'}G_N(\bm x,\bm x')|_{\partial\Omega}=0
+}
+的 Neumann Green 函数，其中 $|\Omega|$ 是区域体积。这里多出的 $1/|\Omega|$ 是为了满足相容性：
+\[
+    \iiint_\Omega\nabla'^2G_N\,\d[3]x'=0
+    =\oiint_{\partial\Omega}\partial_{n'}G_N\,\d S'.
+\]
+代入 Green 恒等式可得
+\eq{
+    \phi(\bm x)=\langle\phi\rangle
+    +\frac{1}{\epsilon_0}\iiint_\Omega G_N(\bm x,\bm x')\rho(\bm x')\,\d[3]x'
+    +\oiint_{\partial\Omega}G_N(\bm x,\bm x')g(\bm x')\,\d S',
+}
+其中
+\[
+    \langle\phi\rangle=\frac{1}{|\Omega|}\iiint_\Omega\phi(\bm x')\,\d[3]x'
+\]
+是任意选定的电势零点。若规定 $\langle\phi\rangle=0$，Neumann 解就被唯一确定。边界数据仍必须满足
+\[
+    \oiint_{\partial\Omega}g\,\d S=-\frac{1}{\epsilon_0}\iiint_\Omega\rho\,\d[3]x.
+\]
+
+Green 函数还具有对称性。在 Dirichlet 问题中，令 $G_D(\bm x,\bm y)$ 和 $G_D(\bm z,\bm y)$ 分别作为 Green 第二恒等式中的两个函数，并注意它们在边界上都为零，可得
+\eq{
+    G_D(\bm x,\bm z)=G_D(\bm z,\bm x).
+}
+Neumann Green 函数在固定相同规范后也有类似对称性。这个对称性是静电互易性的数学表达：在同一边界条件下，点源放在 $\bm x$ 对 $\bm z$ 处产生的响应，等于点源放在 $\bm z$ 对 $\bm x$ 处产生的响应。
+
+为了更清楚地看出 Green 函数的构造，考虑接地无限平面 $z=0$ 上方半空间 $\Omega=\{z>0\}$ 的 Dirichlet 问题。设
+\[
+    \bm x=(X,Y,Z),\quad \bar{\bm x}=(X,Y,-Z).
+\]
+取
+\eq{
+    G_D(\bm x,\bm x')=
+    \frac{1}{4\pi|\bm x-\bm x'|}
+    -\frac{1}{4\pi|\bar{\bm x}-\bm x'|}.
+}
+当 $\bm x'$ 位于平面 $z'=0$ 上时，两项距离相等，故 $G_D=0$。这就是镜像法：接地点平面可由一个符号相反的像电荷来实现。若边界也接地，$f=0$，则半空间中的电势只需积分体电荷与该 Green 函数：
+\[
+    \phi(\bm x)=\frac{1}{\epsilon_0}\iiint_{z'>0}G_D(\bm x,\bm x')\rho(\bm x')\,\d[3]x'.
+\]
+若只有一个点电荷 $q$ 位于 $\bm a=(0,0,a)$，便得到
+\[
+    \phi(\bm x)=\frac{q}{4\pi\epsilon_0}\left(
+    \frac{1}{|\bm x-\bm a|}-\frac{1}{|\bm x-\bar{\bm a}|}
+    \right),
+\]
+其中 $\bar{\bm a}=(0,0,-a)$。由唯一性定理，这个由像电荷构造出的函数就是原边值问题的真实解。
+
+Dirichlet Green 函数还能直接给出接地边界上的感应面电荷。若体内有电荷而边界接地，则
+\[
+    \phi(\bm x)=\frac{1}{\epsilon_0}\iiint_\Omega G_D(\bm x,\bm x')\rho(\bm x')\,\d[3]x'.
+\]
+边界上的表面电荷密度为
+\[
+    \sigma(\bm y)=-\epsilon_0\partial_n\phi(\bm y)
+    =-\iiint_\Omega \partial_nG_D(\bm y,\bm x')\rho(\bm x')\,\d[3]x',
+    \quad \bm y\in\partial\Omega,
+\]
+其中 $\bm n$ 从求解区域指向导体内部或外部时符号需按前一节的法矢约定统一。这个公式说明 Green 函数不仅给电势，也包含边界上感应电荷如何响应体电荷的信息。
+
+实际使用 Green 函数方法时，步骤通常是：先确定区域和边界条件；再选择或构造相应的 $G_D$、$G_N$ 或混合边界 Green 函数；最后代入体源和边界数据。若边界几何简单，可用镜像法、分离变量或 Fourier 变换显式构造 Green 函数；若几何复杂，Green 函数的边界积分形式会转化为边界元方法等数值方案。其核心优势在于把求解微分方程的问题，系统地化为一个积分核的构造问题。
+
+\section{镜像法}
+
+\textbf{镜像法}(method of images)是构造 Dirichlet Green 函数的一种技巧。其基本想法是：在求解区域 $\Omega$ 外放置若干虚构电荷，使真实电荷和虚构电荷共同产生的电势在边界 $\partial\Omega$ 上满足给定条件。由于虚构电荷全在求解区域外，区域内的 Poisson 方程仍只含真实电荷；又由于边界条件正确，唯一性定理保证此构造就是原问题的真实解。
+
+最典型的情形是接地导体边界。设导体表面为 $S$，求解区域在导体外部。若构造出
+\[
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}\sum_a\frac{q_a}{|\bm x-\bm x_a|}
+    +\frac{1}{4\pi\epsilon_0}\sum_b\frac{q'_b}{|\bm x-\bm x'_b|}
+\]
+满足
+\[
+    \phi|_S=0,
+\]
+其中 $q_a,\bm x_a$ 是真实电荷，$q'_b,\bm x'_b$ 是位于导体内部或求解区域外的像电荷，则此 $\phi$ 在导体外部就是正确解。像电荷不是物理上真实存在的电荷，而是导体表面感应电荷对外部区域产生的等效表示。
+
+先考虑接地无限导体平面 $z=0$，真实点电荷 $q$ 位于 $\bm a=(0,0,a)$，$a>0$。在镜像点 $\bar{\bm a}=(0,0,-a)$ 放置像电荷 $-q$，则上半空间 $z>0$ 中
+\eq{
+    \phi(\bm x)=\frac{q}{4\pi\epsilon_0}\left(
+    \frac{1}{|\bm x-\bm a|}-\frac{1}{|\bm x-\bar{\bm a}|}
+    \right).
+}
+在平面上 $|\bm x-\bm a|=|\bm x-\bar{\bm a}|$，故 $\phi=0$。这同时给出了接地平面的 Dirichlet Green 函数。平面上的感应面电荷密度由
+\[
+    \sigma=\epsilon_0\bm E\vdot\bm n_{\mathrm{cond}}
+\]
+给出，其中 $\bm n_{\mathrm{cond}}$ 从导体指向上半空间，即 $\bm k$。令平面上到原点的距离为 $s=\sqrt{x^2+y^2}$，直接求法向场得
+\eq{
+    \sigma(s)=-\frac{qa}{2\pi(s^2+a^2)^{3/2}}.
+}
+总感应电荷为
+\[
+    \int_0^\infty \sigma(s)\,2\pi s\,\d s=-q.
+\]
+这和接地平面可从地线吸收或放出电荷相一致。
+
+外部点电荷受到的力可直接由像电荷给出，因为在电荷所在位置，导体感应电荷产生的场等于像电荷产生的场。因此
+\eq{
+    \bm F=-\frac{q^2}{16\pi\epsilon_0a^2}\bm k.
+}
+能量则要小心：不能简单取真实电荷和像电荷的 Coulomb 相互作用能，因为像电荷只是感应电荷的等效表示。正确结果为
+\eq{
+    U=\frac{1}{2}q\,\phi_{\mathrm{image}}(\bm a)
+    =-\frac{q^2}{16\pi\epsilon_0a}.
+}
+因子 $1/2$ 的来源与自能公式中的因子相同：导体表面感应电荷是随真实电荷逐步建立起来的，不能把最终像电荷当作一开始就固定存在的外部电荷。
+
+第二个重要例子是接地导体球。设半径为 $R$ 的球接地，球心在原点，真实点电荷 $q$ 位于
+\[
+    \bm a=a\bm k,\quad a>R.
+\]
+在球内同一直线上放置像电荷
+\eq{
+    q'=-\frac{R}{a}q,\quad
+    \bm b=\frac{R^2}{a}\bm k.
+}
+则球外电势为
+\eq{
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}\left(
+    \frac{q}{|\bm x-\bm a|}
+    +\frac{q'}{|\bm x-\bm b|}
+    \right),\quad |\bm x|>R.
+}
+在球面 $|\bm x|=R$ 上有
+\[
+    |\bm x-\bm b|=\frac{R}{a}|\bm x-\bm a|,
+\]
+因此两项正好相消，$\phi=0$。球面感应总电荷等于像电荷总量，
+\[
+    Q_{\mathrm{ind}}=q'=-\frac{R}{a}q.
+\]
+点电荷受到的力等于像电荷对它的 Coulomb 力：
+\eq{
+    \bm F=-\frac{q^2Ra}{4\pi\epsilon_0(a^2-R^2)^2}\bm k.
+}
+相应的静电能为
+\eq{
+    U=\frac{1}{2}q\,\phi_{\mathrm{image}}(\bm a)
+    =-\frac{q^2R}{8\pi\epsilon_0(a^2-R^2)}.
+}
+
+若球不是接地，而是孤立且总电荷为 $Q_s$，还需在球心添加一个像电荷
+\eq{
+    q_0=Q_s-q'=Q_s+\frac{R}{a}q.
+}
+球心像电荷在球面上只产生常数电势，不破坏球面等势性，同时把导体总电荷调为 $Q_s$。特别地，若孤立球原本中性，则
+\[
+    q_0=\frac{R}{a}q.
+\]
+这说明“接地”和“孤立中性”不是同一个问题：接地球的总感应电荷可不为零，而孤立中性球必须通过额外的球心像电荷保证总感应电荷为零。
+
+镜像法也适用于二维柱对称问题。考虑半径 $R$ 的接地无限导体圆柱，真实无限长线电荷密度为 $\lambda$，平行于圆柱轴，位于距轴 $a>R$ 处，记其横向位置为 $\bm a=a\bm e_a$。二维中线电荷电势与对数有关。若在
+\[
+    \bm b=b\bm e_a,\quad b=\frac{R^2}{a}
+\]
+处放置像线电荷 $-\lambda$，则圆柱外可取
+\eq{
+    \phi(\bm x)=\frac{\lambda}{2\pi\epsilon_0}
+    \ln\frac{a|\bm x-\bm b|}{R|\bm x-\bm a|}.
+}
+当 $|\bm x|=R$ 时，几何关系给出 $|\bm x-\bm b|/|\bm x-\bm a|=R/a$，故 $\phi=0$。每单位长度上真实线电荷受到的吸引力为
+\eq{
+    \frac{\bm F}{L}=-\frac{\lambda^2}{2\pi\epsilon_0(a-b)}\,\bm e_a,
+}
+其中 $\bm e_a$ 是从圆柱轴指向真实线电荷的单位矢量。负号表示力指向圆柱。
+
+多个接地平面也常可用镜像法处理。例如两个互相垂直的接地平面 $x=0,y=0$ 围出第一象限，点电荷 $q$ 位于 $(a,b)$。为使两个平面上电势都为零，需要放置三个像电荷：
+\[
+    -q\text{ 于 }(-a,b),\quad -q\text{ 于 }(a,-b),\quad
+    +q\text{ 于 }(-a,-b).
+\]
+若两平面夹角为 $\pi/n$，反复镜像会在有限次后闭合，得到有限组像电荷；若夹角不是这种特殊角度，通常需要无限组像电荷，或改用分离变量。
+
+镜像法的计算步骤可以概括为：
+首先根据边界几何猜测像电荷的位置和大小；
+其次验证像电荷全在求解区域外，因而不改变区域内的真实源；
+再次验证边界电势满足要求；
+最后用唯一性定理宣布构造完成。它的优势是直观而高效，能把复杂的感应电荷分布替换成少数点源或线源；局限也很明显：只有高度对称的边界才允许简单的有限像源构造。一般几何下，镜像法不再可行，Green 函数、分离变量或数值方法才是系统工具。
+
+\section{分离变量法}
+
+\textbf{分离变量法}适用于边界几何和坐标面相适配的问题。其基本思想是把 Laplace 或 Poisson 方程中的空间依赖写成若干一维函数的乘积，例如
+\[
+    \phi(q^1,q^2,q^3)=Q_1(q^1)Q_2(q^2)Q_3(q^3),
+\]
+代回方程后把偏微分方程分解成若干常微分方程。边界条件进一步把允许的分离常数离散化，得到一组正交本征函数。最后利用线性叠加和 Fourier 展开匹配边界数据。
+
+对 Poisson 方程，常先求一个特解 $\phi_p$，使
+\[
+    \nabla^2\phi_p=-\frac{\rho}{\epsilon_0},
+\]
+再令 $\phi=\phi_p+\phi_h$，其中 $\phi_h$ 满足 Laplace 方程并负责修正边界条件。另一种更系统的方式是直接作本征函数展开。若在区域 $\Omega$ 中有一组满足同类齐次边界条件的本征函数
+\[
+    -\nabla^2u_n=\lambda_nu_n,\quad
+    \iiint_\Omega u_n^*(\bm x)u_m(\bm x)\,\d[3]x=\delta_{nm},
+\]
+且 Dirichlet 边界上 $u_n=0$，则对零边界的 Poisson 问题可写
+\[
+    \rho(\bm x)=\sum_n\rho_nu_n(\bm x),\quad
+    \rho_n=\iiint_\Omega u_n^*(\bm x)\rho(\bm x)\,\d[3]x,
+\]
+从而
+\eq{
+    \phi(\bm x)=\frac{1}{\epsilon_0}\sum_n\frac{\rho_n}{\lambda_n}u_n(\bm x).
+}
+这同时给出 Dirichlet Green 函数的本征展开
+\eq{
+    G_D(\bm x,\bm x')=\sum_n\frac{u_n(\bm x)u_n^*(\bm x')}{\lambda_n}.
+}
+所以分离变量法和 Green 函数方法不是两套无关技巧：前者常是在高对称坐标中显式构造后者。
+
+\subsection{直角坐标}
+
+在直角坐标中
+\[
+    \nabla^2\phi=\pdv[2]{\phi}{x}+\pdv[2]{\phi}{y}+\pdv[2]{\phi}{z}.
+\]
+若取 $\phi=X(x)Y(y)Z(z)$，则
+\[
+    \frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}=0.
+\]
+每一项只依赖一个变量，因此必须分别等于常数。分离常数的符号由边界条件决定：有界区间上常出现正弦、余弦；半无限方向上常出现指数衰减；有限方向上也可出现双曲函数。
+
+一个标准例子是二维矩形
+\[
+    0<x<a,\quad 0<y<b
+\]
+内的 Laplace 方程，边界为
+\[
+    \phi(0,y)=\phi(a,y)=\phi(x,0)=0,\quad \phi(x,b)=f(x).
+\]
+令 $\phi=X(x)Y(y)$。由于 $x=0,a$ 上电势为零，取
+\[
+    X_n(x)=\sin\frac{n\pi x}{a},\quad n=1,2,\ldots.
+\]
+相应的 $Y$ 方程为
+\[
+    Y_n''-\left(\frac{n\pi}{a}\right)^2Y_n=0.
+\]
+再由 $y=0$ 上电势为零取 $Y_n(y)=\sinh(n\pi y/a)$。于是解为
+\eq{
+    \phi(x,y)=\sum_{n=1}^{\infty}A_n
+    \frac{\sinh(n\pi y/a)}{\sinh(n\pi b/a)}
+    \sin\frac{n\pi x}{a}.
+}
+在 $y=b$ 上匹配 $f(x)$，得到 Fourier 正弦级数系数
+\eq{
+    A_n=\frac{2}{a}\int_0^a f(x)\sin\frac{n\pi x}{a}\,\d x.
+}
+若四条边都有非零边界值，可用线性叠加：把问题分解成四个子问题，每个子问题只保留一条边非零，分别求解后相加。
+
+若矩形内还有体电荷，则可用双重正弦展开。对零 Dirichlet 边界的二维 Poisson 问题，
+\[
+    \rho(x,y)=\sum_{m,n}\rho_{mn}\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b},
+\]
+其中
+\[
+    \rho_{mn}=\frac{4}{ab}\int_0^a\int_0^b
+    \rho(x,y)\sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}\,\d y\,\d x.
+\]
+则
+\eq{
+    \phi(x,y)=\frac{1}{\epsilon_0}\sum_{m,n}
+    \frac{\rho_{mn}}{(m\pi/a)^2+(n\pi/b)^2}
+    \sin\frac{m\pi x}{a}\sin\frac{n\pi y}{b}.
+}
+三维盒子中的公式完全类似，只是多一个正弦因子和一个本征值项。
+
+\subsection{球坐标}
+
+球坐标适合球面边界、孤立局域源的远场和中心对称问题。Laplace 算符为
+\[
+    \nabla^2\phi=\frac{1}{r^2}\pdv{}{r}\left(r^2\pdv{\phi}{r}\right)
+    +\frac{1}{r^2\sin\theta}\pdv{}{\theta}\left(\sin\theta\pdv{\phi}{\theta}\right)
+    +\frac{1}{r^2\sin^2\theta}\pdv[2]{\phi}{\varphi}.
+\]
+分离变量 $\phi=R(r)Y(\theta,\varphi)$ 后，角向方程的本征函数是球谐函数 $Y_{\ell m}(\theta,\varphi)$，径向方程给出 $r^\ell$ 和 $r^{-\ell-1}$。因此无源区域中的一般解为
+\eq{
+    \phi(r,\theta,\varphi)=\sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell}
+    \left(A_{\ell m}r^\ell+B_{\ell m}r^{-\ell-1}\right)Y_{\ell m}(\theta,\varphi).
+}
+在包含原点且要求有限的区域内必须舍去 $r^{-\ell-1}$；在无穷远要求衰减的外部区域内必须舍去 $r^\ell$ 中除外加场所需的项。
+
+若问题轴对称，即与 $\varphi$ 无关，则只剩 Legendre 多项式：
+\eq{
+    \phi(r,\theta)=\sum_{\ell=0}^{\infty}
+    \left(A_\ell r^\ell+B_\ell r^{-\ell-1}\right)P_\ell(\cos\theta).
+}
+设半径为 $R$ 的球面上给定电势 $f(\theta)$，球内无电荷且电势有限。把边界函数展开为
+\[
+    f(\theta)=\sum_{\ell=0}^\infty f_\ell P_\ell(\cos\theta),\quad
+    f_\ell=\frac{2\ell+1}{2}\int_{-1}^{1}f(\mu)P_\ell(\mu)\,\d\mu,
+\]
+则球内解为
+\eq{
+    \phi_{\mathrm{in}}(r,\theta)=\sum_{\ell=0}^\infty
+    f_\ell\left(\frac{r}{R}\right)^\ell P_\ell(\cos\theta).
+}
+若求球外无电荷且无穷远电势为零的解，则
+\eq{
+    \phi_{\mathrm{out}}(r,\theta)=\sum_{\ell=0}^\infty
+    f_\ell\left(\frac{R}{r}\right)^{\ell+1}P_\ell(\cos\theta).
+}
+
+一个重要例子是接地导体球放在均匀外电场 $\bm E_0=E_0\bm k$ 中。无穷远处
+\[
+    \phi\sim -E_0r\cos\theta.
+\]
+球外轴对称解只需保留 $\ell=1$ 项：
+\[
+    \phi(r,\theta)=\left(-E_0r+\frac{B_1}{r^2}\right)\cos\theta.
+\]
+接地边界 $\phi(R,\theta)=0$ 给出 $B_1=E_0R^3$，所以
+\eq{
+    \phi(r,\theta)=-E_0\left(r-\frac{R^3}{r^2}\right)\cos\theta,\quad r>R.
+}
+球面感应电荷密度为
+\eq{
+    \sigma(\theta)=\epsilon_0E_r(R,\theta)=3\epsilon_0E_0\cos\theta.
+}
+这和镜像法不同：外加均匀场不是单个点电荷源，分离变量法反而更直接。
+
+球谐展开也给出多极展开的自然语言。外部无源且无穷远衰减的解为
+\[
+    \phi_{\mathrm{out}}=\sum_{\ell m}B_{\ell m}r^{-\ell-1}Y_{\ell m}.
+\]
+其中 $\ell=0,1,2,\ldots$ 正是单极、偶极、四极等多极阶数。前一节的张量多极矩就是球谐系数 $B_{\ell m}$ 的笛卡尔张量版本。
+
+\subsection{柱坐标}
+
+柱坐标适合圆柱、电缆、长直导体和二维截面问题。Laplace 算符为
+\[
+    \nabla^2\phi=\frac{1}{s}\pdv{}{s}\left(s\pdv{\phi}{s}\right)
+    +\frac{1}{s^2}\pdv[2]{\phi}{\varphi}
+    +\pdv[2]{\phi}{z}.
+\]
+若问题与 $z$ 无关，则二维 Laplace 方程的分离解为
+\eq{
+    \phi(s,\varphi)=A_0+B_0\ln s
+    +\sum_{m=1}^{\infty}\left[
+    (A_m s^m+B_m s^{-m})\cos m\varphi
+    +(C_m s^m+D_m s^{-m})\sin m\varphi
+    \right].
+}
+在包含轴线且要求有限的区域内，必须舍去 $\ln s$ 和 $s^{-m}$；在外部区域中，若要求无穷远衰减，则通常保留 $s^{-m}$，并按外加场情况决定是否保留增长项。
+
+例如半径为 $R$ 的圆柱内部无电荷，圆柱表面给定电势 $f(\varphi)$。展开
+\[
+    f(\varphi)=\frac{a_0}{2}+\sum_{m=1}^\infty(a_m\cos m\varphi+b_m\sin m\varphi),
+\]
+其中
+\[
+    a_m=\frac{1}{\pi}\int_0^{2\pi}f(\varphi)\cos m\varphi\,\d\varphi,\quad
+    b_m=\frac{1}{\pi}\int_0^{2\pi}f(\varphi)\sin m\varphi\,\d\varphi.
+\]
+则圆柱内解为
+\eq{
+    \phi_{\mathrm{in}}(s,\varphi)=\frac{a_0}{2}
+    +\sum_{m=1}^\infty\left(\frac{s}{R}\right)^m
+    (a_m\cos m\varphi+b_m\sin m\varphi).
+}
+圆柱外若无穷远电势为零，则
+\eq{
+    \phi_{\mathrm{out}}(s,\varphi)=
+    \sum_{m=1}^\infty\left(\frac{R}{s}\right)^m
+    (a_m\cos m\varphi+b_m\sin m\varphi),
+}
+其中常数项必须按无穷远电势另行处理。
+
+另一个经典例子是接地导体圆柱置于横向均匀外电场 $\bm E_0=E_0\bm i$ 中。无穷远处
+\[
+    \phi\sim -E_0s\cos\varphi.
+\]
+外部解只需 $m=1$：
+\[
+    \phi(s,\varphi)=\left(-E_0s+\frac{B_1}{s}\right)\cos\varphi.
+\]
+由 $\phi(R,\varphi)=0$ 得 $B_1=E_0R^2$，故
+\eq{
+    \phi(s,\varphi)=-E_0\left(s-\frac{R^2}{s}\right)\cos\varphi,\quad s>R.
+}
+表面电荷密度为
+\eq{
+    \sigma(\varphi)=\epsilon_0E_s(R,\varphi)=2\epsilon_0E_0\cos\varphi.
+}
+
+若问题有 $z$ 依赖，可取
+\[
+    \phi=R(s)\Phi(\varphi)Z(z),\quad \Phi=\e^{\i m\varphi}.
+\]
+当 $Z''=-k^2Z$ 时，径向方程为
+\[
+    R''+\frac{1}{s}R'-\left(\frac{m^2}{s^2}+k^2\right)R=0,
+\]
+其解是修正 Bessel 函数 $I_m(ks),K_m(ks)$。因此圆柱边界上同时含有角向和轴向变化的数据时，解通常写成 Fourier-Bessel 展开。选择 $I_m$ 还是 $K_m$ 取决于区域是否包含轴线以及无穷远是否要求衰减。
+
+分离变量法的实际流程可以概括为：选择贴合边界的坐标系；写出 Laplace/Poisson 方程；令解为乘积形式并引入分离常数；用边界条件选出正交本征函数；把给定边界值或源项展开到这组本征函数上；最后由唯一性定理确认所得级数就是所求解。它的局限在于坐标曲面必须足够简单；但在可分离几何中，它给出的级数解往往比镜像法更系统，也比一般 Green 函数积分更适合实际计算。

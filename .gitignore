@@ -1,0 +1,13 @@
+.DS_Store
+**/.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+main.pdf
+*.fls
+*.xdv
+*.fdb_latexmk
+*.synctex.gz
