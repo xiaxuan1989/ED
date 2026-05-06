@@ -1,0 +1,1090 @@
+\chapter{Maxwell 方程与相对论}
+
+\section{引子}
+
+至 18 世纪末，人们已发现若干电磁现象，但还不知晓其间之联系：\textbf{磁}(magnetism)由希腊语“来自 Magnesia 之石”转意而来；\textbf{静电}(electrostatic)由琥珀与毛皮摩擦产生，\textbf{电}(electricity)由 Gilbert 取自于希腊语的琥珀($\eta\lambda\epsilon\kappa\tau\rho\iota\nu o \zeta$)；\textbf{Galvani 状态}或\textbf{生物电}，也即 galvanize(激励)的词源；最后，\textbf{光}现象还未与电磁相联系。进入 19 世纪后，人们对电磁学的认识实质上并非一蹴而就\footnote{以下关于电磁学的某些评述所提及的故事可在论文 \cite{Chalmers}、\cite{Siegel} 和 \cite{Roche} 中找到。}：
+
+\textbf{1800 年}\quad Volta 通过研究\textbf{电池}来演示 Galvani 状态与静电的联系。
+
+\textbf{1820 年}\quad Ørsted 发现电流对磁体会产生作用力。
+
+\textbf{1822 年}\quad 根据 Thomas Young(1804) 和 Fresnel(1816) 的工作，Ampère 提出光在一种弹性介质中以横波的形式传播，或者说此介质本身就是“光介质”，称为\textbf{发光以太}(luminiferous ether)。有人猜测发光以太的组分有“电流体”。
+
+\textbf{1831 年}\quad Faraday 发现运动磁体可在导体中感应出电流。
+
+\textbf{1846 年}\quad Faraday 提出光是磁感线的振动。
+
+\textbf{1863 年}\quad 经过 Faraday、Kelvin 男爵等许多科学家的大量工作，Maxwell 第一次揭示了电场和磁场之间充分的对偶性，来统一处理电学和磁学，发表了描述电磁场动力学的定量理论。
+这个统一事业是漫长而艰苦的。现在回顾起来，似乎各种古怪概念阻碍了人们对电磁学的理解，如“电流体”“磁涡旋”等等，再到 20 世纪乃至当代，部分名词仍残存于现代术语库里，比如“磁通量”“力线”“电位移”等 Maxwell 所贡献的。故有时称“Maxwell 理论”是强调这种古早概念所堆积的“纯粹力学”解释，但 Maxwell 其实也没能找到完整的力学描述。现代观点反而选择将场放到更基础的地位去。
+
+在此方面，Maxwell 留给我们的遗产不是他的那套说辞，而是他所推导出的一组方程，更准确地说，是经由 Heaviside 用矢量微积分的语言重新书写的当今我们所熟悉的版本：取 Descartes 坐标系，电荷密度 $\rho$、电流密度 $\bm J$ 激发的电磁场 $\bm E,\bm B$ 满足
+\begin{align}
+    \div\bm E &= \frac{\rho}{\epsilon_0},\quad \curl\bm E = -\pdv{\bm B}{t},\\
+    \div\bm B &= 0,\quad \curl\bm B = \mu_0\bm J + \mu_0\epsilon_0\pdv{\bm E}{t}.
+\end{align}
+其中符号 $\grad$ 可以看作矢量 $\pdv{x}\bm i+\pdv{y}\bm j+\pdv{z}\bm k$，$\bm i,\bm j,\bm k$ 是坐标系的单位矢量，$\curl,\div$ 分别称为旋度、散度。
+Maxwell 本人在其 1865 年的论文《电磁场的动力理论》中的符号习惯已与今日大相径庭，且写下的是不协调的方程表述，而协调形式迟至其著作《电磁通论》(1873)才出现，参见 \cite{Chalmers}。尽管我们抛弃了“Maxwell 理论”中的许多概念，但在命名上，我们仍普遍承认其贡献而称上述方程为 Maxwell 方程组。这和谐一致的偏微分方程组，以超乎寻常的精度描述了真实的电磁场行为，广泛适用于低频变化及无介质（称为\textbf{真空}）情形。Maxwell 方程组连同相应的边界条件就确定了源所激发的电磁场，再配合 Lorentz 力定律
+\eq{
+    m\ddot{\bm x}=q(\bm E+\bm v\cross\bm B),
+}
+其中 $\bm v$ 是电荷的速度，
+就完整描述了电荷、电磁场的经典电磁系统的动力学及已知相互作用的整个领域。它可以导出静电学和静磁学熟知的各种预言，亦乃至动态变化。从光通过星系磁场的行为，到电机和实验室的日常应用，再到个别电子间交换光子，这套方程证实了几乎不可想像的各种各样的物理过程。
+
+国际制下电荷单位用 Coulomb 量度，磁场用 Tesla，电场用 Volt/m。对于这些单位可有如下概念：通过电炉的电流是 $5 \sim 10\,\mathrm{C}/\mathrm{s}$；地球磁场约是 $4 \times 10^{-5}$ T；一根磁棒的磁场大约 $1$ T；Oxford 的 Clarendon 实验室三楼大约有 $50$ T 的磁场；中子星表面磁场约是 $10^{8}$ T。
+
+\section{实验定律}
+\subsection{静电场}
+
+Coulomb 最早提出电学的如下定量定律。
+取正交坐标系，位于位置 $\{\bm x_i\}$ 的若干点电荷 $\{Q_i\}$ 所激发的静电场为
+\eq{\bm E(\bm x) = \frac{\bm F}{q} = \sum_i \frac{Q_i}{4\pi\epsilon_0}\frac{\bm x-\bm x_i}{|\bm x-\bm x_i|^3},}
+$q$ 为测试电荷的足够小的电量。有时也记 $\bm r=\bm x-\bm x'$，$\bm x'$ 为点电荷位置。
+由于 $\grad(1/|\bm r|) = -\bm r/|\bm r|^3$，则 $\curl(\bm r/|\bm r|^3) = \bm 0$，得\textbf{环路定律}（线元有时也写为 $\d\bm\ell=\d\bm r=\d\bm x$）
+\[\curl\bm E=\bm 0\iff \oint_{\partial \Omega}\bm E\vdot\d\bm x \xlongequal{\text{Stokes 定理}} \iint_\Omega \curl\bm E\vdot\d\bm S=0,\]
+也即说明静电场是保守场。等价性是因为对任意 $\Omega$ 成立。
+“$\partial$”在这里表示取区域的\textbf{边界}。曲面 $\Omega$ 的面元为 $\d\bm S=\bm n\,\d S$，$\bm n$ 为\textbf{单位法矢场}，简称\textbf{法矢}。
+故对静电场可定义\textbf{静电势} $\phi$ 满足 $\bm E=-\grad\phi$。
+取无穷远为零势，则可以有
+\eq{
+    \phi=\frac{1}{4\pi\epsilon_0}\sum_i \frac{Q_i}{|\bm x-\bm x_i|}.
+}
+
+曲面 $A$ 上的\textbf{电通量}定义为 $\oiint_{A} \bm E\vdot\d\bm S$。
+    有界体积可以产生闭合的曲面 $A$。
+我们先讨论单一点电荷 $Q$ 的所谓\textbf{Gauss 定律}：其所激发的静电场的电通量总满足
+\[\oiint_{A} \bm E\vdot\d\bm S=\left\{
+    \begin{aligned}
+    &Q/\epsilon_0,\quad \text{若电荷在闭曲面 $A$ 内};\\
+    &0,\quad \text{若电荷在闭曲面 $A$ 外}.
+    \end{aligned}\right.
+\]
+注意，不讨论电荷恰好在曲面上这种数学家才会考虑的问题。
+并且默认 $A$ 分段光滑（更一般的是所谓 Lipschitz 边界）。
+
+\begin{proof}[证法 1]
+
+\begin{figure}[h]
+    \centering
+    % SOLID ANGLE SURFACE INTEGRATION
+\begin{tikzpicture}
+  
+  % VARIABLE
+  \def\R{3.8}
+  \def\ang{5}
+  \def\angII{40}
+  \coordinate (O) at (0,0);
+  \coordinate (P) at (\ang:\R);
+  \coordinate (Pr) at (\ang:\R-0.25);
+  
+  % SURFACE
+  \fill[top color=white,bottom color=blue!20,middle color=white,shading angle=\angII+95]
+    (\ang+20:0.8*\R) to[out=-15,in=130] (\ang:1.1*\R) to[out=-50,in=80]
+    (\ang-15:1.2*\R) to[out=150,in=-70] cycle;
+  \draw[blue!80!black!80]
+    (\ang+20:0.8*\R) to[out=-15,in=130] (\ang:1.1*\R) to[out=-50,in=80] (\ang-15:1.2*\R);
+  
+  % CONE
+  \draw[unit vector]
+    (0,0) -- (P); % node[left=3,below left=2] {$\vb{r}$};
+  %\begin{scope}
+  %  \clip[shift={(P)},rotate around={22:(P)}]
+  %    (-0.4,0) rectangle ++(0.8,0.8) -- cycle;
+  %  \draw[draw=blue!80,fill=blue!80,fill opacity=0.6,rotate around={\angII:(P)},fill opacity=0.4]
+  %    (P) ellipse (0.2 and 0.4);
+  %\end{scope}
+  \draw[area,fill opacity=0.4,rotate around={\ang:(Pr)}]
+    (Pr)++(90+\ang:0.006*\R) ellipse (0.2 and 0.375);
+  \draw[draw=blue!80,fill=blue!80,fill opacity=0.4,rotate around={\angII:(P)}]
+    (P) ellipse (0.2 and 0.468);
+  %\begin{scope}
+  %  \clip[shift={(P)},rotate around={22:(P)}]
+  %    (-0.4,0) rectangle ++(0.8,-0.8) -- cycle;
+  %  \draw[draw=blue!80,fill=blue!80,fill opacity=0.6,rotate around={\angII:(P)},fill opacity=0.4]
+  %    (P) ellipse (0.2 and 0.4);
+  %\end{scope}
+  \draw[dashed,proj]
+    (P)++(\angII+84:0.464) coordinate (PT) -- (0,0);
+  \draw[dashed,proj]
+    (P)++(\angII-96:0.468) coordinate (PB) node[blue!90,right=3,below=-1,scale=0.8] {$\dd{S}$} -- (0,0);
+  \node[veccol,left=11,below=10,scale=0.8] at (Pr) {$\cos\theta\dd{S}$};
+  
+  % VECTORS
+  \draw[unit vector,blue!80]
+    (P) --++ (\angII:0.28*\R) coordinate (N) node[above=1,right] {$\bm{n}$};
+  \draw[dark unit vector]
+    (P) --++ (\ang:0.28*\R) coordinate (R) node[right] {$\bm{r}$};
+  \draw pic[->,"$\theta$",draw=black,angle radius=16,angle eccentricity=1.4] {angle = R--P--N};
+  %\draw pic[->,"$\Delta\Omega$",draw=black,angle radius=26,angle eccentricity=1.4] {angle = PB--O--PT};
+  
+\end{tikzpicture}
+    \caption{立体角}\label{fig:solid-angle}
+\end{figure}
+    先给出直观理解。在微积分学里，单位球中以圆心为顶点延伸的一个锥体（一般选圆锥）所截球面面积称为\textbf{立体角} $\Omega$，其范围显然是 $[0,4\pi]$。记 $\bm r$ 同 $\bm n$ 间夹角为 $\theta$，注意 $\bm E$ 与 $\bm r$ 共线，则曲面上该点所贡献的通量为 $\bm E\vdot\bm n\,\d S=\frac{Q}{4\pi\epsilon_0} \frac{\cos\theta}{|\bm r|^2}\,\d S$。
+    现在我们取 $\d S$ 关于点电荷所张成的锥体，根据如图 \ref{fig:solid-angle} 所示几何关系，$|\cos\theta|\,\d S$ 就表示 $\bm r$ 处球面方向上的投影。立体角定义在单位球上，则此球面投影就是按比例缩放的 $|\bm r|^2\d{\Omega}$，故 $\bm E\vdot\bm n\,\d S=\frac{Q}{4\pi\epsilon_0}\sgn(\cos\theta)\d{\Omega}$，
+    这里 $\sgn$ 表示取符，即
+    \[
+    \sgn x=\left\{ \begin{aligned}
+        &{x}/{|x|},\quad x\ne 0;\\
+        &0,\quad x=0.
+    \end{aligned}\right.
+    \]
+    若点电荷在 $D$ 内，其上任意外法矢相对点电荷朝外，则 $\cos\theta$ 恒为正，因此 $\oiint_{A}\bm E\vdot\bm n\,\d S={Q}/{\epsilon_0}$。
+    一旦点电荷在 $D$ 外，则可作 $\bm r$ 切于曲面，切点满足 $\cos\theta=0$。以 $D$ 内某点位矢为转轴，可对 $D$ 截取不同剖面。在截面所在平面上建立极坐标，截面轮廓作为简单闭线应有幅角最值，这便是满足 $\cos\theta=0$ 的点。
+    可以预料，从任意截面出发，截取方向旋转半周后会截得相同截面，故所有切点在空间中一定划过闭合图形，至少是 $A$ 上的一条简单闭线。记 $\cos \theta>0$ 的点形成 $A_+$，而 $\cos\theta<0$ 的点形成 $A_-$。在任意截面上，$\cos \theta>0$ 的部分和 $\cos\theta<0$ 的部分所张幅角的边重合，故 $A_+,A_-$ 所张椎体一致，进而
+    \[
+    \oiint_{A}\bm E\vdot\bm n\,\d S=\frac{Q}{4\pi\epsilon_0}\left(\oiint_{A_+} \d{\Omega}-\oiint_{A_-} \d{\Omega}\right)=0. \qedhere
+    \]
+\end{proof}
+
+\begin{proof}[证法 2]
+若 $D$ 不含点电荷，则 $D$ 内被积函数光滑（常数零函数），可应用 Gauss 定理得 $\oiint_{A}\bm E\vdot\bm n\,\d S=0$。
+若 $D$ 包含点电荷，由于 ${\bm r}/{|\bm r|^3}$ 有且仅有未定义点 $\bm r=\bm 0$，因此一阶导不连续，不能直接使用 Gauss 定理，我们只得间接计算通量。最简单地，取一以点电荷为球心、半径大于零的任意球面 $B$，其上 $\bm n$ 与 $\bm r$ 共线（图 \ref{fig:solid-angle} 中的 $\theta$ 为零）且 $|\bm r|$ 为定值，积分出 $\oiint_{B}\frac{\bm r}{|\bm r|^3}\vdot\bm n\,\d S=4\pi$。
+然而可以证明，任意包含点电荷且分段光滑的简单闭曲面 $A$ 都应有 $\oiint_{A}\bm E\vdot\bm n\,\d S={Q}/{\epsilon_0}$。
+这是因为，总可取一个囊括 $A$ 的球面 $B$，二者可围出一个球壳状区域 $R$。记 $R$ 上的外法矢为 $\bm n$，其通量仅由内表面 $A$ 和外表面 $B$ 贡献。被积函数在单连通 $R$ 上连续且为零，故可应用 Gauss 定理得表面通量为零，又因 $A$ 作为 $D$ 表面时的外法矢为 $\bm n_D=-\bm n$，而 $B$ 仍满足 $\bm n_B=\bm n$，则
+\[
+0=\oiint_{R} \bm E\vdot\bm n\,\d S= \oiint_{B}\bm E\vdot\bm n_B\,\d S-\oiint_{A} \bm E\vdot\bm n_D\,\d S. \qedhere
+\]
+\end{proof}
+
+将 Gauss 电场定律推广到若干点电荷，令 $\{Q_i\}_{i=1}^{n}$ 含于曲面且和为 $Q$，而 $\{Q_i\}_{i=n+1}^{n+l}$ 不含，则
+记 $Q_i$ 产生 $\bm E_i$，则由电场的矢量叠加原理
+\[\oiint_{A} \bm E\vdot\d\bm S=
+    \oiint_{A}\left(\sum_{i=1}^{n+l} \bm E_i\right)\vdot\d\bm S=\sum_{i=1}^{n} \frac{Q_i}{\epsilon_0}=\frac{Q}{\epsilon_0},\]
+说明闭曲面通量正比于其所包含的总电荷。
+将上式推广到连续带电体 $Q=\iiint_\Omega \rho \,\d[3]x$，应用 Gauss 定理得\textbf{Gauss 方程}
+\eq{
+    \iiint_{\Omega} \div\bm E\,\d[3]x=\frac 1{\epsilon_0}\iiint_\Omega \rho \,\d[3]x\iff \div\bm E= \frac{\rho}{\epsilon_0}.
+}
+或写作 Poisson 方程 $\nabla^2\phi=-{\rho}/{\epsilon_0}$。
+
+
+另一个路径是直接给出连续形式的 Coulomb 定律
+\eq{
+    \bm E = \int\frac{\rho(\bm x')}{4\pi\epsilon_0}\frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\d[3]{x'}.
+}
+引入 \textbf{Dirac $\delta $函数}
+\eq{
+    \int_{\R} f(x)\delta(x-x_0) \d{x}:=f(x_0) \iff \delta(x)=\begin{cases}+\infty,& x=0,\\ 0,& x\ne 0;\end{cases}\quad \int_{\R} \delta(x) \d{x}=1.
+}
+推广到 $n$ 维为
+\eq{
+\tcbhighmath{
+    \int f(x)\delta^n(x-x_0) \d[n]{x}=f(x_0) \iff \delta^n(x)=\prod_{\mu=0}^{n-1}\delta(x^\mu).
+}
+}
+对于三维可记 $\delta^3(x)$ 或 $\delta(\bm x)$。
+严格来说，它并非普通的函数（仅在 $x=0$ 处发散说明无穷积分只能是 0），而在数学上称为\textbf{分布}(distribution)。
+一个更为严格的定义是
+\eq{
+\tcbhighmath{
+    \lim_{n\to\infty}\int_{\R} f(x)\delta_n(x-x_0) \d{x}:=f(x_0),
+}
+}
+只要函数列 $\{\delta_n(x)\}$ 满足上式，就可形式化地记作 $\delta(x)$。因此函数列可以有各种不同定义。
+利用
+\eq{
+    \div\frac{\bm r}{|\bm r|^3} = 4\pi\delta(\bm r),
+}
+可得
+\[\div\bm E = \iiint \frac{\rho(\bm x')}{4\pi\epsilon_0} \div\frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\d[3]{x'} =\frac{\rho}{\epsilon_0}.\]
+利用 Dirac 函数，点电荷的电荷密度可以写作
+\eq{
+    \rho(\bm x) = \sum_i Q_i \delta(\bm x-\bm x_i),
+}
+从而回退到质点版本
+\begin{align*}
+    &\bm E = \sum_i \frac{Q_i}{4\pi\epsilon_0}\iiint \delta(\bm x'-\bm x_i) \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\d[3]{x'} = \sum_i \frac{Q_i}{4\pi\epsilon_0}\frac{\bm x-\bm x_i}{|\bm x-\bm x_i|^3},\\
+    &\iiint \div\bm E \d[3]{x} = \iiint \frac{\rho}{\epsilon_0} \d[3]{x} = \sum_i \frac{Q_i}{\epsilon_0}.
+\end{align*}
+
+\subsection{静磁场} 
+
+静磁学的 Biot-Savart 定律为
+\eq{
+    \bm B(\bm x) = \frac{\mu_0}{4\pi}\iiint_\Omega \bm J(\bm x')\cross \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\,\d[3] x',\quad \div\bm J=0.
+}
+设细导线 $\ell$ 通有恒定电流 $I=\iint_H\bm J\vdot\d\bm S$（$H$ 为微小横截面），准确写法为 $\bm J(\bm x)=I\int_\ell \delta(\bm x-\bm x')\d\bm x'$，从而
+\eq{
+    \bm B(\bm x) = \frac{\mu_0}{4\pi}\iiint_\Omega \bm J(\bm y)\cross \frac{\bm x-\bm y}{|\bm x-\bm y|^3}\,\d[3] y = \frac{\mu_0 I}{4\pi}\int_\ell \,\d\bm x'\cross \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}.
+}
+这里线积分沿电流正方向。
+
+由 $\div(\bm A\cross\bm C)=\bm C\vdot(\curl\bm A)-\bm A\vdot(\curl\bm C)$，可得磁场 Gauss 定律
+\begin{align*}
+    \div\bm B(\bm x)
+    &= \frac{\mu_0}{4\pi}\iiint_\Omega
+    \div\left(\bm J(\bm x')\cross
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\right)\,\d[3]x' \\
+    &= -\frac{\mu_0}{4\pi}\iiint_\Omega
+    \bm J(\bm x')\vdot
+    \curl\frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\,\d[3]x'=0\iff\oiint_{A} \bm B\vdot\d\bm S=0.
+\end{align*}
+这说明磁场线是闭合的，没有磁单极子。
+用 $\curl(\bm A\cross\bm B)
+= \bm A(\div\bm B)-\bm B(\div\bm A)
++(\bm B\vdot\grad)\bm A-(\bm A\vdot\grad)\bm B$，可得磁场 Ampère 定律（注意 $\grad f(\bm x-\bm x')=-\grad' f(\bm x-\bm x')$）
+\begin{align*}
+    \curl\bm B(\bm x)
+    &= \frac{\mu_0}{4\pi}\iiint_\Omega
+    \curl\left(\bm J(\bm x')\cross
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\right)\,\d[3]x'\\
+    &= \frac{\mu_0}{4\pi}\iiint_\Omega
+    \left\{\bm J(\bm x')\div\frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}
+    - \left(\bm J(\bm x')\vdot\grad\right)
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\right\}\,\d[3]x'\\
+    &= \mu_0\bm J(\bm x)+\frac{\mu_0}{4\pi}\iiint_\Omega
+    \left(\bm J(\bm x')\vdot\grad'\right)
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\,\d[3]x'\\
+    &= \mu_0\bm J(\bm x)+\frac{\mu_0}{4\pi}\oiint_{\partial\Omega}
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\bm J(\bm x')\vdot\d\bm S'
+    -\frac{\mu_0}{4\pi}\iiint_\Omega
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\grad'\vdot\bm J(\bm x')\,\d[3]x'\\
+    &= \mu_0\bm J(\bm x).
+\end{align*}
+最后一步用到了恒稳电流满足 $\grad'\vdot\bm J=0$，且电流被限制在 $\Omega$ 内使边界项为零。
+
+
+由 $\div\bm B=0$，至少局部可引入\textbf{磁矢势} $\bm A$，使
+\eq{
+    \bm B=\curl\bm A.
+}
+在静磁情形，Biot-Savart 定律可由如下磁矢势给出：
+\begin{align*}
+    \bm A(\bm x)
+    &= \frac{\mu_0}{4\pi}\iiint_\Omega
+    \frac{\bm J(\bm x')}{|\bm x-\bm x'|}\,\d[3]x',\\
+    \curl\bm A(\bm x)
+    &= \frac{\mu_0}{4\pi}\iiint_\Omega
+    \grad\frac{1}{|\bm x-\bm x'|}\cross\bm J(\bm x')\,\d[3]x'\\
+    &= \frac{\mu_0}{4\pi}\iiint_\Omega
+    \bm J(\bm x')\cross
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\,\d[3]x'
+    = \bm B(\bm x).
+\end{align*}
+对细导线则有
+\eq{
+    \bm A(\bm x)=\frac{\mu_0 I}{4\pi}\int_\ell \frac{\d\bm x'}{|\bm x-\bm x'|}.
+}
+磁矢势并不唯一，因为任意标量场 $\chi$ 都满足
+\eq{
+    \curl(\bm A+\grad\chi)=\curl\bm A.
+}
+这称为\textbf{规范自由度}。注意电势 $\phi$ 显然也有这个自由度。若取 Coulomb 规范 $\div\bm A=0$，则 Ampère 定律化为
+\eq{
+    \curl\bm B=\curl\curl\bm A
+    =\grad(\div\bm A)-\nabla^2\bm A
+    =-\nabla^2\bm A=\mu_0\bm J,
+}
+也即磁矢势满足 Poisson 方程 $\nabla^2\bm A=-\mu_0\bm J$。
+
+
+\subsection{Lorentz 力}
+Lorentz 力定律为 $\bm F=q(\bm E+\bm v\cross\bm B)$。
+特别地，考虑均匀静磁场 $\bm B=B\bm b$，其中 $\bm b$ 是磁场方向的单位矢量，且 $\bm E=\bm 0$。
+若粒子初始位置为 $\bm x_0$、初速度为 $\bm v_0$，则可将速度分解为
+\[
+    \bm v_0=\bm v_\parallel+\bm v_\perp,\quad \bm v_\parallel=(\bm v_0\vdot\bm b)\bm b,\quad \bm v_\perp=\bm v_0-\bm v_\parallel.
+\]
+运动方程为
+\[
+    m\ddot{\bm x}=q\bm v\cross\bm B.
+\]
+取 $\bm B=B\bm k$，并记带符号的回旋频率 $\omega={qB}/{m}$，则
+\begin{align*}
+    v_x(t)&=v_{x0}\cos\omega t+v_{y0}\sin\omega t,&
+    x(t)&=x_0+\frac{v_{x0}}{\omega}\sin\omega t+\frac{v_{y0}}{\omega}(1-\cos\omega t),\\
+    v_y(t)&=v_{y0}\cos\omega t-v_{x0}\sin\omega t,&
+    y(t)&=y_0+\frac{v_{y0}}{\omega}\sin\omega t-\frac{v_{x0}}{\omega}(1-\cos\omega t),\\
+    v_z(t)&=v_{z0},&
+    z(t)&=z_0+v_{z0}t.
+\end{align*}
+故垂直于磁场的分量给出匀速圆周运动，半径为
+\[
+    R=\frac{|\bm v_\perp|}{|\omega|}=\frac{m|\bm v_\perp|}{|q|B},
+\]
+平行于磁场的分量保持不变，给出沿磁场方向的匀速前进。因此一般轨迹是螺旋线，其螺距为 $h=2\pi|\bm v_\parallel|/|\omega|$。
+
+再考虑粒子被限制在 $xy$ 平面内运动，垂直平面有均匀磁场 $\bm B=B\bm k$，同时沿平面取均匀电场 $\bm E=E\bm j$。
+运动方程为
+\[
+    m\ddot{\bm x}=q(E\bm j+\dot{\bm x}\cross B\bm k),
+\]
+即
+\[
+    \dot v_x=\omega v_y,\quad \dot v_y=\frac{qE}{m}-\omega v_x,\quad \omega=\frac{qB}{m}.
+\]
+令 $u=v_x-{E}/{B}$，则
+\[
+    \dot u=\omega v_y,\quad \dot v_y=-\omega u,
+\]
+故相对于速度 ${E}/{B}$ 沿 $x$ 轴平移的参考运动仍是圆周运动。若初始位置为 $(x_0,y_0)$，初速度为 $(v_{x0},v_{y0})$，则
+\begin{align*}
+    v_x(t)&=\frac{E}{B}+\left(v_{x0}-\frac{E}{B}\right)\cos\omega t+v_{y0}\sin\omega t,\\
+    v_y(t)&=v_{y0}\cos\omega t-\left(v_{x0}-\frac{E}{B}\right)\sin\omega t,\\
+    x(t)&=x_0+\frac{E}{B}t+\frac{v_{x0}-{E}/{B}}{\omega}\sin\omega t+\frac{v_{y0}}{\omega}(1-\cos\omega t),\\
+    y(t)&=y_0+\frac{v_{y0}}{\omega}\sin\omega t-\frac{v_{x0}-{E}/{B}}{\omega}(1-\cos\omega t).
+\end{align*}
+特别地，若粒子从静止释放，即 $v_{x0}=v_{y0}=0$，则轨迹化为
+\begin{align*}
+    x(t)&=x_0+\frac{E}{B}t-\frac{E}{B\omega}\sin\omega t,\\
+    y(t)&=y_0+\frac{E}{B\omega}(1-\cos\omega t),
+\end{align*}
+这就是沿 $x$ 方向漂移的摆线。漂移速度也可写成
+\[
+    \bm v_{\mathrm d}=\frac{\bm E\cross\bm B}{B^2}=\frac{E}{B}\bm i.
+\]
+
+
+\subsection{电磁感应}
+
+设闭合线圈的（最小）面积为 $A$，线圈正方向按照右手螺旋给出法矢 $\bm n$，则线圈的磁通量定义为 $\iint_A \bm B\vdot\d\bm S$。
+如果默认无散性 $\div\bm B=0$，则具有相同 $\partial A$ 的不同 $A$ 具有相同的磁通量，即磁通量无关 $A$ 的选择。
+设线圈固定不动，Faraday 定律为
+\eq{
+    \oint_{\partial A} \bm E\vdot\d\bm x=-\dv{t}\iint_A \bm B\vdot\d\bm S \iff \curl\bm E=-\pdv{\bm B}{t}.
+}
+左边正是固定不动线圈的感生电动势，等于磁通量变化率的负值。
+这时，电场就不再保守。
+
+对一般的可运动面积 $A(t)$，设其速度场为 $\bm v$，则根据 Leibniz 积分求导法则可有
+\eq{
+    \dv{t}\iint_{A} \bm{B} \vdot \d\bm S
+    =\iint_{A} \left(\pdv{\bm{B}}{t}+(\div\bm B)\bm v\right) \vdot \d \bm S+\oint_{\partial A}\bm B\cross\bm v\vdot\d\bm x.
+}
+对于磁场，$\div\bm B=0$ 使
+\[\dv{t}\iint_{A} \bm{B} \vdot \d\bm S
+    =\iint_A \pdv{\bm B}{t}\vdot\d\bm S+\oint_{\partial A}\bm B\cross\bm v\vdot\d\bm x.\]
+运动线圈中单位电荷所受 Lorentz 力为 $\bm E+\bm v\cross\bm B$，因此完整电动势为
+\[\mathcal E
+    = \oint_{\partial A}(\bm E+\bm v\cross\bm B)\vdot\d\bm x= \oint_{\partial A}\bm E\vdot\d\bm x-\oint_{\partial A}\bm B\cross\bm v\vdot\d\bm x= -\dv{t}\iint_A \bm B\vdot\d\bm S.\]
+其中代入了严格正确的 $\curl\bm E=-\pdv*{\bm B}{t}$，因此 Faraday 通量法则作为导出结论。第一项是感生电动势，第二项是动生电动势。Faraday 的实验定律对运动线圈仍然成立。
+当然，如果导体是具有体积的，则很难说清楚导体中到底哪条闭合回路是电流路径，问题就微妙许多。这时用严格的 $\curl\bm E=-\pdv*{\bm B}{t}$ 分析即可。
+
+\subsection{位移电流}
+
+变化的电荷分布带来变化电磁场。如果我们默认\textbf{电荷守恒定律}：电荷不能创造也不能消灭，则固定体积 $\Omega$ 内总电荷的增加或减少必须与电荷通过 $\partial\Omega$ 的流入或流出相平衡。
+
+
+
+
+
+考虑在时间 $t$ 具有特定电荷 $q$ 和特定速度 $\bm v$ 的全部点电荷，假定点电荷数密度场是 $n$，在 $t$ 和 $t+\d t$ 之间穿过面元的点电荷数等于在时间 $t$ 位于体积区 $|\bm v \vdot \d\bm S \,\d t|$ 内的点电荷数，如图所示。
+\begin{figure}[h!]
+    \centering
+    \begin{tikzpicture}
+    \draw[->] (-1,0)--(-0.5,1.5);
+    \draw[->] (1,0)--(1.5,1.5) node[midway,right]{$\bm v\,\d t$};
+    \draw[->] (0,-0.13)--+(0.5,1.5);
+    \draw (0.5,1.5)  ellipse [x radius=1, y radius=0.13];
+    \draw[dashed] (1,0) arc [start angle=0, end angle=180, x radius=1, y radius=0.13];
+    \draw (1,0) arc [start angle=0, end angle=-180, x radius=1, y radius=0.13];
+    \draw[->] (0.5,1.5)--+(0,1) node[below right]{$\d\bm S$};
+    \end{tikzpicture}
+    \caption{通过面元的流出量}
+\end{figure}
+它们对通过面元流出电荷的贡献为 $ n q \bm v \vdot \d \bm{S}\,\d t$，而 $\bm{J}$ 在面元处的值是 $ n q\bm v$ 遍及 $\bm v$ 和 $q$ 所有可能值之和。因此，遍及 $\bm v,e$ 和曲面的面元求和，并通过对连续分布取极限，总的流出率是 $\oiint_{\partial\Omega} \bm{J} \vdot \d \bm{S}$。电荷守恒意味着流出率应等于 $\Omega$ 内总电荷的减少率
+\eq{
+\frac{\d}{\d t} \iiint_{\Omega} \rho \,\d[3]x=-\oiint_{\partial\Omega} \bm{J} \vdot \d \bm{S}\xlongequal{\text{Gauss 定理}}-\iiint_{\Omega}\div \bm{J}\,\d[3]x\iff \pdv{\rho}{t}+\div \bm{J}=0,
+}
+后者称连续性方程。
+
+静态下当然 $\div \bm{J}=\partial_t\rho=0$，所以可以有 Ampère 定律。
+在变化状况下，如果默认电场 Gauss 定律、磁场 Gauss 定律仍然成立，并且有 Faraday 定律和电荷守恒，则 Ampère 定律必须修改为
+\eq{
+    \curl\bm B = \mu_0\bm J + \mu_0\epsilon_0\pdv{\bm E}{t}.
+}
+${\epsilon}_{0}{\partial _t\bm{E}}$ 是加到 $\bm{J}$ 上的崭新项，Maxwell 称为\textbf{位移电流}，名称来自类似于绝缘物质中电荷的行为：考虑非恒定电流，物质内的电荷分布将被外电场干扰，场改变使干扰改变，结果显示一种位移电流，其在改变期间出现。
+
+Maxwell 的远见卓识就是认为这一相同的项即使\textit{在真空中也应存在}，这允许 Maxwell 进而把光的传播解释为电磁现象。
+具体地，在真空中 $\rho=0,\bm J=\bm0$，故
+\begin{align*}
+    \curl(\curl\bm E)
+    &= \grad(\div\bm E)-\nabla^2\bm E
+    =-\nabla^2\bm E
+    =-\pdv{}{t}\curl\bm B
+    =-\mu_0\epsilon_0\pdv[2]{\bm E}{t},\\
+    \curl(\curl\bm B)
+    &= \grad(\div\bm B)-\nabla^2\bm B
+    =-\nabla^2\bm B
+    =\mu_0\epsilon_0\pdv{}{t}\curl\bm E
+    =-\mu_0\epsilon_0\pdv[2]{\bm B}{t}.
+\end{align*}
+于是电场和磁场均满足波动方程
+\eq{
+    \nabla^2\bm E-\frac{1}{c^2}\pdv[2]{\bm E}{t}=0,\quad
+    \nabla^2\bm B-\frac{1}{c^2}\pdv[2]{\bm B}{t}=0,\quad
+    c=\frac{1}{\sqrt{\mu_0\epsilon_0}}.
+}
+这表明真空电磁扰动以速度 $c$ 传播；其数值与光速相同，因而光可理解为真空中的电磁波。
+这与真空光速的实验测定高度吻合。光的其他电磁性质也在 1887 年由 Hertz 实验证实。藉此，以 Maxwell 方程组为核心的经典电磁理论的正确性被大量实验所证实，光现象被正式纳入电磁学中，光学也就在 Maxwell 理论中达到了最发达的境界。
+
+综上，电磁学的基本定律是四条 Maxwell 方程和 Lorentz 力定律。
+\begin{align*}
+    \div\bm E &= \frac{\rho}{\epsilon_0},\quad \curl\bm E = -\pdv{\bm B}{t},\\
+    \div\bm B &= 0,\quad \curl\bm B = \mu_0\bm J + \mu_0\epsilon_0\pdv{\bm E}{t},\\
+    \bm F&=q(\bm E+\bm v\cross\bm B).
+\end{align*}
+检查方程组自洽性。给定 $\rho,\bm{J}$，方程组是 $\bm{E},\bm{B}$ 未知分量的两个标量方程和两个矢量方程，即对 6 个未知量共有 8 个方程，方程数多于未知量数。显然是因为 $\curl \bm{B}$ 隐含了电荷守恒：
+取 $\curl \bm{E}$ 的散度，则 $\partial_t (\div \bm{B})=0$，这与方程 $\div \bm{B}=0$ 相容，这里没有问题；
+取 $\curl \bm{B}$ 的散度，代人 $\div \bm{E}=\rho / \epsilon_{0}$ 得 
+$\partial_t{\rho}+\div \bm{J}=0$。
+所以 $\rho,\bm J$ 的选择必须满足连续性方程的约束。这一点只对物理上适当的电荷分布才成立。
+从而整个方程组相容。
+
+对一般随时间变化的电磁场，仍可由 $\div\bm B=0$ 引入磁矢势
+\eq{
+    \bm B=\curl\bm A.
+}
+代入 Faraday 定律得
+\eq{
+    \curl\left(\bm E+\pdv{\bm A}{t}\right)=\bm 0,
+}
+因此至少局部可引入电势 $\phi$，使
+\eq{
+    \bm E=-\grad\phi-\pdv{\bm A}{t},\quad \bm B=\curl\bm A.
+}
+这就是完整时变情形下电势、磁矢势和电磁场的关系。它们并不唯一；任取标量场 $\chi$，变换
+\eq{
+    \bm A\mapsto \bm A+\grad\chi,\quad
+    \phi\mapsto \phi-\pdv{\chi}{t}
+}
+不会改变 $\bm E,\bm B$，这称为\textbf{规范变换}。
+把势代回 Maxwell 方程，两个无源方程已经自动满足，两个有源方程化为
+\begin{align*}
+    \nabla^2\phi+\pdv{}{t}(\div\bm A)&=-\frac{\rho}{\epsilon_0},\\
+    \nabla^2\bm A-\frac{1}{c^2}\pdv[2]{\bm A}{t}
+    -\grad\left(\div\bm A+\frac{1}{c^2}\pdv{\phi}{t}\right)&=-\mu_0\bm J.
+\end{align*}
+若选取 Lorenz 规范
+\eq{
+    \div\bm A+\frac{1}{c^2}\pdv{\phi}{t}=0,
+}
+则势方程解耦为
+\eq{
+    \nabla^2\phi-\frac{1}{c^2}\pdv[2]{\phi}{t}=-\frac{\rho}{\epsilon_0},\quad
+    \nabla^2\bm A-\frac{1}{c^2}\pdv[2]{\bm A}{t}=-\mu_0\bm J.
+}
+在真空中 $\rho=0,\bm J=\bm 0$，它们都成为波动方程。对自由电磁波还可进一步选取辐射规范
+\eq{
+    \phi=0,\quad \div\bm A=0,
+}
+于是只需讨论满足
+\eq{
+    \nabla^2\bm A-\frac{1}{c^2}\pdv[2]{\bm A}{t}=0,\quad \div\bm A=0
+}
+的磁矢势。
+
+\subsection{平面波}
+
+设
+\eq{
+    \bm A(\bm x,t)=\operatorname{Re}\left(\bm a\,\e^{\i\theta}\right),\quad
+    \theta=\bm k\vdot\bm x-\omega t,
+}
+其中 $\bm a$ 是常复矢量。复指数记号只是把正弦和余弦合并起来，实际物理场取其实部。因为
+\eq{
+    \nabla^2\e^{\i\theta}=-|\bm k|^2\e^{\i\theta},\quad
+    \pdv[2]{}{t}\e^{\i\theta}=-\omega^2\e^{\i\theta},
+}
+所以它满足波动方程当且仅当
+\eq{
+    \omega^2=c^2|\bm k|^2.
+}
+辐射规范还要求
+\eq{
+    \bm k\vdot\bm a=0,
+}
+即电磁波是横波，势的振动方向垂直于传播方向。
+
+也可直接用电场的复振幅表示单色平面波。令 $\bm n=\bm k/|\bm k|$，取横向正交单位矢量 $\bm e_1,\bm e_2$，使 $\bm e_1\cross\bm e_2=\bm n$。设
+\eq{
+    \bm{\mathcal E}=E_1\e^{\i\alpha_1}\bm e_1+E_2\e^{\i\alpha_2}\bm e_2,\quad
+    \bm E=\operatorname{Re}\left(\bm{\mathcal E}\e^{\i\theta}\right),
+}
+则由 Maxwell 方程
+\eq{
+    \bm B=\operatorname{Re}\left(\frac{1}{\omega}\bm k\cross\bm{\mathcal E}\,\e^{\i\theta}\right)
+    =\frac{1}{c}\bm n\cross\bm E.
+}
+把整体相位吸收到 $\theta$ 中，记 $\delta=\alpha_2-\alpha_1$，可写成更直观的正余弦形式
+\begin{align*}
+    \bm E(\bm x,t)&=E_1\cos\theta\,\bm e_1+E_2\cos(\theta+\delta)\,\bm e_2,\\
+    \bm B(\bm x,t)&=\frac{1}{c}\left(E_1\cos\theta\,\bm e_2-E_2\cos(\theta+\delta)\,\bm e_1\right).
+\end{align*}
+固定空间点观察，$\bm E$ 的端点在垂直于 $\bm n$ 的平面内运动，轨迹就是偏振状态：
+若 $\delta=0$ 或 $\pi$，或某一分量为零，则为\textbf{线偏振}；
+若 $E_1,E_2$ 均非零且 $\delta$ 不是 $0,\pi$，一般为\textbf{椭圆偏振}；
+特别地，若 $E_1=E_2$ 且 $\delta=\pm\pi/2$，则为\textbf{圆偏振}，正负号对应两种旋向。
+
+最后，波动方程是线性的，故平面波的线性组合仍是解。更具体地，若先把空间限制在边长为 $L$ 的周期盒中，则可作 Fourier 级数
+\[
+    \bm E(\bm x,t)=\sum_{\bm k}\widehat{\bm E}(\bm k,t)\e^{\i\bm k\vdot\bm x},\quad
+    \bm B(\bm x,t)=\sum_{\bm k}\widehat{\bm B}(\bm k,t)\e^{\i\bm k\vdot\bm x},\quad
+    \bm k=\frac{2\pi}{L}(n_1,n_2,n_3),
+\]
+其中 $n_1,n_2,n_3\in\mathbb Z$。在无限空间中，相应地写作 Fourier 积分
+\[
+    \bm E(\bm x,t)=\frac{1}{(2\pi)^3}\iiint \widehat{\bm E}(\bm k,t)\e^{\i\bm k\vdot\bm x}\,\d[3]k,\quad
+    \bm B(\bm x,t)=\frac{1}{(2\pi)^3}\iiint \widehat{\bm B}(\bm k,t)\e^{\i\bm k\vdot\bm x}\,\d[3]k.
+\]
+对真空场作空间 Fourier 分析，每个 Fourier 模满足
+\eq{
+    \pdv[2]{\widehat{\bm E}(\bm k,t)}{t}+c^2|\bm k|^2\widehat{\bm E}(\bm k,t)=0,
+}
+于是时间依赖只能由 $\e^{\mp\i c|\bm k|t}$ 组成。若写
+\[
+    \widehat{\bm E}(\bm k,t)=\widehat{\bm E}_{+}(\bm k)\e^{-\i c|\bm k|t}
+    +\widehat{\bm E}_{-}(\bm k)\e^{\i c|\bm k|t},
+\]
+则 Maxwell 方程还给出
+\eq{
+    \bm k\vdot\widehat{\bm E}_{\pm}=0,\quad
+    \widehat{\bm B}(\bm k,t)=\frac{1}{c}\bm n\cross\widehat{\bm E}_{+}(\bm k)\e^{-\i c|\bm k|t}
+    -\frac{1}{c}\bm n\cross\widehat{\bm E}_{-}(\bm k)\e^{\i c|\bm k|t}.
+}
+便知一般真空解可写作各个波矢、频率和偏振的单色平面波的叠加。
+
+
+\section{狭义相对论}
+
+\subsection{历史}
+
+我们从电磁场的发展及革命谈起。
+
+“光是发光以太的波动”的观点很早就被提出，甚至已有人将发光以太同电磁物质联系。
+原则上讲，光学现象和电磁学现象有所区别，因此人们认为发光以太和“电磁以太”也有区别。但 Maxwell 预言，光是电磁场中一种可传递的波动，即光是一种电磁波，那么发光以太属于“电磁以太”。可见 Maxwell 理论相当于创建了统一的以太模型。
+
+Maxwell 认为其电磁学基于以太模型，这样 Maxwell 方程组就应是在以太参考系下成立的，光速 $c$ 也就是相对于以太的。按此设想，寻找以太并观察其是否具有可测的波动媒质表现，便是下一目标。理想上当然期望在真空中进行实验，但实际仪器总是不可避免地处于运动的大气中，故必须先研究运动介质中光的传播速率，这就牵扯到介质的运动对以太的拖曳，即\textbf{以太曳引假设}(aether drag hypothesis)。1818 年，Fresnel 提出曳引是\textbf{部分的}(partial)：设介质以 $u$ 运动，折射率 $n$，附近所拖曳的以太按 $ku$ 运动，其中拖曳系数 $k=1-1/n^2$，这由 Fizeau 实验(1851)在允许精度上证实，其涉及光沿两段水路传播后的干涉条纹。1845 年，Stokes 提出曳引是\textbf{完全的}(complete)，故地面仪器不会测到任何由地面在以太中穿梭时所刮的“风”，称“以太风”，这由 Michelson-Morley 实验(1887)等以更高精度测得的零结果所证实，其涉及光沿不同空间方向传播后的干涉条纹。Lorentz 自 1892 年起发展了完全曳引的以太理论。然而，17 世纪就已发现的光行差(light aberration)又在以太观点下宣告了以太的无曳引，且 Maxwell 方程组也被验证成立于若干惯性系，这样根本确定不出以太的唯一位置。可见以太概念扑朔迷离。
+
+然而，实验指出 Maxwell 方程组成立于足够多的惯性系，我们很难找到以太的位置。我们有理由认为它成立于任意惯性系，并迎合相对性原理。这意味着光速直接于任意惯性系不变，固然挑战我们往常对经典力学的直觉。因为这意味着光的速度不满足叠加性，而叠加性又源于相对性原理、绝对时空度量所导出的 Galileo 变换。
+绝对时空度量直接源于 Newton 时代的绝对时空观。
+
+早期版本的相对性原理指出，力学定律在任意惯性系中都应具有相同的形式，\textit{所有}速度都应是相对的。不存在绝对运动。
+这在《原理》推论 V 和更早的 Galileo 的著作中就已有类似叙述，不过那时仅关注于力学实验，但现代观点更愿意把它放到更普遍的地位，即必须适用于\textit{全部物理定律}，而不只是适用于力学。现在我们有以下若干等价表述：
+\begin{itemize}
+    \item 物理定律在任意惯性系中都具有相同的形式。
+    \item 不能通过观察物体的动力学行为识别一个参考系是静止的还是匀速运动。
+    \item 不存在静止的绝对标准，只有相对运动是可观察的。
+    \item 不能区分出特定的惯性系.
+    \item 单个物体的速度没有意义，只有物体之间的相对速度才有意义，这是 Newton 的“真正运动”的失败之处。
+\end{itemize}
+
+正如 Einstein 观察到的，简单的电磁相互作用确实仅依赖于相对运动：一个导体通过磁体的场运动所感应的电流，等同于磁体以相同的相对速度运动，越过在固定不动的导体上所激发的电流，这便体现惯性系的平权。
+这样，Einstein 坚信以太概念是累赘的。
+1905 年 6 月 30 日，他在《论动体的电动力学》\cite{SR} 中指出，“\textit{Maxwell 电动力学……，当应用到运动物体时导致一些不对称性，而该不对称性似乎并非现象所固有的}”。
+Einstein 笃定 Maxwell 理论是正确的，他在 1946 年的《自述》\textit{(Autobiographisches)}中说他不太记得光速测量实验是否影响了其思索，但他一心想要“调和经典力学和电动力学”，选择保留相对性原理和 Maxwell 方程组。
+
+Einstein 从 16 岁开始就在思考光与以太的问题，在此之前他已明白电磁学与经典力学的速度叠加性不相容。假设叠加性成立，则光在一个参考系中以速率 $c$ 传播，在向着光源以速率 $u$ 运动的参考系中必定具有速率 $c+u$，因此光应可以按任意速率传播，即光在一个光源静止的参考系中以速率 $c$ 传播，但在运动系中应有某种其他速率，故速度叠加意味着光速依赖于源的运动，与事实矛盾。
+
+一旦放弃绝对时空观，重新以光速不变和相对性原理（并默认时空均匀性）为基础，Einstein 就能从根本上解决 Maxwell 方程组与 Galileo 变换的矛盾，进而建立起狭义相对论。这一关键结果发表在他 1905 年 6 月 30 日的论文《论动体的电动力学》中。
+这一年他共发表 6 篇论文，在 5 个不同领域中取得 4 个重大历史性成就，史称“奇迹年”。
+
+Einstein 在论文中先解决运动学的矛盾。
+事件“火车到达这里”被标记为 7 点，也可说“火车到达这里”与“表的短针指向 7 点”是同时事件，但在相对时空观里，静系中观察到的同时事件，在动系中不一定也同时：在动系中，火车有可能不是在 7 点钟到达的，而是在 6 点或者 8 点到达的。这就是同时的相对性。
+“火车到达这里”这个事件可被不同惯性系赋予不同的时间值 $t$。
+Einstein 先\textit{假设}变换是\textbf{仿射的}。所谓仿射变换，就是线性变换再多一个坐标平移。
+通过光速不变对同时性进行定义，进而反复运用相对性原理，
+再用少量的微积分（主要是代数运算）
+独立得到 boost 变换
+\eq{
+    t'=\gamma\left(t-\frac{vx}{c^2}\right),\quad
+    x'=\gamma(x-vt),\quad
+    y'=y,\quad
+    z'=z,\quad \gamma=\frac{1}{\sqrt{1-v^2/c^2}}.
+}
+这是相对论确立的重要标志。
+
+Lorentz 和 Poincaré 等人率先发现 boost 变换。Lorentz 的初步公式在书写上略有不同，他将公式的物理意义解释为“长度收缩”和“地方时”。之后 Poincaré 猜测上述变换和时空性质有关，他早先提出了相对性原理作为物理学的一般规律（包括电磁学和万有引力），在 1905 年利用这一原理将 Lorentz 的初步公式修正为上述 boost 变换。只有 Einstein 的深刻洞察力，才把相对性原理提升到基本原理的高度。
+
+可见凡具备 Lorentz 不变性的物理定律，在低速下近似保持 Galileo 不变性。对含有低速运动电荷及低速变化的电磁场系统（如若干磁体、电池和半导体以及其他电性元件），Galileo 变换可近似保留。但当考虑迅变场，尤其是考虑光的传播时，就必须使用 boost 变换。
+
+
+
+
+
+
+
+就仿射变换这一假设，Einstein 给出的理由是\textbf{时空均匀性}，甚至还要包括\textbf{空间各向同性}。这某种意义上也说得通：相对性原理断言，存在一类惯性系，其中物理定律一致，因此\textit{在惯性系中做匀速运动的惯性系仍为惯性系}。这说明，我们要在一堆惯性系中区分各惯性系，需要依靠是否有相对匀速运动，没有相对速度的便视为同一个惯性系。这不可能与坐标或者时间有关，否则不同空间点或者不同时刻就不再等价，与时空均匀性相悖。也不会与相对速度方向有关，否则与空间各向同性相悖。可见，以某一惯性系为基准后，不同惯性系的特征由相对速率描述。相对性原理说，这是可以互换角色的，即二者都应认为对方相对自己以运动。可见，\textit{任意匀速运动应当在变换下保持匀速}，这里包括相对静止。对匀速运动的物体，其惯性坐标 $\bm x(t)$ 满足直线方程。而在数学上，任意直线能保持其平直性的变换有且仅有仿射变换。并且，由时空均匀性，$\bm x_0$ 并不重要，还可不妨令其为零，即考虑 $t=t'=0$ 时二者空间坐标原点重合，如此只涉及线性变换，这样整个变换仅由 $\Lambda$ 确定。
+当然，且不说这些所谓的“原理”在自然语言上的描述有多么模糊，亦或是我们能否找全所有“公设”（尽管并不是什么表示严格的命题）——就目前而言有光速不变、相对性原理、时空均匀、空间各向同性、惯性坐标系、坐标变换的光滑与可逆等，我们的约束一旦过多，则理论的架构会显得十分冗杂。
+
+\subsection{四维时空}
+
+Einstein 的老师 Minkowski 在相对论发表不久就率先提出\textbf{时空}的概念。
+时空概念极具革命性，乃至 Einstein 本人最初都拒绝它，宁可保留空间作为确定实体，而只考虑该空间中同时概念具有相对性。然而他在 1907$\sim$1909 年间寻求等效原理、相对性原理推广的数学表述时，才发现非惯性系、引力这些概念在 3 维空间语言的相对论下步步艰辛，不得不蓦然回首闵氏的时空概念。
+
+只要对 boost 变换作微分就有
+\eq{
+    \d t'=\gamma\left(\d t-\frac{v}{c^2}\d x\right),\quad
+    \d x'=\gamma(\d x-v\d t),\quad
+    \d y'=\d y,\quad
+    \d z'=\d z.
+}
+从而有线元不变性
+\eq{
+    \d s^2:=-c^2\d t^2+\d x^2+\d y^2+\d z^2,\quad \d s^2=\d s'^2.
+}
+这可以作为上述所有“公设”的代替，可证由此能导出整套狭义相对论。
+
+记四个时空坐标为
+\eq{
+    x^0=ct,\quad x^1=x,\quad x^2=y,\quad x^3=z.
+}
+则线元可以写成
+\eq{
+    \d s^2=\eta_{\mu\nu}\d x^\mu\d x^\nu,\quad \eta_{\mu\nu}=\diag(-1,1,1,1).
+}
+$\eta_{\mu\nu}$ 称为\textbf{闵氏度规}。
+保持线元不变性的坐标系称为\textbf{惯性系}，
+很容易证明的惯性系变换一定是仿射的
+\[
+x'^\mu= {\Lambda^{\mu}}_{\nu}x^\nu+x_0^\mu,
+\]
+$x_0^\mu$ 是表示坐标平移的常向量。这里使用了 Einstein 约定，即上标表示分量，重复的上下标表示求和。$x^\mu$ 可以看作一个列矢量 $(ct,x,y,z)^\mathrm{T}$ 的分量。
+
+保持线元不变性的一般变换称为\textbf{Poincaré 变换}，它们构成一个群，包含了空间旋转、boost 以及坐标平移。如果去掉时空平移，则剩下的变换称为\textbf{Lorentz 变换}，它们也构成一个群，包含了空间旋转和 boost。
+
+$\R^4$ 配合闵氏度规就构成了\textbf{闵氏时空}。其每一点 $p=(ct,x,y,z)\in\R^4$ 称为\textbf{事件}。其上直线距离为线元的直线积分，立即有
+    \eq{
+        \Delta s^2=-(c\Delta t)^2+\Delta x^2+\Delta y^2+\Delta z^2,\quad \Delta s^2=\Delta s'^2.
+    }
+
+    一个质点在时空中所经历的所有事件形成一条曲线，称为\textbf{世界线}。
+    以某世界线为参考系 $S'$，则时间 $t'$ 称为\textbf{固有时}，记作 $\tau$。换句话说，固有时就是自己所经历的时间。
+    以自己为参考系即认为自己是静止的，因为要求 $\Delta x'=0$。所以固有时满足
+    \eq{
+        c^2\Delta\tau^2=-\Delta s^2=c^2\Delta t^2-\Delta x^2.
+    }
+
+若在某惯性系测得光的速率为
+    \eq{
+        \frac{\sqrt{\Delta x^2+\Delta y^2+\Delta z^2}}{\Delta t}=c,
+    }
+    进而 $\Delta s'^2=\Delta s^2=0$。
+    则在任意其它惯性系应有
+    \eq{
+        \frac{\sqrt{\Delta x'^2+\Delta y'^2+\Delta z'^2}}{\Delta t'}=c,
+    }
+    这就是光速不变。
+
+
+
+设惯性系 $S',S$ 系在 $t=t'=0$ 时空间轴重合，$S'$ 相对于 $S$ 系以沿 $x$ 轴的速度 $u$（有正负）运动。先证明任意惯性系间的变换是线性的（要求 $t=t'=0$ 时空间轴重合），进而用 $u$ 确定系数即可。比如，若某物体的世界线满足 $\Delta x=u\Delta t$，则 $\Delta x'=0$，根据 $\Delta s'^2=\Delta s^2$ 求出系数。则
+    \eq{
+        ct'=\gamma(ct-u x/c),\quad x'=\gamma(x-ut),\quad y'=y,\quad z'=z,
+    }
+    其中
+    \eq{
+        \gamma=\frac{1}{\sqrt{1-u^2/c^2}}
+    }
+    称为 \textbf{Lorentz 因子}。
+
+设两惯性系按前文 Lorentz 变换相联系。设 $P$ 在 $S$ 系的速度为 $(u_x,u_y,u_z)$，在 $S'$ 系的速度为 $(u_x',u_y',u_z')$，则有速度叠加公式
+    \eq{
+        u_x'=\frac{u_x-u}{1-u_x u/c^2},\quad u_y'=\frac{u_y/\gamma}{1-u_x u/c^2},\quad u_z'=\frac{u_z/\gamma}{1-u_x u/c^2}.
+    }
+
+    对任二不同事件的事件间隔，$S$ 系所测与 $S'$ 系所测之间的关系为
+    \eq{
+    c\Delta t'=\gamma(c\Delta t-u\Delta x/c),\quad \Delta x'=\gamma(\Delta x-v\Delta t).
+    }
+    如果 $c\Delta t=0$，则 $c\Delta t'=-\gamma u \Delta x/c=-u \Delta x'/c \neq 0$。除非两个事件相同或两个参考系相同。同理如果 $c\Delta t'=0$，则 $c\Delta t=u \Delta x/c\ne 0$。所以两个不同事件一定在不同参考系中满足 $\Delta t',\Delta t$ 不同为零。此即同时的相对性。
+
+
+设 $S'$ 系上某段固有时为 $\Delta\tau$。则在 $S$ 看来，因为 $c\Delta t=\gamma(c\Delta t'+u \Delta x'/c)=\gamma c\Delta t'=\gamma c\Delta\tau$，所以
+    \eq{
+        \Delta t=\gamma \Delta\tau>\Delta \tau.
+    }
+    这就是钟慢效应。
+
+
+设某两条世界线。某系所测它们的\textbf{间距} $L$ 就是指两条世界线上两个该系所认为的同时事件的空间距离。$L$ 可随该系时间而变。设某两条世界线均与 $S'$ 相对静止，这样 $L'$ 不随 $t'$ 变。若 $S'$ 相对 $S$ 匀速运动，则在 $S$ 看来两条世界线仍平行，故 $L$ 也不随 $t$ 变。考察 $S$ 系所认为的同时事件，$\Delta x'=\gamma(\Delta x-u\Delta t)=\gamma L$。换成 $S'$ 系所认为的同时事件，其空间间距仍为相同的 $\Delta x'$，即 $L=\Delta x'$。这样 $L,L'$ 的关系为
+    \eq{
+        L=L'/\gamma<L'.
+    }
+    这就是尺缩效应。
+
+
+光波与机械波（如声波）类似，也有相应的“Döppler 效应”，但涉及高速运动就要涉及相对论，因此要用相对论运动学重新审视波动。
+设两惯性系按前文 Lorentz 变换相联系。光源与 $S'$ 绑定，发出相对于 $S'$ 系的频率为 $\nu'$ 的光波。设 $\Delta t$ 为 $S$ 系中测得光源相继发出的两个波峰的时间间隔。这段时间内，第一个波将移动 $c\Delta t$，波源将移动 $u\Delta t$ 而发出第二个波。则 $S$ 系测得波长为 $\lambda=(c-u) \Delta t$，频率为 $\nu=c/\lambda$。再用 $S'$ 系的数据表示 $\Delta t$ 即可。首先注意 $S'$ 系只需测相对静止光源相继发出两个波的时间即可，这是 $S'$ 系的固有时段 $\Delta\tau$，满足 $\Delta t=\gamma\Delta\tau$，而 $\Delta\tau=\Delta t'=1/\nu'$。则此光波在 $S$ 看来频率为
+    \eq{
+        \nu=\sqrt{\frac{c+u}{c-u}} \nu'.
+    }
+这就是光的 Döppler 效应，或者说相对论性 Döppler 效应。
+$\Delta \nu=\nu-\nu'$ 称为光的 \textbf{Döppler 频移}。
+当光源趋近于观察者运动时（$u>0$），观察者收到的频率 $\nu$ 大于光源发射频率 $\nu'$。若远离观察者（如倒退），则 $u<0$，因此 $\nu<\nu'$。
+与机械波需要客观弹性介质不同，不需要考虑光源运动还是观察者运动的问题，只需要考虑相对运动。
+
+
+若 $\bm x-\bm x_0$ 是类时矢量，则在任意惯性基矢下有 $\Delta x^2<\Delta t^2$，此时必存在惯性基矢 $\{\bm{e}'_{\mu}\}$ 使得 $\Delta x'=0$，即存在这样一个观者，在其看来，这两个事件一先一后地发生在空间中的同一位置。设想该位置被某一质点所占据，如放在此处的观者时钟，我们将发现，事件 $\bm x_{0}$ 和 $\bm x$ 都由该质点经历，且 $\bm x-\bm x_0$ 的“模长”，即对任意事件 $\bm x_{0},\bm x \in\R^{3+1}$ 和任意惯性基，$\sqrt{-\eta_{\mu\nu}\Delta x^{\mu}\Delta x^{\nu}}$ 就是由该质点携带的钟所记录的事件时间间隔。对于其他任意惯性观者来说，这个质点看起来是自由而不受力的，因为其以不变速度沿直线运动。这使我们可以有如下定义：若 $\bm x-\bm x_0$ 类时，则在 $\R^{3+1}$ 中过 $\bm x_{0}$ 和 $\bm x$ 的直线称为\textit{自由质点世界线}，且  
+    \eq{\Delta \tau=\tau\left(\bm x-\bm x_0\right)=\sqrt{-\eta_{\mu\nu}\Delta x^{\mu}\Delta x^{\nu}}}
+    就是 $\bm x_{0}$ 和 $\bm x$ 间的固有时。可见 $\tau\left(\bm x-\bm x_0\right)$ 就是 $\bm x-\bm x_0$ 的模长，衡量自身局部或内部演化的物理过程的时间。这不同于欧氏几何的长度，其满足的不是欧氏三角不等式，而是如下“反转”形式：设 $\bm x,\bm A,\bm B$ 是 $\R^{3+1}$ 中的事件，且使 $\bm x-\bm B$ 和 $\bm B-\bm A$ 均为指向未来的类时矢量，则 $\bm x-\bm A=(\bm x-\bm B)+\left(\bm B-\bm A\right)$ 亦是类时的，且
+    \eq{\tau\left(\bm x-\bm A\right) \geqslant \tau(\bm x-\bm B)+\tau\left(\bm B-\bm A\right),}
+    当且仅当 $\bm x-\bm B$ 和 $\bm B-\bm A$ 共线时取等。这将导致很有意思的事实：若两个质点都经历了 $\bm x$ 和 $\bm A$，则自由的那一个(也即静止在某惯性坐标系中)会需要更长的时间等候第二个事件发生，因为做变速运动的另一时钟整体走时较慢。
+    这一现象的形象描述是\textbf{双生子佯谬}：
+    即双胞胎之一选择从地球（视为惯性系）启程，乘飞船在太空中遨游，凯旋时将比呆在地球上的那位更年轻。
+    \begin{figure}[ht]
+        \centering
+\tikzset{every picture/.style={line width=0.75pt}} %set default line width to 0.75pt        
+    \begin{tikzpicture}[x=0.75pt,y=0.75pt,yscale=-.8,xscale=.8]
+    %uncomment if require: \path (0,300); %set diagram left start at 0, and has height of 300
+    
+    %Straight Lines [id:da9902577863143001] 
+    \draw    (31.06,291) -- (31.06,7.25) ;
+    %Curve Lines [id:da8344371158566737] 
+    \draw    (31.06,7.25) .. controls (90.77,56.91) and (-9.72,103.01) .. (16.29,164.49) .. controls (44.66,229.52) and (73.04,261.44) .. (31.06,291) ;
+    %Straight Lines [id:da8246251836396055] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31,281.15) -- (42.51,281.15) ;
+    %Straight Lines [id:da5574605372447119] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31.68,268.29) -- (49.28,268.29) ;
+    %Straight Lines [id:da10200351936545982] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31,254.07) -- (52.67,254.07) ;
+    %Straight Lines [id:da3933438820333759] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31.68,240.52) -- (49.28,240.52) ;
+    %Straight Lines [id:da17620903529596643] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31,227.66) -- (45.9,227.66) ;
+    %Straight Lines [id:da5383898334043982] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31,214.79) -- (39.8,214.79) ;
+    %Straight Lines [id:da44169950435423133] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (20.36,174.16) -- (31.68,174.16) ;
+    %Straight Lines [id:da03579390956610573] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (14.94,160.62) -- (31.39,160.62) ;
+    %Straight Lines [id:da04148346071684661] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (12.23,146.69) -- (31,146.69) ;
+    %Straight Lines [id:da012588502300447058] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (13.39,132.38) -- (31,132.38) ;
+    %Straight Lines [id:da8794301668002054] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (16.49,119.99) -- (31.39,119.99) ;
+    %Straight Lines [id:da5852365433886597] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (22.68,106.06) -- (31.39,106.06) ;
+    %Straight Lines [id:da07335900855364019] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31.39,78.69) -- (37.77,78.69) ;
+    %Straight Lines [id:da1300205985908438] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31,65.53) -- (44.35,65.53) ;
+    %Straight Lines [id:da9022972489957493] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31.39,51.6) -- (48.99,51.6) ;
+    %Straight Lines [id:da5025961077025585] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31.77,38.45) -- (50.15,38.45) ;
+    %Straight Lines [id:da2804276772933971] 
+    \draw  [dash pattern={on 2.25pt off 0.75pt}]  (31.39,24.9) -- (45.9,24.9) ;
+    \end{tikzpicture}
+        \caption{双生子佯谬}
+    \end{figure}
+
+
+    对于任意类时世界线仍有双生子佯谬关系。$\bm x-\bm x_0$ 类时且指向未来，当且仅当存在一条类时世界线 $\alpha$，其中 $\alpha\left(\tau_{0}\right)=x_{0}$ 和 $\alpha\left(\tau_{1}\right)=x$，且固有时间满足 $T(\alpha) \leqslant \tau\left(\bm x-\bm x_0\right)$，这里当且仅当 $\alpha$ 是类时直线时取等。
+        这是因为，$\R^{3+1}$ 中任意两个事件间存在唯一的直线，这样就总可以这条直线建立惯性系，而连接两个事件的任意类时曲线都会比这条直线长（按闵氏度规衡量）。可将惯性世界线分为若干微小片段来看到这一点。对每一片段，竖直线上经历的固有时都是 $\d\tau'=\d t$，但做水平的同时线以截取曲线，则斜边所经历的固有时是 $\d\tau=\sqrt{\d t^2-\d x^2}$，故 $\d\tau<\d\tau'$。
+
+\subsection{动力学}
+
+下面均默认 $m$ 为静质量。
+非光子的质点的\textbf{相对论性动量}或 \textbf{3-动量}定义为
+    \eq{
+        \bm p=\gamma m\bm u.
+    }
+    简称 \textbf{3-动量}。\textbf{能量}定义为
+    \eq{
+        E=\gamma m c^2.
+    }
+    \textbf{动能}定义为
+    \eq{
+        E_k=E-mc^2=(\gamma-1)mc^2.
+    }
+    此外还有两个在现代理论中已不再使用的概念：$m_k=\gamma m$ 称为动质量，$E_0=m c^2$ 称为静能。
+
+这样的定义可使动量守恒、能量守恒得以保留。
+
+沿用“力是动量变化率”这一定义，则
+    \eq{
+        \bm f=m\dv{(\gamma \bm u)}{t}=\gamma^3 m\dv{\bm u}{t}.
+    }
+
+能量和 3-动量的关系为 Einstein 质壳关系
+    \eq{
+        E^2=m^2c^4+p^2c^2.
+    }
+
+光子没有静质量，能量应按 $E=h\nu$ 定义。3-动量应按质壳关系去定义：
+    \eq{\bm p=\frac{E}{c}\bm k,}
+    其中 $\bm k$ 是传播方向的单位矢量（三维波矢）。动质量可定义为 $m_k=E/c^2$。
+
+\section{作用量原理}
+
+先回到经典力学。设系统由广义坐标 $q^i(t)$ 描述，速度为 $\dot q^i=\d q^i/\d t$，给定 Lagrange 函数
+\[
+    L=L(q^i,\dot q^i,t).
+\]
+从时刻 $t_1$ 到 $t_2$ 的\textbf{作用量}定义为
+\eq{
+    S[q]=\int_{t_1}^{t_2}L(q^i,\dot q^i,t)\,\d t.
+}
+真实运动由作用量驻定给出，即在端点固定
+\[
+    \delta q^i(t_1)=\delta q^i(t_2)=0
+\]
+的所有变分中满足 $\delta S=0$。直接计算有
+\begin{align*}
+    \delta S
+    &=\int_{t_1}^{t_2}\left(\pdv{L}{q^i}\delta q^i+\pdv{L}{\dot q^i}\delta \dot q^i\right)\d t\\
+    &=\int_{t_1}^{t_2}\left(\pdv{L}{q^i}-\dv{t}\pdv{L}{\dot q^i}\right)\delta q^i\,\d t
+    +\left.\pdv{L}{\dot q^i}\delta q^i\right|_{t_1}^{t_2}.
+\end{align*}
+端点固定使边界项为零，而 $\delta q^i$ 在中间任意，所以得到 Euler-Lagrange 方程
+\eq{
+    \dv{t}\pdv{L}{\dot q^i}-\pdv{L}{q^i}=0.
+}
+例如在 Descartes 坐标中取
+\eq{
+    L=\frac{1}{2}m|\dot{\bm x}|^2-V(\bm x),
+}
+则 Euler-Lagrange 方程化为
+\[
+    m\ddot{\bm x}=-\grad V,
+\]
+也就是 Newton 方程。
+
+由 Lagrange 函数定义\textbf{正则动量}
+\eq{
+    p_i=\pdv{L}{\dot q^i}.
+}
+若可以反解 $\dot q^i=\dot q^i(q,p,t)$，则可作 Legendre 变换定义\textbf{Hamilton 函数}（或哈氏量）
+\eq{
+    H(q,p,t)=p_i\dot q^i-L.
+}
+对其求变分，
+\begin{align*}
+    \d H
+    &=\dot q^i\,\d p_i+p_i\,\d\dot q^i-\pdv{L}{q^i}\d q^i-\pdv{L}{\dot q^i}\d\dot q^i-\pdv{L}{t}\d t\\
+    &=\dot q^i\,\d p_i-\dot p_i\,\d q^i-\pdv{L}{t}\d t,
+\end{align*}
+其中使用了 $p_i=\partial L/\partial\dot q^i$ 和 Euler-Lagrange 方程 $\dot p_i=\partial L/\partial q^i$。因此 Hamilton 方程为
+\eq{
+    \dot q^i=\pdv{H}{p_i},\quad
+    \dot p_i=-\pdv{H}{q^i},\quad
+    \pdv{H}{t}=-\pdv{L}{t}.
+}
+若 $L$ 不显含时间，则 $H$ 守恒；对 $L=T-V$ 且 $T$ 为速度二次型的通常系统，$H=T+V$，即总能量。
+
+现在把上述想法推广到四维时空。自由质点的作用量不应依赖于世界线参数如何选取，而只应依赖于世界线自身的 Lorentz 不变量。对类时世界线 $x^\mu(\lambda)$，固有时满足
+\[
+    c^2\d\tau^2=-\eta_{\mu\nu}\d x^\mu\d x^\nu,
+\]
+所以自由粒子的相对论作用量取为
+\eq{
+    S=-mc^2\int \d\tau=-mc\int\sqrt{-\eta_{\mu\nu}\dv{x^\mu}{\lambda}\dv{x^\nu}{\lambda}}\,\d\lambda.
+}
+负号的选择使低速极限下去掉常数 $-mc^2$ 后回到经典动能。若取某惯性系的坐标时间 $t$ 为参数，记 3-速度 $\bm u=\d\bm x/\d t$，则
+\eq{
+    \d\tau=\sqrt{1-\frac{u^2}{c^2}}\,\d t=\frac{\d t}{\gamma},
+}
+于是自由相对论粒子的 Lagrange 函数为
+\eq{
+    L=-mc^2\sqrt{1-\frac{u^2}{c^2}}.
+}
+其正则动量为
+\eq{
+    \bm p=\pdv{L}{\bm u}=\gamma m\bm u,
+}
+正是前文定义的相对论性 3-动量。相应 Hamilton 函数为
+\begin{align*}
+    H&=\bm p\vdot\bm u-L\\
+    &=\gamma m u^2+mc^2\sqrt{1-\frac{u^2}{c^2}}
+    =\gamma mc^2.
+\end{align*}
+故相对论能量就是
+\eq{
+    E=H=\gamma mc^2.
+}
+
+在四维语言中，定义\textbf{4-速度}
+\eq{
+    U^\mu=\dv{x^\mu}{\tau}=\gamma(c,\bm u),
+}
+它满足归一化关系
+\eq{
+    \eta_{\mu\nu}U^\mu U^\nu=-c^2.
+}
+\textbf{4-动量}定义为
+\eq{
+    P^\mu=mU^\mu=(\gamma mc,\gamma m\bm u)=\left(\frac{E}{c},\bm p\right).
+}
+降指标后 $P_\mu=\eta_{\mu\nu}P^\nu=(-E/c,\bm p)$，于是能量也可写成
+\eq{
+    E=-cP_0.
+}
+4-动量的模长给出 Lorentz 不变量
+\eq{
+    \eta_{\mu\nu}P^\mu P^\nu=-m^2c^2,
+}
+也即
+\eq{
+    E^2=p^2c^2+m^2c^4.
+}
+可见 3-动量和能量并不是彼此孤立的量，而是同一个 4-动量在某惯性系下的空间分量和时间分量。低速展开
+\[
+    E=\gamma mc^2=mc^2+\frac{1}{2}mu^2+O(u^4/c^2)
+\]
+说明静能 $mc^2$ 只是相对论能量中的常数项，而其后第一项正是经典动能。
+
+\section{U(1) 对称性}
+
+先讨论相对论性场论的一般作用量原理。设场变量为 $\varphi^a(x)$，其中 $a$ 标记不同场分量，$x^\mu=(ct,x,y,z)$。场的 Lagrange 密度写作
+\[
+    \Lag=\Lag(\varphi^a,\partial_\mu\varphi^a,x^\mu),
+\]
+作用量为
+\eq{
+    S[\varphi]=\int_\Omega \Lag\,\d[4]x.
+}
+这里整体常数约定不影响变分方程。取区域边界上固定的变分 $\delta\varphi^a|_{\partial\Omega}=0$，则
+\begin{align*}
+    \delta S
+    &=\int_\Omega\left(
+    \frac{\partial\Lag}{\partial\varphi^a}\delta\varphi^a
+    +\frac{\partial\Lag}{\partial(\partial_\mu\varphi^a)}
+    \partial_\mu\delta\varphi^a
+    \right)\d[4]x\\
+    &=\int_\Omega\left[
+    \frac{\partial\Lag}{\partial\varphi^a}
+    -\partial_\mu\left(
+    \frac{\partial\Lag}{\partial(\partial_\mu\varphi^a)}
+    \right)\right]\delta\varphi^a\,\d[4]x
+    +\int_{\partial\Omega}
+    \frac{\partial\Lag}{\partial(\partial_\mu\varphi^a)}
+    \delta\varphi^a\,\d\Sigma_\mu.
+\end{align*}
+边界项为零，而内部变分任意，故得到场的 Euler-Lagrange 方程
+\eq{
+    \partial_\mu\left(
+    \frac{\partial\Lag}{\partial(\partial_\mu\varphi^a)}
+    \right)-\frac{\partial\Lag}{\partial\varphi^a}=0.
+}
+
+若把 $t$ 作为演化参数，并写
+\[
+    L(t)=\iiint \Lag(\varphi^a,\dot\varphi^a,\partial_i\varphi^a,t)\,\d[3]x,
+\]
+则场的\textbf{正则动量密度}定义为
+\eq{
+    \pi_a=\frac{\partial\Lag}{\partial\dot\varphi^a}.
+}
+相应\textbf{Hamilton 密度}（或哈氏密度）为
+\eq{
+    \Ham=\pi_a\dot\varphi^a-\Lag,\quad
+    H=\iiint \Ham\,\d[3]x.
+}
+若 $\Ham=\Ham(\varphi^a,\pi_a,\partial_i\varphi^a,t)$，则 Hamilton 方程写为
+\eq{
+    \dot\varphi^a=\frac{\partial\Ham}{\partial\pi_a},\quad
+    \dot\pi_a=-\frac{\partial\Ham}{\partial\varphi^a}
+    +\partial_i\left(\frac{\partial\Ham}{\partial(\partial_i\varphi^a)}\right).
+}
+第二式中额外的空间散度项来自 $\Ham$ 对空间梯度 $\partial_i\varphi^a$ 的依赖。
+
+场论中能量和动量统一为\textbf{能动张量}。若 $\Lag$ 不显含时空坐标，则作用量在平移
+\[
+    x^\mu\mapsto x^\mu+\epsilon^\mu
+\]
+下不变。Noether 定理给出正则能动张量
+\eq{
+    {T^\mu}_\nu=
+    \frac{\partial\Lag}{\partial(\partial_\mu\varphi^a)}
+    \partial_\nu\varphi^a-\delta^\mu_\nu\Lag.
+}
+利用 Euler-Lagrange 方程可得
+\eq{
+    \partial_\mu {T^\mu}_\nu=0.
+}
+这四个连续性方程分别表达能量守恒和三维动量守恒。正则能动张量并不总是对称的；在相对论场论中常可通过加入一个恒等守恒的散度项，或通过对度规变分，得到对称的物理能动张量。
+
+电磁场可以从 $U(1)$ 规范对称性理解。若带电场 $\psi$ 具有整体相位对称性
+\[
+    \psi\mapsto \e^{\i q\alpha/\hbar}\psi,
+\]
+并要求 $\alpha$ 可随时空位置变化，即 $\alpha=\chi(x)$，则普通导数不再协变。为恢复局域 $U(1)$ 对称性，引入规范势 $A_\mu$ 和协变导数
+\eq{
+    D_\mu=\partial_\mu-\frac{\i q}{\hbar}A_\mu,\quad
+    \psi\mapsto \e^{\i q\chi/\hbar}\psi,\quad
+    A_\mu\mapsto A_\mu+\partial_\mu\chi.
+}
+这正是前面电势与磁矢势的规范自由度。按约定
+\eq{
+    A_\mu=\left(-\frac{\phi}{c},\bm A\right),
+}
+于是规范不变量为
+\eq{
+    F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
+}
+其分量为
+\[
+    F_{\mu\nu}=
+    \begin{pmatrix}
+    0&-E_x/c&-E_y/c&-E_z/c\\
+    E_x/c&0&B_z&-B_y\\
+    E_y/c&-B_z&0&B_x\\
+    E_z/c&B_y&-B_x&0
+    \end{pmatrix}.
+\]
+由 $F_{\mu\nu}$ 的定义自动有 Bianchi 恒等式
+\eq{
+    \partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}=0,
+}
+它等价于
+\eq{
+    \div\bm B=0,\quad \curl\bm E=-\pdv{\bm B}{t}.
+}
+
+再令 4-电流为
+\[
+    J^\mu=(c\rho,\bm J),
+\]
+电磁场与电流耦合的 Lagrange 密度取为
+\eq{
+    \Lag_{\mathrm{em}}
+    =-\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu}+J^\mu A_\mu.
+}
+对 $A_\nu$ 使用场的 Euler-Lagrange 方程：
+\begin{align*}
+    0
+    &=\frac{\partial\Lag_{\mathrm{em}}}{\partial A_\nu}
+    -\partial_\mu\left(
+    \frac{\partial\Lag_{\mathrm{em}}}{\partial(\partial_\mu A_\nu)}
+    \right)\\
+    &=J^\nu+\frac{1}{\mu_0}\partial_\mu F^{\mu\nu}.
+\end{align*}
+故非齐次 Maxwell 方程为
+\eq{
+    \partial_\mu F^{\mu\nu}=-\mu_0J^\nu.
+}
+展开其时间分量与空间分量，正是
+\eq{
+    \div\bm E=\frac{\rho}{\epsilon_0},\quad
+    \curl\bm B=\mu_0\bm J+\mu_0\epsilon_0\pdv{\bm E}{t}.
+}
+对该式再取 $\partial_\nu$，因 $F^{\mu\nu}$ 反对称，立即得到
+\[
+    \partial_\nu J^\nu=0,
+\]
+也就是电荷守恒。
+
+电磁场的对称能动张量为
+\eq{
+    T^{\mu\nu}_{\mathrm{em}}
+    =\frac{1}{\mu_0}\left(
+    F^{\mu\alpha}{F^\nu}_{\alpha}
+    -\frac{1}{4}\eta^{\mu\nu}F_{\alpha\beta}F^{\alpha\beta}
+    \right).
+}
+它在无源真空中满足
+\eq{
+    \partial_\mu T^{\mu\nu}_{\mathrm{em}}=0.
+}
+其 $00$ 分量是电磁能量密度
+\eq{
+    T^{00}_{\mathrm{em}}=\frac{\epsilon_0}{2}E^2+\frac{1}{2\mu_0}B^2,
+}
+而 $0i$ 分量对应 Poynting 矢量
+\eq{
+    \bm S=\frac{1}{\mu_0}\bm E\cross\bm B,\quad
+    S^i=cT^{0i}_{\mathrm{em}}.
+}
+

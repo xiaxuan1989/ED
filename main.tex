@@ -1,0 +1,36 @@
+\PassOptionsToPackage{quiet}{fontspec}
+\documentclass[12pt,a4paper,twoside]{book}
+\input{preamble.tex}
+
+\begin{document}
+\frontmatter
+\maketitle
+\setcounter{page}{0}
+\thispagestyle{empty}
+\tableofcontents %目录
+
+\newpage
+\pagenumbering{arabic}
+
+\mainmatter
+\include{chpt01.tex}
+\include{chpt02.tex}
+
+\begin{comment}
+\subsubsection{静电屏蔽}
+
+\subsection{直流电流}
+
+\subsection{交流电流}
+\end{comment}
+
+\chapter{变化}
+\subsection{推迟势}
+
+然而在引力作用下，各质元 $\bm r_i$ 往往与时间 $t$ 有关，与其关注某一质元的运动，不如固定 $\bm r$ 而考察密度场在此处的变化，因此我们不会写 $\rho(\bm r_i(t))$，而是写 $\rho(\bm r,t)$。
+
+\chapter{带电粒子的运动}
+
+\backmatter
+
+\end{document}

@@ -1,0 +1,194 @@
+\chapter{静电学}
+
+\section{自能}
+
+先区分两种不同的势能。若带电物处在给定的\textbf{外部}电势 $\phi$ 中，且此 $\phi$ 不是这团电荷自身产生的势，则势能为
+\eq{
+    V=\iiint \rho(\bm x)\phi(\bm x)\,\d[3]x.
+}
+对点电荷分布 $\rho(\bm x)=\sum_i q_i\delta(\bm x-\bm x_i)$，这退化为
+\[
+    V=\sum_i q_i\phi(\bm x_i).
+\]
+这里没有因子 $1/2$，因为外部势已经给定，每一小块电荷都只同外部场相互作用一次。
+
+若讨论电荷分布自身产生的静电场，则情况不同。令
+\eq{
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}\iiint
+    \frac{\rho(\bm x')}{|\bm x-\bm x'|}\,\d[3]x',
+}
+则从无穷远逐步搬运电荷来建立该分布时，新搬来的电荷只应同已经存在的电荷相互作用。连续极限下每一对电荷会在 $\iiint\rho\phi\,\d[3]x$ 中被数两次，因此自静电力能为
+\begin{align*}
+    U
+    &=\frac{1}{2}\iiint \rho(\bm x)\phi(\bm x)\,\d[3]x\\
+    &=\frac{1}{2}\frac{1}{4\pi\epsilon_0}\iiint\iiint
+    \frac{\rho(\bm x)\rho(\bm x')}{|\bm x-\bm x'|}\,\d[3]x\,\d[3]x'.
+\end{align*}
+这个式子也可写成场能形式。利用静电学中的
+\[
+    \rho=\epsilon_0\div\bm E,\quad \bm E=-\grad\phi,
+\]
+并假定电荷局域在有限区域内且无穷远处边界项消失，则
+\begin{align*}
+    \frac{1}{2}\iiint \rho\phi\,\d[3]x
+    &=\frac{\epsilon_0}{2}\iiint \phi\,\div\bm E\,\d[3]x\\
+    &=\frac{\epsilon_0}{2}\oiint_{\infty}\phi\bm E\vdot\d\bm S
+    -\frac{\epsilon_0}{2}\iiint \grad\phi\vdot\bm E\,\d[3]x\\
+    &=\frac{\epsilon_0}{2}\iiint |\bm E|^2\,\d[3]x.
+\end{align*}
+于是
+\eq{
+    U=\frac{\epsilon_0}{2}\iiint |\bm E|^2\,\d[3]x
+    =\frac{1}{2}\iiint \rho\phi\,\d[3]x.
+}
+这说明静电能既可看成电荷之间相互作用的势能，也可看成储存在电场中的能量，能量密度为
+\eq{
+    u_E=\frac{\epsilon_0}{2}|\bm E|^2.
+}
+
+如果总电势分解为 $\phi=\phi_{\mathrm{ext}}+\phi_{\mathrm{self}}$，则带电物的总势能应写作
+\eq{
+    V_{\mathrm{tot}}=\iiint\rho\phi_{\mathrm{ext}}\,\d[3]x
+    +\frac{1}{2}\iiint\rho\phi_{\mathrm{self}}\,\d[3]x.
+}
+第一项是外场对带电物的势能，第二项是这团电荷自身的组装能。若误把总势直接代入 $\iiint\rho\phi\,\d[3]x$，就会把自相互作用多算一倍。
+
+自能的困难在点电荷处最明显。单一点电荷的电场大小为
+\[
+    |\bm E|=\frac{q}{4\pi\epsilon_0 r^2}.
+\]
+若在半径 $a$ 内截去奇点，只积分 $r>a$，则
+\begin{align*}
+    U(a)
+    &=\frac{\epsilon_0}{2}\int_a^\infty
+    \left(\frac{q}{4\pi\epsilon_0 r^2}\right)^2 4\pi r^2\,\d r\\
+    &=\frac{q^2}{8\pi\epsilon_0 a}.
+\end{align*}
+当 $a\to0$ 时 $U(a)\to\infty$。这不是远处场的发散，而是短距离处 $E\sim r^{-2}$ 太强造成的紫外发散。若把电荷涂抹成半径 $R$ 的有限带电体，自能可变为有限量；例如球壳的自能为 $q^2/(8\pi\epsilon_0 R)$，均匀带电实心球的自能为 $3q^2/(20\pi\epsilon_0 R)$。但只要令 $R\to0$，发散仍会回来。
+
+所谓\textbf{截断}或\textbf{正规化}(regularization)，就是先引入一个短距离参数来让表达式有意义，例如排除 $r<a$ 的区域，或把点电荷的 $\delta$ 函数替换成宽度为 $a$ 的光滑分布 $\rho_a$。正规化后的量依赖于人为参数 $a$，所以它本身通常不是最终物理答案。对多个点电荷，场能可形式上分解为
+\[
+    \frac{\epsilon_0}{2}\iiint \Big|\sum_i\bm E_i\Big|^2\d[3]x
+    =\sum_i U_i^{\mathrm{self}}+\sum_{i<j}\frac{q_iq_j}{4\pi\epsilon_0|\bm x_i-\bm x_j|},
+\]
+其中每个 $U_i^{\mathrm{self}}$ 发散，但第二项的相互作用能是有限的。若只关心点电荷间相对位置改变带来的能量差，发散的自能常像一个与位置无关的常数，可被丢弃；但若关心粒子的总质量或辐射反作用，它就不能简单忽略。
+
+这正是\textbf{重整化}(renormalization)思想的经典原型。带电粒子的观测质量应包含其机械质量和电磁自能，
+\[
+    m_{\mathrm{obs}}c^2=m_{\mathrm{bare}}c^2+U(a).
+\]
+当截断 $a$ 改变时，$U(a)$ 改变；若同时调整不可直接观测的裸质量 $m_{\mathrm{bare}}$，使观测质量 $m_{\mathrm{obs}}$ 保持不变，则可把对短距离细节的依赖吸收到少数物理参数中。量子场论中的发散更系统地出现在圈图积分里，正规化先让积分成为可操作的有限表达式，重整化再把截断依赖吸收到质量、电荷、场强归一化等参数中。经典静电自能因而提供了一个重要启发：点粒子和场的局域相互作用天然会探测任意短距离，若理论没有给出短距离结构，就必须说明哪些无限大或截断依赖可以被重新定义为可测参数，哪些才是真正的物理预言。
+
+
+\section{多极展开}
+
+设电荷分布局域在原点附近尺度 $a$ 内，而观测点 $\bm x$ 满足 $r=|\bm x|\gg a$。电势为
+\eq{
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}\iiint
+    \frac{\rho(\bm x')}{|\bm x-\bm x'|}\,\d[3]x'.
+}
+对核函数在 $\bm x'=0$ 处作 Taylor 展开，
+\begin{align*}
+    \frac{1}{|\bm x-\bm x'|}
+    &=\e^{-x'^k\partial_k}\frac{1}{r}\\
+    &=\frac{1}{r}-x'^i\partial_i\frac{1}{r}
+    +\frac{1}{2}x'^i x'^j\partial_i\partial_j\frac{1}{r}
+    -\frac{1}{6}x'^i x'^j x'^k\partial_i\partial_j\partial_k\frac{1}{r}+\cdots\\
+    &=\frac{1}{r}+\frac{x^i x'^i}{r^3}
+    +\frac{1}{2}\frac{(3x^i x^j-r^2\delta^{ij})x'^i x'^j}{r^5}\\
+    &\quad+\frac{1}{6}
+    \frac{\left[15x^i x^j x^k-3r^2(\delta^{ij}x^k+\delta^{ik}x^j+\delta^{jk}x^i)\right]x'^i x'^j x'^k}{r^7}
+    +\cdots.
+\end{align*}
+这里采用的是\textbf{张量的指标写法}：$i,j,k=1,2,3$ 是空间指标，重复指标默认求和，如 $x^k x'^k=x^1x'^1+x^2x'^2+x^3x'^3$。在 Euclid 空间中可用 $\delta_{ij}$ 升降指标，所以 $x_i$ 和 $x^i$ 不必严格区分；上式中的 $x^i$ 不是幂次，而是第 $i$ 个分量。
+
+把展开代回电势，就得到按 $1/r$ 阶次排列的远场展开。定义总电荷、偶极矩以及原始二阶、三阶矩为
+\eq{
+    Q=\iiint\rho\,\d[3]x',\quad
+    p^i=\iiint\rho x'^i\,\d[3]x',\quad
+    M^{ij}=\iiint\rho x'^i x'^j\,\d[3]x',\quad
+    M^{ijk}=\iiint\rho x'^i x'^j x'^k\,\d[3]x'.
+}
+则
+\begin{align*}
+    \phi(\bm x)
+    &=\frac{1}{4\pi\epsilon_0}\left[
+    \frac{Q}{r}+\frac{p^i x^i}{r^3}
+    +\frac{1}{2}\frac{M^{ij}(3x^i x^j-r^2\delta^{ij})}{r^5}\right.\\
+    &\quad\left.
+    +\frac{1}{6}\frac{M^{ijk}\left[15x^i x^j x^k-3r^2(\delta^{ij}x^k+\delta^{ik}x^j+\delta^{jk}x^i)\right]}{r^7}
+    +\cdots\right].
+\end{align*}
+由于观测点不在源区，$1/r$ 满足 Laplace 方程，矩张量中含迹的部分不会给出新的远场结构。因此常改用对称无迹矩。二阶的\textbf{四极矩}定义为
+\eq{
+    Q^{ij}_{(2)}=\iiint \rho(\bm x')\left(3x'^i x'^j-r'^2\delta^{ij}\right)\,\d[3]x',
+}
+三阶的\textbf{八极矩}可定义为
+\eq{
+    Q^{ijk}_{(3)}=\iiint \rho(\bm x')\left[
+    15x'^i x'^j x'^k
+    -3r'^2(\delta^{ij}x'^k+\delta^{ik}x'^j+\delta^{jk}x'^i)
+    \right]\d[3]x'.
+}
+相应地，前几项可写作
+\eq{
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}\left[
+    \frac{Q}{r}+\frac{\bm p\vdot\bm x}{r^3}
+    +\frac{1}{2}\frac{Q^{ij}_{(2)}x^i x^j}{r^5}
+    +\frac{1}{6}\frac{Q^{ijk}_{(3)}x^i x^j x^k}{r^7}
+    +\cdots\right].
+}
+
+这些项依次称为\textbf{单极子}、\textbf{偶极子}、\textbf{四极子}、\textbf{八极子}等；对应的矩称为单极矩 $Q$、偶极矩 $\bm p$、四极矩 $Q^{ij}_{(2)}$、八极矩 $Q^{ijk}_{(3)}$。名称中的“单、偶、四、八”不是说只允许这些数目的点电荷，而是传统上把一个单极作相反平移差分得到偶极，再把偶极作相反平移差分得到四极，继续得到八极；每升一阶，理想模型中的极数翻倍。数学上更本质的分类是球谐函数的阶数 $\ell$，即 $\ell=0,1,2,3,\ldots$。三个电荷或五个电荷当然可以存在，但其远场会分解成这些不可约的 $\ell$ 阶多极矩，并不形成独立的“三极矩”或“五极矩”。
+
+举几个简单模型。单个点电荷 $q$ 位于原点时，
+\[
+    Q=q,\quad \bm p=\bm0,\quad Q^{ij}_{(2)}=0,\quad\cdots,
+\]
+因此 $\phi=q/(4\pi\epsilon_0 r)$。若 $+q$ 位于 $\bm d/2$，$-q$ 位于 $-\bm d/2$，则
+\[
+    Q=0,\quad \bm p=q\bm d,
+\]
+远处电势的主项为
+\[
+    \phi(\bm x)\simeq \frac{1}{4\pi\epsilon_0}\frac{\bm p\vdot\bm x}{r^3}
+    =\frac{1}{4\pi\epsilon_0}\frac{\bm p\vdot\bm n}{r^2},\quad \bm n=\frac{\bm x}{r}.
+\]
+这就是理想电偶极子的电势。
+
+再取沿 $z$ 轴的线性四极子：两个 $+q$ 分别位于 $z=\pm a$，一个 $-2q$ 位于原点。此时
+\[
+    Q=0,\quad \bm p=\bm0,
+\]
+而四极矩的非零分量为
+\[
+    Q^{xx}_{(2)}=Q^{yy}_{(2)}=-2qa^2,\quad Q^{zz}_{(2)}=4qa^2.
+\]
+于是远处主项为
+\[
+    \phi(\bm x)\simeq \frac{1}{4\pi\epsilon_0}
+    \frac{qa^2}{r^3}(3\cos^2\theta-1),
+\]
+其中 $\theta$ 是 $\bm x$ 与 $z$ 轴的夹角。可见当总电荷和偶极矩都因对称性消失时，四极矩成为远场主导项。
+
+八极子的一个模型是立方体八个顶点 $(\sigma_x a,\sigma_y a,\sigma_z a)$ 上放电荷
+\[
+    q_{\sigma_x\sigma_y\sigma_z}=q\,\sigma_x\sigma_y\sigma_z,\quad \sigma_x,\sigma_y,\sigma_z=\pm1.
+\]
+由对称性可知单极、偶极、四极矩全为零，而三阶矩中只有含 $xyz$ 的分量留下。远处主项为
+\[
+    \phi(\bm x)\simeq \frac{1}{4\pi\epsilon_0}\frac{120qa^3 xyz}{r^7}.
+\]
+这个例子说明，越高阶的多极矩衰减越快；若低阶矩被对称性消去，远场才会显露高阶结构。
+
+实际计算多极展开时，通常按如下步骤进行：先选定展开原点，使源区尺度 $a$ 相对观测距离 $r$ 足够小；再由对称性判断哪些矩必为零；然后计算最低非零矩，并按需要保留有限阶。若 $Q\neq0$，远场主导项总是单极项；若 $Q=0$，则偶极矩与原点选择无关；若 $Q=0,\bm p=\bm0$，四极矩也与原点选择无关。这个性质使中性分子、原子核形变、局域电荷云等系统可用少数矩来描述远处电场。
+
+多极展开的应用很广。它可用来近似计算远场电势和电场，判断分子在外电场中的取向能，给数值电磁学提供远边界条件，也可解释为什么中性但有偶极矩的分子远场按 $1/r^2$ 衰减，而既无偶极矩又有四极矩的体系远场按 $1/r^3$ 衰减。若外部电势在源区内变化缓慢，还可反过来展开相互作用能
+\begin{align*}
+    V&=\iiint\rho(\bm x')\phi_{\mathrm{ext}}(\bm x')\,\d[3]x'\\
+    &=Q\phi_{\mathrm{ext}}(\bm0)-\bm p\vdot\bm E_{\mathrm{ext}}(\bm0)
+    +\frac{1}{6}Q^{ij}_{(2)}\partial_i\partial_j\phi_{\mathrm{ext}}(\bm0)+\cdots\\
+    &=Q\phi_{\mathrm{ext}}(\bm0)-\bm p\vdot\bm E_{\mathrm{ext}}(\bm0)
+    -\frac{1}{6}Q^{ij}_{(2)}\partial_i E_{\mathrm{ext}}^j(\bm0)+\cdots,
+\end{align*}
+这里假定源区附近没有外部电荷，使 $\nabla^2\phi_{\mathrm{ext}}=0$。第一项给总电荷在外势中的能量，第二项给偶极子在外电场中的能量，第三项说明四极矩耦合的不是均匀电场本身，而是电场梯度。
