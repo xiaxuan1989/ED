@@ -1,2 +1,599 @@
-\chapter{电磁波}
+\chapter{电磁波与辐射}
 
+前面已经从 Maxwell 方程推出了电磁扰动的有限传播速度，并在势论中得到推迟势。本章把这两条线索合在一起：一方面，在无源区域中 Maxwell 方程的本征模就是电磁波；另一方面，局域源的时变部分通过推迟势向外送出 $1/R$ 的辐射场。前者强调波的传播、偏振、边界和模式，后者强调加速电荷和时变多极矩如何把能量动量带到无穷远。最后，辐射带走能量动量必然反作用于源本身，这将暴露经典点电荷理论的概念边界。
+
+\section{电磁波}
+
+真空无源区满足
+\begin{align*}
+    \div\bm E&=0,& \curl\bm E&=-\pdv{\bm B}{t},\\
+    \div\bm B&=0,& \curl\bm B&=\mu_0\epsilon_0\pdv{\bm E}{t}.
+\end{align*}
+对 Faraday 定律取旋度，并用恒等式
+\[
+    \curl(\curl\bm E)=\grad(\div\bm E)-\nabla^2\bm E,
+\]
+得
+\[
+    -\nabla^2\bm E=-\pdv{}{t}\curl\bm B
+    =-\mu_0\epsilon_0\pdv[2]{\bm E}{t}.
+\]
+因此
+\eq{
+    \nabla^2\bm E-\frac{1}{c^2}\pdv[2]{\bm E}{t}=0,\quad
+    c=\frac{1}{\sqrt{\mu_0\epsilon_0}}.
+}
+同理
+\eq{
+    \nabla^2\bm B-\frac{1}{c^2}\pdv[2]{\bm B}{t}=0.
+}
+这说明电磁场自身就是可传播的动力学自由度。它不是静态 Coulomb 场和 Biot-Savart 场的瞬时重排，而是在无源区域中仍可独立存在并携带能量动量的场。
+
+由于方程是线性的，最基本的本征解是平面波。取复数记号
+\[
+    \bm E(\bm x,t)=\operatorname{Re}\left(\bm{\mathcal E}\e^{\i(\bm k\vdot\bm x-\omega t)}\right),\quad
+    \bm B(\bm x,t)=\operatorname{Re}\left(\bm{\mathcal B}\e^{\i(\bm k\vdot\bm x-\omega t)}\right).
+\]
+代入波动方程得色散关系
+\eq{
+    \omega^2=c^2k^2,\quad k=|\bm k|.
+}
+再代入 Maxwell 方程本身，得到
+\eq{
+    \bm k\vdot\bm{\mathcal E}=0,\quad
+    \bm k\vdot\bm{\mathcal B}=0,\quad
+    \bm{\mathcal B}=\frac{1}{\omega}\bm k\cross\bm{\mathcal E}.
+}
+所以真空电磁波是\textbf{横波}(transverse wave)：$\bm E,\bm B,\bm k$ 两两垂直，且
+\[
+    |\bm{\mathcal B}|=\frac{|\bm{\mathcal E}|}{c}.
+\]
+若记 $\bm n=\bm k/k$，则
+\eq{
+    \bm B=\frac{1}{c}\bm n\cross\bm E.
+}
+
+相位面由 $\bm k\vdot\bm x-\omega t=\text{常数}$ 给出，其传播速度为\textbf{相速度}(phase velocity)
+\eq{
+    v_{\mathrm p}=\frac{\omega}{k}=c.
+}
+更一般地，若波包由窄带 Fourier 模组成，其包络速度为\textbf{群速度}(group velocity)
+\eq{
+    \bm v_{\mathrm g}=\grad_{\bm k}\omega.
+}
+真空中 $\omega=ck$，故 $\bm v_{\mathrm g}=c\bm n$。在有色散介质中 $\omega(k)$ 不再线性，相速度和群速度会不同；能量和信息通常随群速度传播，但在吸收强或强色散区还需用更谨慎的能量速度或因果响应分析。
+
+电磁波携带能量。由 Maxwell 方程可推导 Poynting 定理。用 $\bm E\vdot(\curl\bm B)/\mu_0-\bm B\vdot(\curl\bm E)/\mu_0$，并使用
+\[
+    \div(\bm E\cross\bm B)=\bm B\vdot\curl\bm E-\bm E\vdot\curl\bm B,
+\]
+得
+\eq{
+    \pdv{}{t}\left(\frac{\epsilon_0}{2}E^2+\frac{1}{2\mu_0}B^2\right)
+    +\div\left(\frac{1}{\mu_0}\bm E\cross\bm B\right)
+    =-\bm J\vdot\bm E.
+}
+因此定义电磁能量密度和 Poynting 矢量
+\eq{
+    u=\frac{\epsilon_0}{2}E^2+\frac{1}{2\mu_0}B^2,\quad
+    \bm S=\frac{1}{\mu_0}\bm E\cross\bm B.
+}
+$\bm J\vdot\bm E$ 是场对物质做功的功率密度。无源区中，能量守恒写作 $\partial_tu+\div\bm S=0$。
+
+对单色真空平面波，电能密度和磁能密度瞬时相等：
+\[
+    \frac{\epsilon_0}{2}E^2=\frac{1}{2\mu_0}B^2.
+\]
+若用复振幅，时间平均 Poynting 矢量为
+\eq{
+    \langle\bm S\rangle=\frac{1}{2\mu_0}\operatorname{Re}(\bm{\mathcal E}\cross\bm{\mathcal B}^*)
+    =\frac{|\bm{\mathcal E}|^2}{2\mu_0c}\bm n
+    =\frac{\epsilon_0c}{2}|\bm{\mathcal E}|^2\bm n.
+}
+其大小 $I=|\langle\bm S\rangle|$ 称为\textbf{强度}(intensity)。电磁动量密度为
+\eq{
+    \bm g=\frac{\bm S}{c^2}=\epsilon_0\bm E\cross\bm B.
+}
+若一束平面波被完全吸收，单位面积受到的压强为
+\eq{
+    p_{\mathrm{abs}}=\frac{I}{c};
+}
+若被理想镜面正入射反射，动量反向，压强为
+\eq{
+    p_{\mathrm{refl}}=\frac{2I}{c}.
+}
+这就是\textbf{辐射压}(radiation pressure)。量纲上 $I/c$ 是能量通量除以速度，即动量通量。
+
+偏振描述的是横向电场端点在垂直于传播方向平面中的运动。取 $\bm n=\bm k/k$，令 $\bm e_1,\bm e_2$ 为横向正交基。单色波可写为
+\[
+    \bm{\mathcal E}=E_1\e^{\i\alpha_1}\bm e_1+E_2\e^{\i\alpha_2}\bm e_2.
+\]
+把整体相位吸收入 $\theta=\bm k\vdot\bm x-\omega t$，记 $\delta=\alpha_2-\alpha_1$，则
+\eq{
+    \bm E=E_1\cos\theta\,\bm e_1+E_2\cos(\theta+\delta)\,\bm e_2.
+}
+若 $\delta=0$ 或 $\pi$，电场端点沿直线往复，称为\textbf{线偏振}(linear polarization)。若 $E_1=E_2$ 且 $\delta=\pm\pi/2$，端点为圆，称为\textbf{圆偏振}(circular polarization)。一般情形为\textbf{椭圆偏振}(elliptical polarization)。
+
+光学中常用\textbf{Jones 矢量}(Jones vector)
+\eq{
+    \bm{\mathcal J}=\begin{pmatrix}E_1\e^{\i\alpha_1}\\ E_2\e^{\i\alpha_2}\end{pmatrix}
+}
+描述完全偏振的单色波。整体复相位不影响偏振，所以 Jones 矢量本质上描述两个横向分量的相对振幅和相位。若还要描述部分偏振或统计混合，可用\textbf{Stokes 参数}(Stokes parameters)。在约定横向复振幅为 $(\mathcal E_1,\mathcal E_2)$ 时，可定义
+\begin{align*}
+    S_0&=|\mathcal E_1|^2+|\mathcal E_2|^2,&
+    S_1&=|\mathcal E_1|^2-|\mathcal E_2|^2,\\
+    S_2&=2\operatorname{Re}(\mathcal E_1\mathcal E_2^*),&
+    S_3&=-2\operatorname{Im}(\mathcal E_1\mathcal E_2^*).
+\end{align*}
+$S_0$ 与强度成正比，$(S_1,S_2,S_3)$ 描述偏振状态。完全偏振满足 $S_1^2+S_2^2+S_3^2=S_0^2$；部分偏振则小于此值。
+
+\section{介质中的波与边界问题}
+
+在均匀、各向同性、线性介质中，频域响应常写作
+\eq{
+    \bm D(\omega)=\epsilon(\omega)\bm E(\omega),\quad
+    \bm B(\omega)=\mu(\omega)\bm H(\omega).
+}
+若介质还具有 Ohm 电导率 $\sigma$，且采用时间因子 $\e^{-i\omega t}$，则 Ampere-Maxwell 方程中的
+\[
+    \bm J+\pdv{\bm D}{t}=\sigma\bm E-i\omega\epsilon\bm E
+    =-i\omega\left(\epsilon+\frac{i\sigma}{\omega}\right)\bm E.
+\]
+因此可引入复介电常数
+\eq{
+    \tilde\epsilon(\omega)=\epsilon(\omega)+\frac{i\sigma(\omega)}{\omega}.
+}
+平面波满足
+\eq{
+    k^2=\omega^2\mu(\omega)\tilde\epsilon(\omega).
+}
+定义复折射率
+\eq{
+    \tilde n(\omega)=\frac{ck}{\omega}
+    =\sqrt{\frac{\mu(\omega)\tilde\epsilon(\omega)}{\mu_0\epsilon_0}}.
+}
+若 $\tilde n=n+i\kappa$，则沿 $z$ 方向传播的波
+\[
+    \e^{i(kz-\omega t)}=\e^{i(n\omega z/c-\omega t)}\e^{-\kappa\omega z/c}
+\]
+振幅按吸收长度
+\eq{
+    \ell_{\mathrm{abs}}=\frac{c}{\kappa\omega}
+}
+衰减。强度按振幅平方衰减，故吸收系数为 $2\kappa\omega/c$。适用条件是介质可视为局域线性响应，且波长远大于微观结构尺度；若接近原子尺度或强非线性区，$\epsilon(\omega)$ 甚至局域本构关系本身都要重新考虑。
+
+色散来自 $\epsilon,\mu$ 对频率的依赖。无吸收时可取 $n(\omega)$ 为实数，
+\[
+    k(\omega)=\frac{n(\omega)\omega}{c}.
+\]
+相速度和群速度为
+\eq{
+    v_{\mathrm p}=\frac{\omega}{k}=\frac{c}{n(\omega)},\quad
+    v_{\mathrm g}=\dv{\omega}{k}
+    =\frac{c}{n+\omega\,\dv{n}{\omega}}.
+}
+在透明窗口内，波包以 $v_{\mathrm g}$ 传播。吸收不可忽略时，$k$ 为复数，严格的群速度解释要结合因果响应和 Kramers-Kronig 关系；不能简单把超光速相速度或异常群速度理解为超光速信号传播。
+
+界面问题由边界条件决定。设平面界面两侧为均匀介质，界面上无自由面电荷和自由面电流，则
+\eq{
+    \bm n\cross(\bm E_2-\bm E_1)=\bm0,\quad
+    \bm n\cross(\bm H_2-\bm H_1)=\bm0,
+}
+并且
+\[
+    \bm n\vdot(\bm D_2-\bm D_1)=0,\quad
+    \bm n\vdot(\bm B_2-\bm B_1)=0.
+\]
+相位在界面上必须对任意时间和界面坐标匹配，因此切向波矢连续：
+\eq{
+    \bm k_{1t}=\bm k_{2t}.
+}
+这给出 Snell 定律
+\eq{
+    n_1\sin\theta_i=n_2\sin\theta_t.
+}
+
+把电场分为垂直入射面的 $s$ 偏振和位于入射面的 $p$ 偏振。设介质波阻抗为
+\[
+    Z_a=\sqrt{\frac{\mu_a}{\epsilon_a}},\quad a=1,2,
+\]
+则 Fresnel 反射系数为
+\begin{align*}
+    r_s&=\frac{Z_2\cos\theta_i-Z_1\cos\theta_t}
+    {Z_2\cos\theta_i+Z_1\cos\theta_t},\\
+    r_p&=\frac{Z_2\cos\theta_t-Z_1\cos\theta_i}
+    {Z_2\cos\theta_t+Z_1\cos\theta_i}.
+\end{align*}
+透射系数可由切向电场连续给出：
+\[
+    t_s=1+r_s,\quad t_p=\frac{\cos\theta_i}{\cos\theta_t}(1+r_p)
+\]
+这里 $t_p$ 的定义取决于振幅投影约定，实际能流透射率必须用法向 Poynting 通量计算。对非磁介质 $\mu_1=\mu_2=\mu_0$，这些公式化为常见的 $n$ 形式。
+
+若 $n_1>n_2$，且
+\[
+    \sin\theta_i>\frac{n_2}{n_1},
+\]
+则 $\theta_t$ 变为复数，第二介质中不存在向远处传播的平面波，而是沿法向指数衰减的\textbf{倏逝波}(evanescent wave)。这称为\textbf{全反射}(total internal reflection)。虽然平均法向能流为零，界面附近仍有场渗入第二介质，渗透深度约为波长量级。
+
+对非磁介质，$p$ 偏振在特殊角度下反射为零。由 $r_p=0$ 得
+\eq{
+    \tan\theta_B=\frac{n_2}{n_1}.
+}
+$\theta_B$ 称为\textbf{Brewster 角}(Brewster angle)。此时反射光和折射光互相垂直，物理图像是：介质中的感生偶极子沿折射光的电场方向振荡，而偶极辐射在其振荡轴方向为零，因此不能向反射方向辐射 $p$ 偏振光。
+
+干涉和衍射本质上仍是 Maxwell 方程的线性叠加。若两束同频相干波在某点复振幅为 $\bm{\mathcal E}_1,\bm{\mathcal E}_2$，时间平均强度满足
+\[
+    I\propto |\bm{\mathcal E}_1+\bm{\mathcal E}_2|^2
+    =|\bm{\mathcal E}_1|^2+|\bm{\mathcal E}_2|^2
+    +2\operatorname{Re}(\bm{\mathcal E}_1\vdot\bm{\mathcal E}_2^*).
+\]
+相干项要求频率相同、相位关系稳定且偏振不正交。若偏振正交，即 $\bm{\mathcal E}_1\vdot\bm{\mathcal E}_2^*=0$，则没有普通强度干涉条纹。
+
+衍射可看成边界限制了可用的横向 Fourier 分量。Fraunhofer 远场近似中，孔径面上某一横向电场分布 $E_A(x',y')$ 在远处方向 $(k_x,k_y)$ 的振幅近似正比于
+\eq{
+    \mathcal E(k_x,k_y)\propto
+    \iint_A E_A(x',y')\e^{-i(k_xx'+k_yy')}\,\d x'\d y'.
+}
+这说明远场衍射图样是孔径场的 Fourier 变换。该标量近似要求孔径尺寸远大于波长、观察方向近轴、偏振变化不剧烈；在高数值孔径、亚波长结构或强矢量边界条件下，必须回到完整 Maxwell 边值问题。
+
+\section{波导、腔模与色散}
+
+从现代观点看，波导和谐振腔中的电磁波是带边界条件的 Maxwell 本征模。理想导体壁上满足
+\eq{
+    \bm n\cross\bm E=0,\quad \bm n\vdot\bm B=0.
+}
+能在导体内传播的并不是任意平面波，而是横向边界条件筛选出的离散或连续模式。
+
+考虑沿 $z$ 方向均匀的波导，所有场取形式
+\[
+    \bm E(\bm x,t)=\bm E(x,y)\e^{i(\beta z-\omega t)},\quad
+    \bm H(\bm x,t)=\bm H(x,y)\e^{i(\beta z-\omega t)}.
+\]
+在均匀填充介质中 $k^2=\omega^2\mu\epsilon$。纵向分量 $E_z,H_z$ 满足横向 Helmholtz 方程
+\eq{
+    \left(\nabla_\perp^2+k_c^2\right)E_z=0,\quad
+    \left(\nabla_\perp^2+k_c^2\right)H_z=0,
+}
+其中
+\eq{
+    \beta^2=k^2-k_c^2.
+}
+$k_c$ 由横向边界条件决定，称为截止波数。若 $\omega<\omega_c=k_c/\sqrt{\mu\epsilon}$，则 $\beta$ 为虚数，模式沿波导指数衰减，不能传播。这就是\textbf{截止频率}(cutoff frequency)。
+
+模式按纵向分量分类。若 $E_z=0$ 而 $H_z\ne0$，称为 \textbf{TE 模}(transverse electric mode)；若 $H_z=0$ 而 $E_z\ne0$，称为 \textbf{TM 模}(transverse magnetic mode)；若二者都为零，称为 \textbf{TEM 模}(transverse electromagnetic mode)。TEM 模没有截止频率，类似传输线上的电压电流波，但它需要至少两个导体来支持横向静电势差。单连通空心金属波导不能支持 TEM 模。
+
+对截面为 $0<x<a,0<y<b$ 的矩形金属波导，
+\eq{
+    k_c^2=\left(\frac{m\pi}{a}\right)^2+\left(\frac{n\pi}{b}\right)^2.
+}
+TM 模要求 $m,n\geqslant1$，因为 $E_z$ 在导体壁上为零；TE 模允许 $m,n$ 中一个为零，但不能同时为零。若 $a>b$，最低截止频率模式是 $\mathrm{TE}_{10}$：
+\eq{
+    \omega_c=\frac{\pi}{a\sqrt{\mu\epsilon}}.
+}
+传播常数为
+\eq{
+    \beta=\sqrt{\omega^2\mu\epsilon-k_c^2}.
+}
+相速度和群速度分别为
+\eq{
+    v_{\mathrm p}=\frac{\omega}{\beta},\quad
+    v_{\mathrm g}=\dv{\omega}{\beta}=\frac{\beta}{\omega\mu\epsilon}.
+}
+若介质中的光速为 $v=1/\sqrt{\mu\epsilon}$，则
+\eq{
+    v_{\mathrm p}v_{\mathrm g}=v^2.
+}
+$v_{\mathrm p}$ 可大于 $v$，但这不代表信号超光速；能量和调制包络随 $v_{\mathrm g}<v$ 传播。
+
+同轴线是支持 TEM 模的典型例子。内外导体半径为 $a,b$，横向场与静电圆柱电容器相同：
+\[
+    E_s=\frac{V}{s\ln(b/a)},\quad
+    H_\varphi=\frac{I}{2\pi s}.
+\]
+单位长度电容和电感为
+\[
+    C'=\frac{2\pi\epsilon}{\ln(b/a)},\quad
+    L'=\frac{\mu}{2\pi}\ln\frac{b}{a}.
+\]
+于是传输速度
+\eq{
+    v=\frac{1}{\sqrt{L'C'}}=\frac{1}{\sqrt{\mu\epsilon}},
+}
+特性阻抗
+\eq{
+    Z_0=\sqrt{\frac{L'}{C'}}=\frac{1}{2\pi}\sqrt{\frac{\mu}{\epsilon}}\ln\frac{b}{a}.
+}
+这连接了电路中的传输线理论和场的 TEM 正常模。
+
+若所有方向都被导体边界封闭，就得到谐振腔。矩形腔尺寸为 $a,b,d$ 时，理想导体边界使频率离散化：
+\eq{
+    \omega_{mnp}=\frac{1}{\sqrt{\mu\epsilon}}
+    \sqrt{\left(\frac{m\pi}{a}\right)^2+\left(\frac{n\pi}{b}\right)^2+\left(\frac{p\pi}{d}\right)^2}.
+}
+不同 TE/TM 模对 $m,n,p$ 的允许取值略有差异，但共同物理图像是：腔模是被边界来回反射后形成的驻波。实际腔壁有有限电导，介质也可能吸收，因此模式有有限线宽。常用品质因子
+\eq{
+    Q=\omega\frac{\text{储存能量}}{\text{每周期损失能量}}
+}
+描述腔的损耗。高 $Q$ 表示模式寿命长、频率选择性强。
+
+\section{推迟势与辐射场}
+
+在 Lorenz 规范中，势满足
+\eq{
+    \nabla^2\phi-\frac{1}{c^2}\pdv[2]{\phi}{t}=-\frac{\rho}{\epsilon_0},\quad
+    \nabla^2\bm A-\frac{1}{c^2}\pdv[2]{\bm A}{t}=-\mu_0\bm J.
+}
+第 6 章已得到推迟解
+\begin{align*}
+    \phi(\bm x,t)&=\frac{1}{4\pi\epsilon_0}\iiint
+    \frac{\rho(\bm x',t_R)}{|\bm x-\bm x'|}\,\d[3]x',\\
+    \bm A(\bm x,t)&=\frac{\mu_0}{4\pi}\iiint
+    \frac{\bm J(\bm x',t_R)}{|\bm x-\bm x'|}\,\d[3]x',
+\end{align*}
+其中
+\[
+    t_R=t-\frac{|\bm x-\bm x'|}{c}.
+\]
+辐射的根源就在这里：远处观测到的不是源的当前状态，而是源在过去光锥上的状态。若源随时间变化，推迟时间在源区不同位置略有不同，场中会出现不能用瞬时 Coulomb 或 Biot-Savart 图像消去的传播部分。
+
+设源局域在尺度 $d$ 内，观测点距离 $R=|\bm x|$ 很大。若 $R\gg d$，则
+\[
+    |\bm x-\bm x'|=R-\bm n\vdot\bm x'+O(d^2/R),\quad
+    \bm n=\frac{\bm x}{R}.
+\]
+若还满足长波条件
+\[
+    kd=\frac{\omega d}{c}\ll1,
+\]
+则源区各点的相位差小，可作多极展开。辐射区还要求
+\[
+    R\gg \lambda,\quad \lambda=\frac{2\pi c}{\omega},
+\]
+使 $1/R$ 项支配场强。这样可区分三个区域：
+
+近区满足 $R\ll\lambda$，场近似随源准静态调整，常含 $1/R^3,1/R^2$ 项；
+感应区满足 $d\ll R\lesssim\lambda$，推迟效应已重要但能流未完全表现为径向辐射；
+辐射区满足 $R\gg\lambda$，场主要为 $1/R$ 横向波，$\bm E,\bm B,\bm n$ 互相垂直，平均能流按 $1/R^2$ 衰减，从而穿过球面的总功率有限。
+
+在辐射区，$\bm A$ 的时间变化通常给出主导电场。取
+\[
+    \bm A(\bm x,t)\simeq\frac{\mu_0}{4\pi R}\iiint \bm J(\bm x',t-R/c)\,\d[3]x',
+\]
+并利用连续性方程可证明
+\eq{
+    \iiint \bm J(\bm x',t)\,\d[3]x'=\dv{\bm p}{t},
+    \quad
+    \bm p(t)=\iiint \rho(\bm x',t)\bm x'\,\d[3]x'.
+}
+证明很简单：对分量 $i$，
+\[
+    \dv{p^i}{t}=\iiint x'^i\pdv{\rho}{t}\,\d[3]x'
+    =-\iiint x'^i\partial'_jJ^j\,\d[3]x'
+    =\iiint J^i\,\d[3]x',
+\]
+其中边界项因源局域而消失。由此可见，最低阶时变辐射源是电偶极矩的时间变化。
+
+\section{偶极辐射与 Larmor 公式}
+
+在长波、非相对论条件
+\[
+    d\ll\lambda,\quad |\bm v|\ll c
+\]
+下，电偶极辐射是主导项。源的电偶极矩为 $\bm p(t)$。辐射区电磁场为
+\eq{
+    \bm E_{\mathrm{rad}}(\bm x,t)=\frac{1}{4\pi\epsilon_0c^2R}
+    \bm n\cross\left[\bm n\cross\ddot{\bm p}(t_R)\right],
+    \quad
+    \bm B_{\mathrm{rad}}=\frac{1}{c}\bm n\cross\bm E_{\mathrm{rad}},
+}
+其中 $t_R=t-R/c$，这里忽略了相对源尺度的相位差。这个公式清楚表达了辐射场的三个性质：它与 $\ddot{\bm p}$ 成正比，所以只有加速电荷或时变电流会辐射；它横向于 $\bm n$；它按 $1/R$ 衰减。
+
+设 $\theta$ 是 $\bm n$ 与 $\ddot{\bm p}$ 的夹角，则
+\[
+    |\bm n\cross(\bm n\cross\ddot{\bm p})|^2
+    =|\ddot{\bm p}|^2\sin^2\theta.
+\]
+辐射区平均或瞬时能流为
+\[
+    \bm S=\frac{1}{\mu_0}\bm E_{\mathrm{rad}}\cross\bm B_{\mathrm{rad}}
+    =\epsilon_0cE_{\mathrm{rad}}^2\bm n.
+\]
+于是单位立体角功率为
+\eq{
+    \dv{P}{\Omega}=R^2\bm S\vdot\bm n
+    =\frac{|\ddot{\bm p}(t_R)|^2}{16\pi^2\epsilon_0c^3}\sin^2\theta.
+}
+角分布呈甜甜圈形：沿偶极振荡轴方向不辐射，垂直方向最强。对全空间积分，利用
+\[
+    \int \sin^2\theta\,\d\Omega=\frac{8\pi}{3},
+\]
+得
+\eq{
+    P=\frac{|\ddot{\bm p}|^2}{6\pi\epsilon_0c^3}.
+}
+
+若电偶极矩作简谐振荡
+\[
+    \bm p(t)=\bm p_0\cos\omega t,
+\]
+则时间平均功率为
+\eq{
+    \langle P\rangle=\frac{\omega^4p_0^2}{12\pi\epsilon_0c^3}.
+}
+$\omega^4$ 依赖是经典散射和天线理论中的重要标度。例如尺寸远小于波长的电偶极天线辐射效率很低，因为 $kd\ll1$ 时辐射功率被强烈压低。
+
+对单个非相对论点电荷，$\bm p=q\bm r$，故 $\ddot{\bm p}=q\bm a$。于是得到 \textbf{Larmor 公式}(Larmor formula)
+\eq{
+    P=\frac{q^2a^2}{6\pi\epsilon_0c^3}.
+}
+它表示加速电荷辐射功率与加速度平方成正比。量纲上，$q^2/(4\pi\epsilon_0)$ 具有能量乘长度的量纲，除以 $c^3$ 再乘 $a^2$ 正好得到功率。Larmor 公式适用条件是非相对论、远区观测、加速度变化时间尺度远大于电荷自身经典半径对应的时间；若粒子速度接近 $c$，必须用相对论公式。
+
+更高多极矩也会辐射。磁偶极辐射和电四极辐射通常比电偶极辐射小约 $(d/\lambda)^2$，除非电偶极矩因对称性或守恒律消失。例如某些原子跃迁中电偶极矩矩阵元为零，磁偶极或电四极通道才成为主导。这正是多极展开在辐射理论中的意义：它按小参数 $kd$ 系统组织远场。
+
+\section{Lienard-Wiechert 势与相对论辐射}
+
+对任意运动点电荷，不能再假定 $v\ll c$ 或源区相位差很小。设点电荷轨迹为 $\bm r_q(t)$，速度 $\bm v(t)$，定义
+\[
+    \bm R=\bm x-\bm r_q(t_r),\quad R=|\bm R|,\quad \bm n=\frac{\bm R}{R},
+\]
+其中推迟时刻 $t_r$ 由
+\eq{
+    t-t_r=\frac{R(t_r)}{c}
+}
+隐式确定。记
+\[
+    \bm\beta=\frac{\bm v(t_r)}{c},\quad
+    \kappa=1-\bm n\vdot\bm\beta.
+\]
+点电荷的 \textbf{Lienard-Wiechert 势}(Lienard-Wiechert potentials)为
+\eq{
+    \phi(\bm x,t)=\left[\frac{q}{4\pi\epsilon_0}\frac{1}{\kappa R}\right]_{\mathrm{ret}},
+    \quad
+    \bm A(\bm x,t)=\left[\frac{\mu_0q}{4\pi}\frac{\bm v}{\kappa R}\right]_{\mathrm{ret}}
+    =\frac{\bm v}{c^2}\phi.
+}
+因子 $\kappa$ 来自推迟时间对源位置的依赖。当电荷朝向观测者运动时，$\kappa$ 变小，势和辐射被压缩增强。
+
+由势求场可得精确结果
+\eq{
+    \bm E=\frac{q}{4\pi\epsilon_0}\left[
+    \frac{(1-\beta^2)(\bm n-\bm\beta)}{\kappa^3R^2}
+    +\frac{\bm n\cross\left((\bm n-\bm\beta)\cross\dot{\bm\beta}\right)}{c\kappa^3R}
+    \right]_{\mathrm{ret}},
+    \quad
+    \bm B=\left[\frac{1}{c}\bm n\cross\bm E\right]_{\mathrm{ret}}.
+}
+第一项按 $1/R^2$ 衰减，称为\textbf{速度场}(velocity field)或广义 Coulomb 场；它在无加速度时仍存在，但不向无穷远输送有限功率。第二项按 $1/R$ 衰减，含有 $\dot{\bm\beta}=\bm a/c$，称为\textbf{加速度场}(acceleration field)或\textbf{辐射场}(radiation field)。辐射场正是加速运动造成的。
+
+辐射角分布为
+\eq{
+    \dv{P}{\Omega}=
+    \frac{q^2}{16\pi^2\epsilon_0c}
+    \left[
+    \frac{\left|\bm n\cross\left((\bm n-\bm\beta)\cross\dot{\bm\beta}\right)\right|^2}
+    {(1-\bm n\vdot\bm\beta)^5}
+    \right]_{\mathrm{ret}}.
+}
+分母的高次幂导致相对论性束聚。当 $\gamma=(1-\beta^2)^{-1/2}\gg1$ 时，辐射主要集中在速度方向附近角宽
+\eq{
+    \Delta\theta\sim\frac{1}{\gamma}.
+}
+这称为\textbf{相对论性前向束聚}(relativistic beaming)。
+
+对角分布积分得到 \textbf{Lienard 公式}(Lienard formula)
+\eq{
+    P=\frac{q^2\gamma^6}{6\pi\epsilon_0c^3}
+    \left(a^2-\frac{|\bm v\cross\bm a|^2}{c^2}\right).
+}
+若加速度平行速度，括号为 $a^2$，功率随 $\gamma^6$ 增强；若加速度垂直速度，括号为 $a^2/\gamma^2$，功率随 $\gamma^4a^2$ 增强。非相对论极限 $\gamma\to1$ 立即回到 Larmor 公式。
+
+\section{同步辐射}
+
+相对论带电粒子在磁场中弯转时产生的辐射称为\textbf{同步辐射}(synchrotron radiation)。设粒子速度近似垂直于均匀磁场，轨道曲率半径为 $\rho$。相对论动量为 $\gamma m v$，洛伦兹力提供向心力：
+\[
+    |q|vB=\frac{\gamma mv^2}{\rho}.
+\]
+当 $v\simeq c$，
+\eq{
+    \rho\simeq\frac{\gamma mc}{|q|B}.
+}
+加速度垂直速度，故 Lienard 公式给出
+\eq{
+    P=\frac{q^2\gamma^4a^2}{6\pi\epsilon_0c^3}
+    \simeq\frac{q^2c\gamma^4}{6\pi\epsilon_0\rho^2}
+    =\frac{q^4B^2\gamma^2}{6\pi\epsilon_0m^2c}.
+}
+这说明高能电子在强磁场中辐射损失极大，功率随 $\gamma^2B^2$ 增长。同步加速器、储存环和天体高能辐射都受此标度控制。
+
+同步辐射的另一个关键特征是宽频谱。粒子在自身瞬时静止系中辐射图样较宽，但实验室系中被压缩到角宽 $1/\gamma$ 的窄锥内。观测者只在粒子速度扫过自己方向的短时间内接收到脉冲。几何压缩给出特征时间
+\[
+    \Delta t\sim\frac{\rho}{c\gamma^3},
+\]
+因此特征频率为
+\eq{
+    \omega_c\sim\frac{c\gamma^3}{\rho}.
+}
+更精确的临界频率常写为
+\eq{
+    \omega_c=\frac{3}{2}\frac{c\gamma^3}{\rho}
+    =\frac{3}{2}\gamma^2\frac{|q|B}{m}
+}
+其中最后一步取 $v\simeq c$。这远高于粒子回旋频率本身，因为相对论束聚把平滑圆周运动变成尖锐脉冲列。同步辐射通常强烈线偏振；在轨道平面附近观测时偏振主要沿磁场投影方向。
+
+同步辐射也是经典理论和量子理论的交界处。当单个光子的典型能量 $\hbar\omega_c$ 远小于粒子能量 $\gamma mc^2$ 时，经典连续辐射近似良好；若 $\hbar\omega_c$ 可与粒子能量相比，反冲和自旋等量子效应必须纳入，进入量子同步辐射或强场 QED 范畴。
+
+\section{辐射反作用}
+
+辐射带走能量动量，因此带电粒子自身运动方程必须受到反作用修正。若仍写
+\[
+    m\bm a=\bm F_{\mathrm{ext}},
+\]
+则外力做功 $\bm F_{\mathrm{ext}}\vdot\bm v$ 只转化为粒子机械能，无法解释同时向无穷远流出的辐射能。辐射反作用就是为恢复能量动量守恒而出现的自力。
+
+非相对论点电荷的 Abraham-Lorentz 力为
+\eq{
+    \bm F_{\mathrm{rad}}=\frac{q^2}{6\pi\epsilon_0c^3}\dot{\bm a}
+    =m\tau_0\dot{\bm a},
+    \quad
+    \tau_0=\frac{q^2}{6\pi\epsilon_0mc^3}.
+}
+运动方程成为
+\eq{
+    m\bm a=\bm F_{\mathrm{ext}}+m\tau_0\dot{\bm a}.
+}
+对电子，$\tau_0=2r_e/(3c)$，其中
+\[
+    r_e=\frac{e^2}{4\pi\epsilon_0mc^2}
+\]
+是经典电子半径，数值极小。因此在多数低能经典问题中辐射反作用是微小修正；但它带来的概念问题并不小。
+
+若外力为零，方程允许
+\[
+    \bm a(t)=\bm a_0\e^{t/\tau_0}
+\]
+这样的\textbf{runaway 解}，即无外力时加速度自发指数增长。若人为排除 runaway 解，可把方程改写为
+\[
+    \bm a(t)=\frac{1}{m\tau_0}\int_t^\infty
+    \e^{-(t'-t)/\tau_0}\bm F_{\mathrm{ext}}(t')\,\d t',
+\]
+这又显示当前加速度依赖未来外力，称为\textbf{预加速}(pre-acceleration)。这些病态说明：把电荷视为严格点粒子并要求经典自场完全作用于自身，会使理论超出适用范围。
+
+相对论形式是 \textbf{Lorentz-Abraham-Dirac 方程}(LAD equation)。用 4-速度 $U^\mu=\d x^\mu/\d\tau$，外力 $F^\mu_{\mathrm{ext}}$，可写为
+\eq{
+    m\dv{U^\mu}{\tau}
+    =F^\mu_{\mathrm{ext}}
+    +\frac{q^2}{6\pi\epsilon_0c^3}
+    \left[
+    \dv[2]{U^\mu}{\tau}
+    +\frac{U^\mu}{c^2}
+    \dv{U^\nu}{\tau}\dv{U_\nu}{\tau}
+    \right].
+}
+括号中第二项保证辐射反作用 4-力与 $U^\mu$ 正交，从而保持 $U^\mu U_\mu=-c^2$。LAD 方程同样包含三阶导数，因此也有 runaway 和 pre-acceleration 问题。
+
+实际计算中常用 Landau-Lifshitz 的\textbf{降阶近似}(reduction of order)。其思想是：辐射反作用本来就是小量，故在自力项中可用零阶 Lorentz 力方程替代加速度，再丢弃高阶小量。非相对论情形给出近似
+\eq{
+    \bm F_{\mathrm{rad}}\simeq\tau_0\dv{\bm F_{\mathrm{ext}}}{t},
+}
+其中总导数沿未受辐射反作用修正的轨道计算。若外力来自给定电磁场，还要包括场的空间变化和速度依赖。这个近似只适用于外场变化时间尺度 $T$ 满足
+\[
+    \tau_0/T\ll1
+\]
+且辐射损失在一个动力学周期内较小的情形。它避免了三阶运动方程，通常也避免 runaway 和宏观预加速。
+
+辐射反作用还与点电荷自能发散相连。若把电荷涂抹在半径 $a$ 的小球上，静电自能约为
+\[
+    U_{\mathrm{self}}\sim\frac{q^2}{8\pi\epsilon_0a}.
+\]
+它对应的电磁质量
+\[
+    m_{\mathrm{em}}\sim\frac{U_{\mathrm{self}}}{c^2}
+\]
+在 $a\to0$ 时发散。经典做法是假定观测质量
+\[
+    m_{\mathrm{obs}}=m_{\mathrm{bare}}+m_{\mathrm{em}}
+\]
+保持有限，即让裸质量随截断改变而抵消自能发散。这是质量重整化的经典图像。但这种处理并没有真正给出点电荷内部结构，只是把不可观测的短距离细节吸收到有限参数中。
+
+因此，经典电动力学在辐射反作用处有清晰的概念边界。只要研究的时间尺度远大于 $\tau_0$、长度尺度远大于经典半径 $r_e$、辐射损失可作微扰，Landau-Lifshitz 方程和能量守恒给出可靠近似。若试图在任意短距离、任意短时间上追踪点电荷与自身场的精确耦合，经典理论会暴露 runaway、pre-acceleration 和自能发散等问题。现代观点把这些问题视为量子电动力学和有效场论的入口：点粒子理论需要重整化，低能可观测量对短距离细节的依赖应被吸收到质量、电荷等参数中，而真正新的短距离物理不能由经典 Maxwell-Lorentz 理论单独决定。

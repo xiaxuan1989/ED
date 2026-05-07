@@ -1,2 +1,588 @@
 \chapter{准静态电磁学与电路}
 
+\section{准静态近似与低频电磁场}
+
+完整 Maxwell 方程描述的是场以有限速度传播的局域动力学：
+\begin{align*}
+    \div\bm E&=\frac{\rho}{\epsilon_0},&
+    \curl\bm E&=-\pdv{\bm B}{t},\\
+    \div\bm B&=0,&
+    \curl\bm B&=\mu_0\bm J+\mu_0\epsilon_0\pdv{\bm E}{t}.
+\end{align*}
+一般情形下，某处电荷或电流的改变不会瞬间影响远处，而是以光速 $c$ 传播。电路理论之所以能够把导线、电阻、电容、电感看成“同一时刻”相互联系的元件，是因为实际电路的尺寸常远小于电磁波长。若系统特征长度为 $L$，变化时间尺度为 $T$，角频率为 $\omega\sim 1/T$，则准静态近似的基本小参数为
+\eq{
+    \epsilon_{\mathrm{qs}}=\frac{L}{cT}\sim\frac{\omega L}{c}.
+}
+当
+\eq{
+    L\ll cT,\quad \text{或}\quad \omega L/c\ll1
+}
+时，光穿过系统所需时间 $L/c$ 远小于源变化时间 $T$，推迟效应和辐射效应通常可作为小修正。用频率语言说，电路尺寸应远小于波长
+\[
+    \lambda=\frac{2\pi c}{\omega}.
+\]
+若介质中波速为 $v=1/\sqrt{\mu\epsilon}$，则应把 $c$ 替换为 $v$。
+
+准静态并不是一个唯一近似，而有两种常见极限。第一种是\textbf{电准静态近似}(electroquasistatic approximation)。它适用于电荷积累和电场储能是主要效应，而磁感应较弱的情形，例如低频电容器、静电传感器。此时 Faraday 感应项相对小，可近似取
+\eq{
+    \curl\bm E\simeq\bm0,\quad \bm E\simeq-\grad\phi.
+}
+电势仍由瞬时电荷分布和边界条件决定。若介质中有位移电流，Ampère-Maxwell 方程的 $\partial_t\bm E$ 项不一定可丢掉，因为它正是电容器中电荷连续性的场论表达。
+
+第二种是\textbf{磁准静态近似}(magnetoquasistatic approximation)。它适用于电流和磁场储能是主要效应，而位移电流相对传导电流很小的情形，例如低频电感、变压器、金属导体中的感应电流。若材料满足
+\eq{
+    \omega\epsilon\ll\sigma,
+}
+则位移电流密度 $\epsilon\partial_t\bm E$ 比传导电流密度 $\sigma\bm E$ 小，Ampère-Maxwell 方程近似为
+\eq{
+    \curl\bm B\simeq\mu\bm J.
+}
+但 Faraday 定律必须保留，因为正是
+\[
+    \curl\bm E=-\pdv{\bm B}{t}
+\]
+给出感应电动势和电感电压。
+
+集中参数电路模型还需要更强的几何条件：每个元件自身尺寸、导线长度、节点尺度都要远小于波长；导线横截面上电势近似一致；电容元件中主要储存电场能，电感元件中主要储存磁场能，电阻元件中主要发生耗散；元件之间的杂散电容、杂散电感和辐射损耗足够小。此时电磁场的空间分布可被少数变量
+\[
+    I(t),\quad V(t),\quad Q(t),\quad \Phi(t)
+\]
+概括，Maxwell 方程退化为 Kirchhoff 定律和元件关系。若电路尺寸接近波长，或导线传播延迟不可忽略，就必须改用传输线、电磁波和辐射理论。
+
+\section{电阻}
+
+在普通导体中，低频、低场强、温度变化不大时，局域材料响应常近似为 Ohm 定律
+\eq{
+    \bm J=\sigma\bm E.
+}
+这里 $\sigma$ 是电导率，单位为 $\mathrm{S}/\mathrm{m}$；电阻率为
+\[
+    \rho_{\mathrm e}=\frac{1}{\sigma}.
+\]
+这个关系不是 Maxwell 方程本身，而是载流子在碰撞、晶格和杂质散射作用下形成漂移速度后的宏观近似。若外场变化太快，材料会出现频率依赖的复电导率；若场太强，还会出现非线性、电离或击穿。
+
+对长度 $l$、截面积 $A$ 的均匀导线，若电流密度和电场近似均匀，则
+\[
+    J=\frac{I}{A},\quad E=\frac{J}{\sigma},\quad
+    V=\int_0^l E\,\d\ell.
+\]
+于是得到积分形式
+\eq{
+    V=IR,\quad R=\rho_{\mathrm e}\frac{l}{A}=\frac{l}{\sigma A}.
+}
+这里 $l/A$ 是几何因子。若截面或电导率缓慢变化，则
+\eq{
+    R=\int\frac{\d\ell}{\sigma(\ell)A(\ell)}.
+}
+对于复杂三维导体，电阻不是简单长度除以面积，而是边值问题
+\[
+    \div\bm J=0,\quad \bm J=-\sigma\grad\phi
+\]
+的结果。
+
+电阻的本质是耗散。电场对电荷做功的功率密度为
+\eq{
+    p=\bm J\vdot\bm E=\sigma E^2=\rho_{\mathrm e}J^2.
+}
+对整个电阻积分，
+\eq{
+    P=\iiint\bm J\vdot\bm E\,\d[3]x=IV=I^2R=\frac{V^2}{R}.
+}
+这就是\textbf{焦耳热}(Joule heating)。从微观上看，电场不断把能量传给载流子的有序漂移运动，载流子又通过碰撞把这部分能量转化为晶格热运动。
+
+从场论角度看，能量不是由电子像小球一样从电源“搬运”到电阻内部，而主要由电磁场通过空间输入。Poynting 矢量为
+\eq{
+    \bm S=\frac{1}{\mu_0}\bm E\cross\bm B.
+}
+对一根半径 $a$、长度 $l$ 的圆柱电阻，稳恒电流沿 $z$ 方向，导体内有轴向电场 $E_z=V/l$，表面附近磁场约为
+\[
+    B_\varphi(a)=\frac{\mu_0 I}{2\pi a}.
+\]
+在导体侧面，
+\[
+    \bm E\cross\bm B=E_zB_\varphi\,\bm k\cross\bm e_\varphi=-E_zB_\varphi\,\bm e_s,
+\]
+指向导体内部。若 $\bm n=\bm e_s$ 是导体侧面的外法矢，则流入导体的总能流为
+\[
+    -\oiint_{\text{侧面}}\bm S\vdot\d\bm S
+    =\frac{E_zB_\varphi(a)}{\mu_0}(2\pi al)=VI,
+\]
+正好等于焦耳热功率。这说明电阻耗散是 Maxwell 能量守恒的直接结果。
+
+\section{电容}
+
+电容器把电荷分离储存在两个或多个导体上。对两导体电容器，若两极板带电 $+Q,-Q$，电势差为 $V$，定义电容
+\eq{
+    Q=CV.
+}
+在固定几何和线性介质中，$C$ 与 $Q,V$ 无关，只由边界形状和介电常数决定。
+
+平行板电容器面积 $A$、间距 $d$，且 $d\ll\sqrt A$ 时可忽略边缘效应。板间电场近似均匀：
+\[
+    E=\frac{\sigma}{\epsilon}=\frac{Q}{\epsilon A},\quad V=Ed.
+\]
+因此
+\eq{
+    C=\frac{\epsilon A}{d}.
+}
+同心球形电容器内外半径为 $a,b$，则
+\[
+    E(r)=\frac{Q}{4\pi\epsilon r^2},\quad
+    V=\frac{Q}{4\pi\epsilon}\left(\frac{1}{a}-\frac{1}{b}\right),
+\]
+故
+\eq{
+    C=4\pi\epsilon\frac{ab}{b-a}.
+}
+同轴圆柱电容器内外半径 $a,b$，长度 $l\gg b$，忽略端部效应时
+\[
+    E(s)=\frac{\lambda}{2\pi\epsilon s},\quad
+    V=\frac{\lambda}{2\pi\epsilon}\ln\frac{b}{a},
+\]
+所以
+\eq{
+    C=\frac{2\pi\epsilon l}{\ln(b/a)}.
+}
+
+电容器储存电场能。由场能积分
+\[
+    U_E=\frac{1}{2}\iiint \epsilon E^2\,\d[3]x
+\]
+或由充电功
+\[
+    U_E=\int_0^Q V(q)\,\d q=\int_0^Q\frac{q}{C}\,\d q
+\]
+都得到
+\eq{
+    U_E=\frac{Q^2}{2C}=\frac{1}{2}QV=\frac{1}{2}CV^2.
+}
+这部分能量主要位于电容极板之间的电场中。
+
+电容器还展示了位移电流的必要性。导线中传导电流把电荷送到极板，极板间真空或介质中却没有传导电流穿过。如果只用 $\curl\bm B=\mu_0\bm J$，取跨越导线的曲面和穿过极板间隙的曲面会得到不同环流。Maxwell 修正为
+\eq{
+    \curl\bm B=\mu_0\bm J+\mu_0\pdv{\bm D}{t}.
+}
+对极板间隙积分，位移电流为
+\eq{
+    I_D=\dv{}{t}\iint \bm D\vdot\d\bm S=\dv{Q}{t}.
+}
+它正好等于导线中的传导电流，因而保证电荷连续性和 Ampère 环路积分的一致性。在集中电路中，这一事实压缩为元件关系
+\eq{
+    I=C\dv{V}{t}.
+}
+
+\section{电感与互感}
+
+电流产生磁场，磁场又通过 Faraday 定律反过来影响电路。对一个固定形状的闭合回路，若穿过回路的磁通量与电流成正比，定义\textbf{自感}(self-inductance)
+\eq{
+    \Phi=LI.
+}
+对 $N$ 匝线圈，更准确地使用磁通链
+\[
+    \Psi=N\Phi,\quad \Psi=LI.
+\]
+当电流变化时，感应电动势为
+\eq{
+    \mathcal E=-\dv{\Psi}{t}=-L\dv{I}{t},
+}
+这里假定几何和磁介质不随时间变化，使 $L$ 为常数。负号表达 Lenz 定律：感应电动势总是阻碍磁通变化。
+
+磁场能量为
+\eq{
+    U_B=\frac{1}{2}\iiint\frac{B^2}{\mu}\,\d[3]x.
+}
+若磁介质线性且只有一个电流变量，建立电流所需的功为
+\[
+    U_B=\int_0^I L I'\,\d I',
+\]
+因此
+\eq{
+    U_B=\frac{1}{2}LI^2.
+}
+这说明电感是磁场储能元件。
+
+长螺线管是典型例子。设长度 $l$、截面积 $A$、总匝数 $N$，单位长度匝数 $n=N/l$。忽略端部效应时管内
+\[
+    B\simeq\mu nI,
+\]
+每匝磁通为 $\Phi=BA$，磁通链为 $N\Phi$，故
+\eq{
+    L=\mu\frac{N^2A}{l}=\mu n^2Al.
+}
+同轴结构也给出简单电感。考虑内外导体半径 $a,b$ 的同轴线，电流 $I$ 从内导体流出、沿外导体返回。忽略导体内部磁场时，$a<s<b$ 间
+\[
+    B_\varphi(s)=\frac{\mu I}{2\pi s}.
+\]
+单位长度磁能为
+\[
+    U'_B=\int_a^b\frac{B^2}{2\mu}2\pi s\,\d s
+    =\frac{\mu I^2}{4\pi}\ln\frac{b}{a}.
+\]
+由 $U'_B=\frac{1}{2}L'I^2$ 得单位长度电感
+\eq{
+    L'=\frac{\mu}{2\pi}\ln\frac{b}{a}.
+}
+
+两个回路之间还存在\textbf{互感}(mutual inductance)。若回路 1 的电流 $I_1$ 在回路 2 中产生磁通链 $\Psi_{21}$，定义
+\eq{
+    \Psi_{21}=M_{21}I_1.
+}
+反过来 $\Psi_{12}=M_{12}I_2$。在真空或线性磁介质中，互感满足对称性
+\eq{
+    M_{12}=M_{21}.
+}
+一种证明来自 Neumann 公式。对细导线回路，
+\eq{
+    M_{12}=\frac{\mu_0}{4\pi}\oint_{\ell_1}\oint_{\ell_2}
+    \frac{\d\bm x_1\vdot\d\bm x_2}{|\bm x_1-\bm x_2|},
+}
+该表达式在交换 $1,2$ 时不变。另一种证明来自磁场能量的二次型必须对称。
+
+两个耦合电感的磁能为
+\eq{
+    U_B=\frac{1}{2}L_1I_1^2+\frac{1}{2}L_2I_2^2+M I_1I_2.
+}
+最后一项的符号取决于两线圈绕向和电流参考方向。若两个电流产生的磁场相互加强，$M I_1I_2$ 为正；若相互抵消，则等效 $M$ 取负或在电路符号中用点标记处理。能量正定性要求
+\[
+    M^2\leqslant L_1L_2.
+\]
+
+\section{电路方程的场论来源}
+
+Kirchhoff 电流定律来自电荷守恒。对包围一个电路节点的小体积 $\Omega$，连续性方程给出
+\[
+    \dv{}{t}\iiint_\Omega\rho\,\d[3]x
+    =-\oiint_{\partial\Omega}\bm J\vdot\d\bm S.
+\]
+若节点尺寸很小，且节点上没有显著电荷积累，则左侧可忽略，于是
+\eq{
+    \sum_{\text{流出}} I_a=0.
+}
+这就是\textbf{Kirchhoff 电流定律}(Kirchhoff current law, KCL)。若节点连接了电容极板或高频结构，节点电荷不能忽略，则 KCL 必须包括电容电流或位移电流。
+
+Kirchhoff 电压定律来自 Faraday 定律。对一条闭合回路 $C$，
+\eq{
+    \oint_C\bm E\vdot\d\bm x=-\dv{}{t}\iint_A\bm B\vdot\d\bm S.
+}
+若穿过回路的磁通变化可忽略，则电场近似保守，回路电势降落之和为零：
+\eq{
+    \sum_{\text{回路}} V_a=0.
+}
+若磁通变化不可忽略，必须写成
+\eq{
+    \sum_{\text{回路}} V_a=\mathcal E_{\mathrm{ind}}
+    =-\dv{\Phi_B}{t}.
+}
+在集中电路中，感应效应通常被局域化到电感元件上，写成 $V_L=L\,\d I/\d t$，从而形式上仍可使用回路方程。
+
+实际电路还包含电源。电池、发电机等元件内部存在非静电力，记单位电荷所受非静电力为 $\bm f_{\mathrm{ne}}$。电动势定义为
+\eq{
+    \mathcal E=\oint\frac{\bm f_{\mathrm{ne}}}{q}\vdot\d\bm x.
+}
+它不是静电势差，而是电源把化学能、机械能或其它能量转化为电磁能的能力。包含电源的回路方程一般写作
+\eq{
+    \sum_{\text{电阻、电容、电感电压}}V_a=\sum_{\text{电源}}\mathcal E_a.
+}
+
+集中参数模型的适用条件可概括为：电路整体尺寸 $L_{\mathrm c}$ 满足 $\omega L_{\mathrm c}/v\ll1$；导线可近似为等势连接或已知小电阻/小电感；每个元件的主要物理效应可用单个参数 $R,C,L$ 表示；回路间寄生互感、节点间寄生电容和辐射损耗可忽略或被显式加入模型。若这些条件失败，节点电压和支路电流不再是全局同时变量，必须转向传输线或全波 Maxwell 方程。
+
+\section{直流电路}
+
+直流电路是准静态电路中最简单的极限：所有电流、电压不随时间变化，电容最终开路，电感最终短路。电阻网络由 Ohm 定律和 KCL/KVL 决定。
+
+串联电阻中电流相同，电压相加：
+\eq{
+    R_{\mathrm{eq}}=R_1+R_2+\cdots.
+}
+并联电阻中电压相同，电流相加：
+\eq{
+    \frac{1}{R_{\mathrm{eq}}}=\frac{1}{R_1}+\frac{1}{R_2}+\cdots.
+}
+更一般的网络可用节点电压法。设节点 $a,b$ 之间有电导 $G_{ab}=1/R_{ab}$，节点 $a$ 注入外电流 $I_a^{\mathrm{ext}}$，则
+\eq{
+    \sum_b G_{ab}(V_a-V_b)=I_a^{\mathrm{ext}}.
+}
+这是离散版的导电方程 $\div(\sigma\grad\phi)=0$。
+
+实际电源常用理想电动势 $\mathcal E$ 串联内阻 $r$ 表示。若电源向外输出电流 $I$，端电压为
+\eq{
+    V_{\mathrm{terminal}}=\mathcal E-Ir.
+}
+接上负载 $R$ 后，
+\eq{
+    I=\frac{\mathcal E}{R+r}.
+}
+负载得到功率 $P_R=I^2R$，内阻耗散 $P_r=I^2r$，电源化学功率为 $\mathcal E I$，能量守恒为
+\eq{
+    \mathcal E I=I^2R+I^2r.
+}
+
+电路功率的符号约定也很重要。若电流从某元件电势较高端流入，且该元件两端电压为 $V$，则元件吸收功率
+\[
+    P=VI.
+\]
+电阻总吸收正功率；理想电源在放电时吸收功率为负，即向外输出能量。
+
+\section{一阶暂态电路}
+
+含一个独立储能元件的线性电路给出一阶微分方程。RC 充电电路由电源 $\mathcal E$、电阻 $R$、电容 $C$ 串联组成。取电容电压 $V_C$，则
+\[
+    I=C\dv{V_C}{t},\quad \mathcal E=IR+V_C.
+\]
+因此
+\eq{
+    RC\dv{V_C}{t}+V_C=\mathcal E.
+}
+若 $V_C(0)=0$，解为
+\eq{
+    V_C(t)=\mathcal E\left(1-\e^{-t/RC}\right),\quad
+    I(t)=\frac{\mathcal E}{R}\e^{-t/RC}.
+}
+时间常数
+\eq{
+    \tau=RC
+}
+表示电容电压接近最终值的特征时间。放电时方程为
+\[
+    RC\dv{V_C}{t}+V_C=0,
+\]
+解为
+\eq{
+    V_C(t)=V_C(0)\e^{-t/RC},\quad
+    I(t)=-\frac{V_C(0)}{R}\e^{-t/RC}.
+}
+
+电容电压不能突变。若 $V_C$ 在零时间内有限跳变，则 $I=C\,\d V_C/\d t$ 会出现无限大冲击电流，除非电路中有理想化脉冲源。物理上，改变电容电压必须搬运有限电荷 $\Delta Q=C\Delta V$，这需要有限时间或无限电流。
+
+RL 电路由电源 $\mathcal E$、电阻 $R$、电感 $L$ 串联组成，满足
+\[
+    L\dv{I}{t}+RI=\mathcal E.
+\]
+若 $I(0)=0$，则
+\eq{
+    I(t)=\frac{\mathcal E}{R}\left(1-\e^{-tR/L}\right).
+}
+断开电源后电流衰减为
+\eq{
+    I(t)=I(0)\e^{-tR/L}.
+}
+时间常数为
+\eq{
+    \tau=\frac{L}{R}.
+}
+电感电流不能突变，因为突变需要无限大的 $L\,\d I/\d t$ 电压。物理上，电感电流对应磁场，瞬间改变电流就是瞬间改变磁场能，也会要求无限电场。
+
+\section{RLC 电路}
+
+RLC 电路含有两个储能元件，因而出现二阶动力学。对串联 RLC，令电容电荷为 $q$，电流 $I=\dot q$，无外源时回路方程为
+\eq{
+    L\ddot q+R\dot q+\frac{q}{C}=0.
+}
+写成
+\eq{
+    \ddot q+2\alpha\dot q+\omega_0^2q=0,\quad
+    \alpha=\frac{R}{2L},\quad
+    \omega_0=\frac{1}{\sqrt{LC}}.
+}
+若 $\alpha<\omega_0$，为欠阻尼，解为
+\[
+    q(t)=Q_0\e^{-\alpha t}\cos(\omega_dt+\varphi),\quad
+    \omega_d=\sqrt{\omega_0^2-\alpha^2}.
+\]
+若 $\alpha=\omega_0$，为临界阻尼；若 $\alpha>\omega_0$，为过阻尼，不再振荡。电场能和磁场能分别为
+\[
+    U_E=\frac{q^2}{2C},\quad U_B=\frac{1}{2}LI^2.
+\]
+无电阻时二者周期性交换；有电阻时总能量按
+\eq{
+    \dv{}{t}\left(\frac{q^2}{2C}+\frac{1}{2}LI^2\right)=-I^2R
+}
+衰减为热。
+
+品质因数 $Q$ 衡量每周期损失能量相对于储能的大小。本段中的 $Q$ 是 quality factor，不是电荷。对弱阻尼串联 RLC，
+\eq{
+    Q=\frac{\omega_0}{2\alpha}=\frac{\omega_0L}{R}
+    =\frac{1}{\omega_0RC}.
+}
+$Q\gg1$ 表示许多周期后能量才显著衰减，共振峰窄；$Q\lesssim1$ 表示振荡很快被耗散抹去。
+
+并联 RLC 的自然变量通常取节点电压 $V$。无外源时 KCL 给出
+\[
+    C\dv{V}{t}+\frac{V}{R}+I_L=0,\quad
+    \dv{I_L}{t}=\frac{V}{L}.
+\]
+对时间求导得到
+\eq{
+    C\ddot V+\frac{1}{R}\dot V+\frac{1}{L}V=0.
+}
+因此
+\[
+    \omega_0=\frac{1}{\sqrt{LC}},\quad
+    \alpha=\frac{1}{2RC},\quad
+    Q=\omega_0RC=R\sqrt{\frac{C}{L}}.
+\]
+串联和并联电路的共振频率相同，但阻尼参数和阻抗行为互为对偶。
+
+\section{交变电流与相量法}
+
+线性电路在正弦外源驱动下，暂态衰减后进入\textbf{正弦稳态}(sinusoidal steady state)。若所有源频率相同，任意电压和电流都可写成
+\[
+    v(t)=\operatorname{Re}(\tilde V\e^{\i\omega t}),\quad
+    i(t)=\operatorname{Re}(\tilde I\e^{\i\omega t}),
+\]
+其中复数 $\tilde V,\tilde I$ 称为相量。微分在相量空间中变成乘以 $\i\omega$，积分变成除以 $\i\omega$。若 $\tilde V,\tilde I$ 表示峰值相量，则有效值为
+\eq{
+    V_{\mathrm{rms}}=\frac{|\tilde V|}{\sqrt2},\quad
+    I_{\mathrm{rms}}=\frac{|\tilde I|}{\sqrt2}.
+}
+
+元件关系在相量形式中写作
+\eq{
+    \tilde V=Z\tilde I.
+}
+电阻、电感、电容的复阻抗分别为
+\eq{
+    Z_R=R,\quad Z_L=\i\omega L,\quad
+    Z_C=\frac{1}{\i\omega C}.
+}
+电阻电压与电流同相；电感电压超前电流 $\pi/2$；电容电压滞后电流 $\pi/2$。这种相位差反映了能量是即时耗散，还是在场中来回储存。
+
+阻抗串联直接相加：
+\[
+    Z_{\mathrm s}=Z_1+Z_2+\cdots.
+\]
+并联则导纳相加：
+\[
+    Y_{\mathrm p}=\frac{1}{Z_{\mathrm p}}=\frac{1}{Z_1}+\frac{1}{Z_2}+\cdots.
+\]
+因此直流电阻网络的代数规则可推广到复阻抗，但所有量都带相位。
+
+串联 RLC 的阻抗为
+\eq{
+    Z(\omega)=R+\i\left(\omega L-\frac{1}{\omega C}\right).
+}
+当
+\eq{
+    \omega=\omega_0=\frac{1}{\sqrt{LC}}
+}
+时虚部为零，电路发生串联共振，电流幅值最大且与电源电压同相。共振附近，半功率带宽满足
+\eq{
+    \Delta\omega\simeq\frac{R}{L},\quad Q=\frac{\omega_0}{\Delta\omega}
+}
+在 $Q\gg1$ 时成立。并联 RLC 在共振时总导纳虚部抵消，阻抗最大，常用于选频和滤波。
+
+\section{交流功率}
+
+交流电路的瞬时功率为
+\[
+    p(t)=v(t)i(t).
+\]
+取峰值相量
+\[
+    v(t)=\operatorname{Re}(\tilde V\e^{\i\omega t}),\quad
+    i(t)=\operatorname{Re}(\tilde I\e^{\i\omega t}),
+\]
+一个周期平均后得到
+\eq{
+    \overline P=\frac{1}{2}\operatorname{Re}(\tilde V\tilde I^*).
+}
+若用有效值相量 $V,I$，则
+\eq{
+    \overline P=\operatorname{Re}(VI^*).
+}
+
+定义复功率
+\eq{
+    S=VI^*=P+\i Q_{\mathrm r},
+}
+其中 $P$ 是\textbf{有功功率}(active power)，表示一个周期中真正转化为热、机械功或其它不可逆能量的平均功率；$Q_{\mathrm r}$ 是\textbf{无功功率}(reactive power)，表示电源和储能元件之间往返交换的功率幅度。视在功率为
+\eq{
+    |S|=V_{\mathrm{rms}}I_{\mathrm{rms}}.
+}
+若电压相位超前电流相位为 $\varphi$，则
+\eq{
+    P=V_{\mathrm{rms}}I_{\mathrm{rms}}\cos\varphi,\quad
+    Q_{\mathrm r}=V_{\mathrm{rms}}I_{\mathrm{rms}}\sin\varphi.
+}
+\textbf{功率因数}(power factor)为 $\cos\varphi$。纯电阻 $\varphi=0$，所有输入功率都被耗散；纯电容或纯电感 $\varphi=\mp\pi/2$，平均功率为零，能量只是在电源和电场/磁场之间往返。
+
+对阻抗 $Z=R+\i X$，平均功率为
+\eq{
+    P=I_{\mathrm{rms}}^2R,
+}
+无功功率为
+\[
+    Q_{\mathrm r}=I_{\mathrm{rms}}^2X.
+\]
+电感 $X>0$，电容 $X<0$。工程中常通过并联电容或电感补偿无功功率，使电源看到的总相位差减小，从而提高功率因数。
+
+\section{集肤效应}
+
+在良导体中，低频但时变的电磁场并非均匀穿透整个导体，而会在表面附近集中，这称为\textbf{集肤效应}(skin effect)。取均匀线性导体，满足
+\[
+    \bm J=\sigma\bm E,\quad \bm B=\mu\bm H.
+\]
+若 $\sigma\gg\omega\epsilon$，位移电流相对传导电流可忽略，磁准静态方程为
+\[
+    \curl\bm B=\mu\sigma\bm E,\quad
+    \curl\bm E=-\pdv{\bm B}{t}.
+\]
+对第一式取旋度，并用 $\div\bm B=0$，得到
+\[
+    -\nabla^2\bm B=\mu\sigma\curl\bm E=-\mu\sigma\pdv{\bm B}{t}.
+\]
+因此磁场满足扩散方程
+\eq{
+    \pdv{\bm B}{t}=\frac{1}{\mu\sigma}\nabla^2\bm B.
+}
+同理，在电荷积累可忽略的导体内部，$\bm E$ 和 $\bm J$ 也近似满足同样的扩散方程。
+
+考虑导体占据 $z>0$ 半空间，表面 $z=0$ 上有沿 $x$ 方向的简谐切向电场。设
+\[
+    \bm E(z,t)=\operatorname{Re}\left(E_0\e^{-\kappa z}\e^{\i\omega t}\right)\bm i.
+\]
+代入扩散方程得
+\[
+    \kappa^2=\i\omega\mu\sigma.
+\]
+取实部为正的根，
+\[
+    \kappa=\frac{1+\i}{\delta},
+\]
+其中
+\eq{
+    \delta=\sqrt{\frac{2}{\mu\sigma\omega}}
+}
+称为\textbf{集肤深度}(skin depth)。于是
+\eq{
+    \bm E(z,t)=\operatorname{Re}\left[
+    E_0\e^{-z/\delta}\e^{\i(\omega t-z/\delta)}
+    \right]\bm i.
+}
+场幅度在深度 $\delta$ 内衰减到 $1/\e$，同时随深度产生相位滞后。
+
+集肤效应的物理原因是 Faraday 感应。外部交变磁场试图进入导体时，会激发涡旋电场和感应电流；这些电流产生的磁场按 Lenz 定律抵抗原磁场的变化，使场只能通过扩散逐渐进入导体。频率越高，变化越快，导体内部越来不及响应，穿透深度越小。电导率和磁导率越大，感应电流越强，屏蔽也越强。
+
+当圆导线半径 $a$ 满足 $\delta\ll a$ 时，交流电流主要集中在厚度约 $\delta$ 的表层，有效导电面积从 $\pi a^2$ 降为约 $2\pi a\delta$，交流电阻显著大于直流电阻。半空间导体的表面阻抗为
+\eq{
+    Z_s=\frac{E_t(0)}{K}=\frac{1+\i}{\sigma\delta},
+}
+其中 $K=\int_0^\infty J(z)\,\d z$ 是面电流密度。其实部给出表面耗散，虚部给出表面附近磁场储能。
+
+集肤效应仍属于准静态理论的一部分，只要导体和回路尺寸仍远小于波长，辐射可忽略。但它会破坏“导线截面电流均匀”的集中电阻模型，使电阻、电感随频率变化。频率继续升高时，导线之间的传播延迟、介质波动和辐射也会变得重要，必须从普通集中电路转向传输线和全波电磁场描述。
+
+\section{总结}
+
+本章把电路理论看作 Maxwell 理论的低频、长波长近似。电阻、电容、电感分别代表三种基本电磁行为：
+\[
+    R:\text{耗散},\quad C:\text{电场储能},\quad L:\text{磁场储能}.
+\]
+电阻关系 $V=IR$ 来自局域 Ohm 定律和焦耳热；电容关系 $Q=CV$ 来自静电边值问题和电场能；电感关系 $\Phi=LI$ 来自静磁场和 Faraday 感应。Kirchhoff 电流定律是电荷守恒的集中形式，Kirchhoff 电压定律是 Faraday 定律在磁通变化可忽略或已集中到电感元件后的形式。
+
+准静态近似的核心条件是
+\[
+    \omega L/c\ll1,
+\]
+并且元件之间的寄生耦合和辐射足够小。电准静态近似强调电荷、电势和电容；磁准静态近似强调电流、磁通和电感。直流电路、一阶暂态、RLC 振荡、正弦稳态、复阻抗、交流功率和集肤效应都是这套低频 Maxwell 理论的不同侧面。
+
+当电路尺寸接近波长，或者信号上升时间短到传播延迟不可忽略，集中电路模型就会失效。下一层理论是传输线：电压和电流成为沿导线传播的场变量。再进一步，开路结构和快速变化源会辐射电磁波，必须使用完整的时变 Maxwell 方程、推迟势和辐射理论。

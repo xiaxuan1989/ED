@@ -25,10 +25,12 @@
 其中符号 $\grad$ 可以看作矢量 $\pdv{x}\bm i+\pdv{y}\bm j+\pdv{z}\bm k$，$\bm i,\bm j,\bm k$ 是坐标系的单位矢量，$\curl,\div$ 分别称为旋度、散度。
 Maxwell 本人在其 1865 年的论文《电磁场的动力理论》中的符号习惯已与今日大相径庭，且写下的是不协调的方程表述，而协调形式迟至其著作《电磁通论》(1873)才出现，参见 \cite{Chalmers}。尽管我们抛弃了“Maxwell 理论”中的许多概念，但在命名上，我们仍普遍承认其贡献而称上述方程为 Maxwell 方程组。这和谐一致的偏微分方程组，以超乎寻常的精度描述了真实的电磁场行为，广泛适用于低频变化及无介质（称为\textbf{真空}）情形。Maxwell 方程组连同相应的边界条件就确定了源所激发的电磁场，再配合 Lorentz 力定律
 \eq{
-    m\ddot{\bm x}=q(\bm E+\bm v\cross\bm B),
+    \dot{\bm p}=q(\bm E+\bm v\cross\bm B),
 }
 其中 $\bm v$ 是电荷的速度，
-就完整描述了电荷、电磁场的经典电磁系统的动力学及已知相互作用的整个领域。它可以导出静电学和静磁学熟知的各种预言，亦乃至动态变化。从光通过星系磁场的行为，到电机和实验室的日常应用，再到个别电子间交换光子，这套方程证实了几乎不可想像的各种各样的物理过程。
+就完整描述了电荷、电磁场的经典电磁系统的动力学及已知相互作用的整个领域。
+一般考虑 $\dot m = 0$，所以可以提出来。早期使用 Newton 力学的情况 $\bm p = m\bm v$，后修正为相对论性 $\bm p = \gamma m\bm v$，其中 $\gamma=1/\sqrt{1-v^2/c^2}$，$c$ 是光速。
+它可以导出静电学和静磁学熟知的各种预言，亦乃至动态变化。从光通过星系磁场的行为，到电机和实验室的日常应用，再到个别电子间交换光子，这套方程证实了几乎不可想像的各种各样的物理过程。
 
 国际制下电荷单位用 Coulomb 量度，磁场用 Tesla，电场用 Volt/m。对于这些单位可有如下概念：通过电炉的电流是 $5 \sim 10\,\mathrm{C}/\mathrm{s}$；地球磁场约是 $4 \times 10^{-5}$ T；一根磁棒的磁场大约 $1$ T；Oxford 的 Clarendon 实验室三楼大约有 $50$ T 的磁场；中子星表面磁场约是 $10^{8}$ T。
 
@@ -279,13 +281,13 @@ $q$ 为测试电荷的足够小的电量。有时也记 $\bm r=\bm x-\bm x'$，$
 
 
 \subsection{Lorentz 力}
-Lorentz 力定律为 $\bm F=q(\bm E+\bm v\cross\bm B)$。
+Lorentz 力定律为 $\bm F=\dot{\bm p}=q(\bm E+\bm v\cross\bm B)$。
 特别地，考虑均匀静磁场 $\bm B=B\bm b$，其中 $\bm b$ 是磁场方向的单位矢量，且 $\bm E=\bm 0$。
 若粒子初始位置为 $\bm x_0$、初速度为 $\bm v_0$，则可将速度分解为
 \[
     \bm v_0=\bm v_\parallel+\bm v_\perp,\quad \bm v_\parallel=(\bm v_0\vdot\bm b)\bm b,\quad \bm v_\perp=\bm v_0-\bm v_\parallel.
 \]
-运动方程为
+为了简便，我们这里先只考虑经典力学情况 $\bm p = m\bm v$ 且质量恒定，则运动方程为
 \[
     m\ddot{\bm x}=q\bm v\cross\bm B.
 \]
@@ -298,14 +300,14 @@ Lorentz 力定律为 $\bm F=q(\bm E+\bm v\cross\bm B)$。
     v_z(t)&=v_{z0},&
     z(t)&=z_0+v_{z0}t.
 \end{align*}
-故垂直于磁场的分量给出匀速圆周运动，半径为
+故垂直于磁场的分量给出匀速圆周运动，半径为读者熟知的结论
 \[
     R=\frac{|\bm v_\perp|}{|\omega|}=\frac{m|\bm v_\perp|}{|q|B},
 \]
 平行于磁场的分量保持不变，给出沿磁场方向的匀速前进。因此一般轨迹是螺旋线，其螺距为 $h=2\pi|\bm v_\parallel|/|\omega|$。
 
 再考虑粒子被限制在 $xy$ 平面内运动，垂直平面有均匀磁场 $\bm B=B\bm k$，同时沿平面取均匀电场 $\bm E=E\bm j$。
-运动方程为
+经典低速的运动方程为
 \[
     m\ddot{\bm x}=q(E\bm j+\dot{\bm x}\cross B\bm k),
 \]
@@ -325,10 +327,10 @@ Lorentz 力定律为 $\bm F=q(\bm E+\bm v\cross\bm B)$。
     y(t)&=y_0+\frac{v_{y0}}{\omega}\sin\omega t-\frac{v_{x0}-{E}/{B}}{\omega}(1-\cos\omega t).
 \end{align*}
 特别地，若粒子从静止释放，即 $v_{x0}=v_{y0}=0$，则轨迹化为
-\begin{align*}
-    x(t)&=x_0+\frac{E}{B}t-\frac{E}{B\omega}\sin\omega t,\\
-    y(t)&=y_0+\frac{E}{B\omega}(1-\cos\omega t),
-\end{align*}
+\[
+    x(t)=x_0+\frac{E}{B}t-\frac{E}{B\omega}\sin\omega t,\quad
+    y(t)=y_0+\frac{E}{B\omega}(1-\cos\omega t),
+\]
 这就是沿 $x$ 方向漂移的摆线。漂移速度也可写成
 \[
     \bm v_{\mathrm d}=\frac{\bm E\cross\bm B}{B^2}=\frac{E}{B}\bm i.
@@ -422,7 +424,7 @@ Maxwell 的远见卓识就是认为这一相同的项即使\textit{在真空中�
 \begin{align*}
     \div\bm E &= \frac{\rho}{\epsilon_0},\quad \curl\bm E = -\pdv{\bm B}{t},\\
     \div\bm B &= 0,\quad \curl\bm B = \mu_0\bm J + \mu_0\epsilon_0\pdv{\bm E}{t},\\
-    \bm F&=q(\bm E+\bm v\cross\bm B).
+    \dot{\bm p}&=q(\bm E+\bm v\cross\bm B).
 \end{align*}
 检查方程组自洽性。给定 $\rho,\bm{J}$，方程组是 $\bm{E},\bm{B}$ 未知分量的两个标量方程和两个矢量方程，即对 6 个未知量共有 8 个方程，方程数多于未知量数。显然是因为 $\curl \bm{B}$ 隐含了电荷守恒：
 取 $\curl \bm{E}$ 的散度，则 $\partial_t (\div \bm{B})=0$，这与方程 $\div \bm{B}=0$ 相容，这里没有问题；
@@ -660,27 +662,14 @@ $\R^4$ 配合闵氏度规就构成了\textbf{闵氏时空}。其每一点 $p=(ct
         c^2\Delta\tau^2=-\Delta s^2=c^2\Delta t^2-\Delta x^2.
     }
 
-若在某惯性系测得光的速率为
-    \eq{
-        \frac{\sqrt{\Delta x^2+\Delta y^2+\Delta z^2}}{\Delta t}=c,
-    }
-    进而 $\Delta s'^2=\Delta s^2=0$。
-    则在任意其它惯性系应有
-    \eq{
-        \frac{\sqrt{\Delta x'^2+\Delta y'^2+\Delta z'^2}}{\Delta t'}=c,
-    }
-    这就是光速不变。
-
-
+若在某惯性系测得光的速率为 $\frac{\sqrt{\Delta x^2+\Delta y^2+\Delta z^2}}{\Delta t}=c$，
+进而 $\Delta s'^2=\Delta s^2=0$。
+则在任意其它惯性系应有 $\frac{\sqrt{\Delta x'^2+\Delta y'^2+\Delta z'^2}}{\Delta t'}=c$，
+这就是光速不变。
 
 设惯性系 $S',S$ 系在 $t=t'=0$ 时空间轴重合，$S'$ 相对于 $S$ 系以沿 $x$ 轴的速度 $u$（有正负）运动。先证明任意惯性系间的变换是线性的（要求 $t=t'=0$ 时空间轴重合），进而用 $u$ 确定系数即可。比如，若某物体的世界线满足 $\Delta x=u\Delta t$，则 $\Delta x'=0$，根据 $\Delta s'^2=\Delta s^2$ 求出系数。则
-    \eq{
-        ct'=\gamma(ct-u x/c),\quad x'=\gamma(x-ut),\quad y'=y,\quad z'=z,
-    }
-    其中
-    \eq{
-        \gamma=\frac{1}{\sqrt{1-u^2/c^2}}
-    }
+    \[ct'=\gamma(ct-u x/c),\quad x'=\gamma(x-ut),\quad y'=y,\quad z'=z,\]
+    其中 $\gamma={1}/{\sqrt{1-u^2/c^2}}$
     称为 \textbf{Lorentz 因子}。
 
 设两惯性系按前文 Lorentz 变换相联系。设 $P$ 在 $S$ 系的速度为 $(u_x,u_y,u_z)$，在 $S'$ 系的速度为 $(u_x',u_y',u_z')$，则有速度叠加公式
@@ -692,35 +681,35 @@ $\R^4$ 配合闵氏度规就构成了\textbf{闵氏时空}。其每一点 $p=(ct
     \eq{
     c\Delta t'=\gamma(c\Delta t-u\Delta x/c),\quad \Delta x'=\gamma(\Delta x-v\Delta t).
     }
-    如果 $c\Delta t=0$，则 $c\Delta t'=-\gamma u \Delta x/c=-u \Delta x'/c \neq 0$。除非两个事件相同或两个参考系相同。同理如果 $c\Delta t'=0$，则 $c\Delta t=u \Delta x/c\ne 0$。所以两个不同事件一定在不同参考系中满足 $\Delta t',\Delta t$ 不同为零。此即同时的相对性。
+    如果 $c\Delta t=0$，则 $c\Delta t'=-\gamma u \Delta x/c=-u \Delta x'/c \neq 0$。除非两个事件相同或两个参考系相同。同理如果 $c\Delta t'=0$，则 $c\Delta t=u \Delta x/c\ne 0$。所以两个不同事件一定在不同参考系中满足 $\Delta t',\Delta t$ 不同为零。此即\textbf{同时的相对性}。
 
 
 设 $S'$ 系上某段固有时为 $\Delta\tau$。则在 $S$ 看来，因为 $c\Delta t=\gamma(c\Delta t'+u \Delta x'/c)=\gamma c\Delta t'=\gamma c\Delta\tau$，所以
     \eq{
         \Delta t=\gamma \Delta\tau>\Delta \tau.
     }
-    这就是钟慢效应。
+这就是\textbf{钟慢效应}。
 
 
 设某两条世界线。某系所测它们的\textbf{间距} $L$ 就是指两条世界线上两个该系所认为的同时事件的空间距离。$L$ 可随该系时间而变。设某两条世界线均与 $S'$ 相对静止，这样 $L'$ 不随 $t'$ 变。若 $S'$ 相对 $S$ 匀速运动，则在 $S$ 看来两条世界线仍平行，故 $L$ 也不随 $t$ 变。考察 $S$ 系所认为的同时事件，$\Delta x'=\gamma(\Delta x-u\Delta t)=\gamma L$。换成 $S'$ 系所认为的同时事件，其空间间距仍为相同的 $\Delta x'$，即 $L=\Delta x'$。这样 $L,L'$ 的关系为
     \eq{
         L=L'/\gamma<L'.
     }
-    这就是尺缩效应。
+这就是\textbf{尺缩效应}。
 
 
-光波与机械波（如声波）类似，也有相应的“Döppler 效应”，但涉及高速运动就要涉及相对论，因此要用相对论运动学重新审视波动。
+光波与机械波（如声波）类似，也有相应的 Döppler 效应，但涉及高速运动就要涉及相对论，因此要用相对论运动学重新审视波动。
 设两惯性系按前文 Lorentz 变换相联系。光源与 $S'$ 绑定，发出相对于 $S'$ 系的频率为 $\nu'$ 的光波。设 $\Delta t$ 为 $S$ 系中测得光源相继发出的两个波峰的时间间隔。这段时间内，第一个波将移动 $c\Delta t$，波源将移动 $u\Delta t$ 而发出第二个波。则 $S$ 系测得波长为 $\lambda=(c-u) \Delta t$，频率为 $\nu=c/\lambda$。再用 $S'$ 系的数据表示 $\Delta t$ 即可。首先注意 $S'$ 系只需测相对静止光源相继发出两个波的时间即可，这是 $S'$ 系的固有时段 $\Delta\tau$，满足 $\Delta t=\gamma\Delta\tau$，而 $\Delta\tau=\Delta t'=1/\nu'$。则此光波在 $S$ 看来频率为
     \eq{
         \nu=\sqrt{\frac{c+u}{c-u}} \nu'.
     }
-这就是光的 Döppler 效应，或者说相对论性 Döppler 效应。
-$\Delta \nu=\nu-\nu'$ 称为光的 \textbf{Döppler 频移}。
+这就是光的 Döppler 效应，或者说\textbf{相对论性 Döppler 效应}。
+$\Delta \nu=\nu-\nu'$ 称为光的\textbf{Döppler 频移}。
 当光源趋近于观察者运动时（$u>0$），观察者收到的频率 $\nu$ 大于光源发射频率 $\nu'$。若远离观察者（如倒退），则 $u<0$，因此 $\nu<\nu'$。
 与机械波需要客观弹性介质不同，不需要考虑光源运动还是观察者运动的问题，只需要考虑相对运动。
 
 
-若 $\bm x-\bm x_0$ 是类时矢量，则在任意惯性基矢下有 $\Delta x^2<\Delta t^2$，此时必存在惯性基矢 $\{\bm{e}'_{\mu}\}$ 使得 $\Delta x'=0$，即存在这样一个观者，在其看来，这两个事件一先一后地发生在空间中的同一位置。设想该位置被某一质点所占据，如放在此处的观者时钟，我们将发现，事件 $\bm x_{0}$ 和 $\bm x$ 都由该质点经历，且 $\bm x-\bm x_0$ 的“模长”，即对任意事件 $\bm x_{0},\bm x \in\R^{3+1}$ 和任意惯性基，$\sqrt{-\eta_{\mu\nu}\Delta x^{\mu}\Delta x^{\nu}}$ 就是由该质点携带的钟所记录的事件时间间隔。对于其他任意惯性观者来说，这个质点看起来是自由而不受力的，因为其以不变速度沿直线运动。这使我们可以有如下定义：若 $\bm x-\bm x_0$ 类时，则在 $\R^{3+1}$ 中过 $\bm x_{0}$ 和 $\bm x$ 的直线称为\textit{自由质点世界线}，且  
+若 $\bm x-\bm x_0$ 是类时矢量，则在任意惯性基矢下有 $\Delta x^2<\Delta t^2$，此时必存在惯性基矢 $\{\bm{e}'_{\mu}\}$ 使得 $\Delta x'=0$，即存在这样一个观者，在其看来，这两个事件一先一后地发生在空间中的同一位置。设想该位置被某一质点所占据，如放在此处的观者时钟，我们将发现，事件 $\bm x_{0}$ 和 $\bm x$ 都由该质点经历，且 $\bm x-\bm x_0$ 的“模长”，即对任意事件 $\bm x_{0},\bm x \in\R^{3+1}$ 和任意惯性基，$\sqrt{-\eta_{\mu\nu}\Delta x^{\mu}\Delta x^{\nu}}$ 就是由该质点携带的钟所记录的事件时间间隔。对于其他任意惯性观者来说，这个质点看起来是自由而不受力的，因为其以不变速度沿直线运动。这使我们可以有如下定义：若 $\bm x-\bm x_0$ 类时，则在 $\R^{3+1}$ 中过 $\bm x_{0}$ 和 $\bm x$ 的直线称为\textbf{自由质点世界线}，且  
     \eq{\Delta \tau=\tau\left(\bm x-\bm x_0\right)=\sqrt{-\eta_{\mu\nu}\Delta x^{\mu}\Delta x^{\nu}}}
     就是 $\bm x_{0}$ 和 $\bm x$ 间的固有时。可见 $\tau\left(\bm x-\bm x_0\right)$ 就是 $\bm x-\bm x_0$ 的模长，衡量自身局部或内部演化的物理过程的时间。这不同于欧氏几何的长度，其满足的不是欧氏三角不等式，而是如下“反转”形式：设 $\bm x,\bm A,\bm B$ 是 $\R^{3+1}$ 中的事件，且使 $\bm x-\bm B$ 和 $\bm B-\bm A$ 均为指向未来的类时矢量，则 $\bm x-\bm A=(\bm x-\bm B)+\left(\bm B-\bm A\right)$ 亦是类时的，且
     \eq{\tau\left(\bm x-\bm A\right) \geqslant \tau(\bm x-\bm B)+\tau\left(\bm B-\bm A\right),}
@@ -782,13 +771,19 @@ $\Delta \nu=\nu-\nu'$ 称为光的 \textbf{Döppler 频移}。
 \subsection{动力学}
 
 下面均默认 $m$ 为静质量。
-非光子的质点的\textbf{相对论性动量}或 \textbf{3-动量}定义为
+非光子的质点的\textbf{相对论性动量}或\textbf{3-动量}定义为
     \eq{
-        \bm p=\gamma m\bm u.
+        \bm p=\gamma m\dot{\bm x}.
     }
+    这里 $\dot{\bm x}=\bm u$ 是我们熟知的三维速度。
     简称 \textbf{3-动量}。\textbf{能量}定义为
     \eq{
         E=\gamma m c^2.
+    }
+    这样的定义可使动量守恒、能量守恒得以保留。Einstein 最初通过一些光学特例得到这些公式。下一节会从经典力学的作用量理论来得到这些概念。
+    显然，能量和 3-动量满足如下\textbf{质壳关系}
+    \eq{
+        E^2=m^2c^4+p^2c^2.
     }
     \textbf{动能}定义为
     \eq{
@@ -796,21 +791,19 @@ $\Delta \nu=\nu-\nu'$ 称为光的 \textbf{Döppler 频移}。
     }
     此外还有两个在现代理论中已不再使用的概念：$m_k=\gamma m$ 称为动质量，$E_0=m c^2$ 称为静能。
 
-这样的定义可使动量守恒、能量守恒得以保留。
-
-沿用“力是动量变化率”这一定义，则
+沿用“力是动量变化率”这一定义，则 $\bm F=\dot{\bm p}$。质量恒定时
     \eq{
-        \bm f=m\dv{(\gamma \bm u)}{t}=\gamma^3 m\dv{\bm u}{t}.
+        \dot{\bm p}=m\dv{(\gamma \dot{\bm x})}{t}=\gamma m \ddot{\bm x}+\gamma^3 m\frac{\dot{\bm x}\vdot \ddot{\bm x}}{c^2}\dot{\bm x}.
     }
 
-能量和 3-动量的关系为 Einstein 质壳关系
-    \eq{
-        E^2=m^2c^4+p^2c^2.
-    }
-
-光子没有静质量，能量应按 $E=h\nu$ 定义。3-动量应按质壳关系去定义：
-    \eq{\bm p=\frac{E}{c}\bm k,}
-    其中 $\bm k$ 是传播方向的单位矢量（三维波矢）。动质量可定义为 $m_k=E/c^2$。
+光子没有静质量，能量应按 de Broglie 关系定义：
+\eq{
+    E=h\nu=\hbar\omega,\quad \bm p = \hbar \bm k,\quad \omega=|\bm k|c.
+}
+其中 $\omega=2\pi\nu$ 是光的角频率，$\bm k$ 是传播方向的单位矢量（三维波矢）。满足光的质壳关系
+\eq{
+    E^2=p^2c^2.
+}
 
 \section{作用量原理}
 
@@ -989,13 +982,13 @@ $\Delta \nu=\nu-\nu'$ 称为光的 \textbf{Döppler 频移}。
 \[
     x^\mu\mapsto x^\mu+\epsilon^\mu
 \]
-下不变。Noether 定理给出正则能动张量
+下不变。Noether 定理指出，时空平移对称性给出守恒的\textbf{正则能动张量}
 \eq{
     {T^\mu}_\nu=
     \frac{\partial\Lag}{\partial(\partial_\mu\varphi^a)}
     \partial_\nu\varphi^a-\delta^\mu_\nu\Lag.
 }
-利用 Euler-Lagrange 方程可得
+我们这里不过多展开 Noether 定理。不过，的确可以直接求导并利用 Euler-Lagrange 方程得
 \eq{
     \partial_\mu {T^\mu}_\nu=0.
 }

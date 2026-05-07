@@ -1,2 +1,551 @@
-\chapter{辐射理论}
+\chapter{量子效应导论与 QED 入门}
 
+经典电动力学中，直接可测的是电场和磁场 $\bm E,\bm B$，或协变地说，是场强张量
+\[
+    F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
+\]
+电磁势 $\phi,\bm A$ 在经典方程中常显得只是引入势函数后的数学工具，因为规范变换
+\eq{
+    \bm A\mapsto\bm A+\grad\chi,\quad
+    \phi\mapsto\phi-\pdv{\chi}{t}
+}
+不改变 $\bm E,\bm B$。然而进入量子理论后，势的地位发生根本变化：粒子的波函数相位会直接感受到规范势。更准确地说，$A_\mu$ 是一个 $U(1)$ 规范联络(connection)，$F_{\mu\nu}$ 是它的曲率(curvature)。局域场强仍是经典可观测量，但量子相位还可探测沿路径的联络积分，尤其是闭合回路上的 Wilson loop 或 holonomy。
+
+本章中，$\phi,\bm A$ 表示普通电势和磁矢势；涉及协变记号时沿用第一章约定
+\[
+    A_\mu=\left(-\frac{\phi}{c},\bm A\right).
+\]
+许多量子场论教材在自然单位 $c=\hbar=1$ 下写 $A^\mu=(\phi,\bm A)$ 或 $A_\mu=(\phi,-\bm A)$ 的等价约定，差异只在指标升降和符号习惯。物理内容是相同的：规范势不是唯一的，唯一的是规范等价类及其作用在带电量子态上的相位。
+
+\section{量子力学中的电磁耦合}
+
+非相对论量子力学中，自由粒子的能量动量关系为
+\[
+    E=\frac{\bm p^2}{2m}.
+\]
+量子化时作替换
+\[
+    E\mapsto i\hbar\pdv{}{t},\quad
+    \bm p\mapsto -i\hbar\grad.
+\]
+若粒子带电荷 $q$，在外电磁势中运动，经典正则形式要求作\textbf{最小耦合}(minimal coupling)
+\eq{
+    \bm p\to\bm p-q\bm A,\quad
+    i\hbar\pdv{}{t}\to i\hbar\pdv{}{t}-q\phi.
+}
+于是 Schrödinger 方程为
+\eq{
+    i\hbar\pdv{\psi}{t}
+    =\left[\frac{1}{2m}\left(-i\hbar\grad-q\bm A\right)^2+q\phi\right]\psi.
+}
+这里的 $\bm p=-i\hbar\grad$ 是正则动量算符，而
+\[
+    \bm\pi=\bm p-q\bm A
+\]
+称为\textbf{动力学动量}(kinetic momentum)或机械动量。速度算符为 $\bm v=\bm\pi/m$。这个区分在有磁场时很重要：正则动量依赖规范，动力学动量与可观测速度相联系。
+
+最小耦合也可写成协变导数形式：
+\eq{
+    D_t=\pdv{}{t}+\frac{i q}{\hbar}\phi,\quad
+    \bm D=\grad-\frac{i q}{\hbar}\bm A.
+}
+Schrödinger 方程可写为
+\[
+    i\hbar D_t\psi=-\frac{\hbar^2}{2m}\bm D^2\psi.
+\]
+在规范变换
+\eq{
+    \bm A\mapsto\bm A+\grad\chi,\quad
+    \phi\mapsto\phi-\pdv{\chi}{t}
+}
+下，波函数必须同时变换为
+\eq{
+    \psi\mapsto\psi'=\e^{i q\chi/\hbar}\psi.
+}
+直接代入可验证
+\[
+    \left(-i\hbar\grad-q\bm A'\right)\psi'
+    =\e^{i q\chi/\hbar}\left(-i\hbar\grad-q\bm A\right)\psi,
+\]
+并且时间项也同样协变。因此 Schrödinger 方程形式不变，概率密度
+\[
+    |\psi'|^2=|\psi|^2
+\]
+不变。这就是量子理论中规范不变性的核心：规范变换不是物理态改变，而是态矢量相位和联络表示的同时改变。
+
+相应的概率流密度为
+\eq{
+    \bm j=\frac{1}{2m}\left[
+    \psi^*(-i\hbar\grad-q\bm A)\psi
+    +\psi(i\hbar\grad-q\bm A)\psi^*
+    \right].
+}
+它可写作
+\[
+    \bm j=\frac{\hbar}{m}\operatorname{Im}(\psi^*\grad\psi)-\frac{q}{m}\bm A|\psi|^2,
+\]
+并满足连续性方程
+\[
+    \pdv{}{t}|\psi|^2+\div\bm j=0.
+\]
+单看第一项不是规范不变量；第二项正是为了让可观测的概率流与规范选择无关。这一简单事实预示了 QED 的基本思想：相互作用不是随意加上的力，而是由局域 $U(1)$ 相位对称性强制引入的规范联络。
+
+\section{Aharonov-Bohm 效应}
+
+\textbf{Aharonov-Bohm 效应}(Aharonov-Bohm effect)最清楚地显示了量子理论中势的物理地位。设一束相干电子分成两路，绕过一个很长、屏蔽良好的细螺线管后重新干涉。磁场 $\bm B$ 被限制在螺线管内部，电子路径所在区域满足
+\[
+    \bm B=\curl\bm A=\bm0.
+\]
+经典 Lorentz 力为零，因而经典轨道不应受影响。但量子波函数沿路径传播时会积累相位。
+
+在路径 $C$ 上，若忽略振幅变化，电磁势带来的相位因子为
+\eq{
+    \psi(C)\sim\exp\left(\frac{i q}{\hbar}\int_C\bm A\vdot\d\bm x\right).
+}
+两条路径 $C_1,C_2$ 的相位差为
+\begin{align*}
+    \Delta\varphi
+    &=\frac{q}{\hbar}\left(\int_{C_1}\bm A\vdot\d\bm x-\int_{C_2}\bm A\vdot\d\bm x\right)\\
+    &=\frac{q}{\hbar}\oint_C\bm A\vdot\d\bm x
+    =\frac{q}{\hbar}\iint_S\bm B\vdot\d\bm S
+    =\frac{q\Phi_B}{\hbar}.
+\end{align*}
+其中 $C=C_1-C_2$ 是闭合回路，$\Phi_B$ 是穿过回路所围不可达区域的磁通量。虽然电子实际经过的区域 $\bm B=0$，干涉条纹仍随 $\Phi_B$ 平移。
+
+这并不意味着规范本身可观测。开路径积分 $\int_C\bm A\vdot\d\bm x$ 会随规范改变而变，但闭合回路上的指数
+\eq{
+    W(C)=\exp\left(\frac{i q}{\hbar}\oint_C\bm A\vdot\d\bm x\right)
+}
+是规范不变量，称为 Wilson loop。AB 效应的可观测量正是这个 holonomy。其物理含义是：即使局域曲率 $F_{\mu\nu}$ 在粒子可达区域为零，联络在非单连通空间中仍可有非平凡整体结构。势不是纯粹辅助量；更准确地说，规范联络的整体相位效应是真实可观测的。
+
+适用条件也应说明。电子束必须保持相干；螺线管磁场应局域在电子不可达区域；电子波包尺寸和路径分离要足以形成可分辨干涉；外部杂散磁场和普通 Lorentz 力效应必须小到可忽略。实验上正是通过屏蔽磁场而仍观察到相位平移，确认了 AB 效应的量子本质。
+
+\section{磁通量量子化}
+
+AB 相位还直接导向\textbf{磁通量量子化}(flux quantization)。设带电量子态绕一条闭合回路后回到同一点。波函数必须单值，因此总相位变化只能是 $2\pi n$：
+\eq{
+    \Delta\varphi=\frac{q}{\hbar}\oint\bm A\vdot\d\bm x
+    =\frac{q\Phi_B}{\hbar}=2\pi n.
+}
+于是
+\eq{
+    \Phi_B=n\frac{h}{q}.
+}
+这说明若系统的物理态要求回路相位单值，磁通只能以 $h/q$ 为单位变化。
+
+超导体给出最重要的实际例子。超导凝聚态可由宏观序参量
+\[
+    \Psi=|\Psi|\e^{i\theta}
+\]
+描述。超导电流与规范不变量组合
+\[
+    \hbar\grad\theta-q\bm A
+\]
+成正比。对超导环内部远离表面的区域，稳态下电流可为零，故
+\[
+    \hbar\grad\theta=q\bm A.
+\]
+沿闭合回路积分：
+\[
+    \hbar\oint\grad\theta\vdot\d\bm x=q\oint\bm A\vdot\d\bm x=q\Phi_B.
+\]
+序参量单值要求
+\[
+    \oint\grad\theta\vdot\d\bm x=2\pi n,
+\]
+所以
+\eq{
+    \Phi_B=n\frac{h}{q}.
+}
+在普通超导体中凝聚的是 Cooper pair，电荷大小为 $q=2e$，因此磁通量子为
+\eq{
+    \Phi_0=\frac{h}{2e}.
+}
+这与单电子的 $h/e$ 不同，是 Cooper pair 作为凝聚自由度的直接证据。
+
+磁通量量子化的本质是拓扑的：局域地看，$\bm B$ 可为零或很小；整体上，绕环一周的规范相位必须与波函数单值性相容。AB 效应强调给定磁通导致干涉相位，超导磁通量子化则强调宏观相干态反过来约束允许的磁通。二者都说明量子电动力学中的基本对象不是单纯的局域力，而是规范联络、相位和拓扑。
+
+\section{Landau 能级}
+
+考虑质量 $m$、电荷 $q$ 的非相对论粒子在均匀磁场
+\[
+    \bm B=B\bm k
+\]
+中的量子运动。Hamilton 算符为
+\eq{
+    H=\frac{1}{2m}\left(-i\hbar\grad-q\bm A\right)^2.
+}
+取 Landau 规范
+\[
+    \bm A=(-By,0,0),
+\]
+则 $\curl\bm A=B\bm k$。由于 $x,z$ 方向平移对称，令
+\[
+    \psi(\bm x)=\e^{i(k_xx+k_zz)}f(y).
+\]
+代入 Hamiltonian 得
+\eq{
+    H=\frac{1}{2m}\left[(\hbar k_x+qBy)^2-\hbar^2\dv[2]{}{y}+\hbar^2k_z^2\right].
+}
+这就是 $y$ 方向的简谐振子，加上自由的 $z$ 向动能。振子中心为
+\[
+    y_0=-\frac{\hbar k_x}{qB},
+\]
+角频率为
+\eq{
+    \omega_c=\frac{|qB|}{m}.
+}
+因此能级为
+\eq{
+    E_{n,k_z}=\hbar\omega_c\left(n+\frac{1}{2}\right)
+    +\frac{\hbar^2k_z^2}{2m},\quad n=0,1,2,\ldots.
+}
+若只讨论二维电子气，$k_z$ 项不存在，能量只依赖整数 $n$：
+\eq{
+    E_n=\hbar\omega_c\left(n+\frac{1}{2}\right).
+}
+
+经典图像中，带电粒子在垂直于磁场的平面内作圆周运动，频率为 $\omega_c$。量子理论把这个横向圆周运动量子化为离散的 Landau 能级。磁场越强，能级间隔 $\hbar\omega_c$ 越大。与振子长度相对应的自然长度为\textbf{磁长度}(magnetic length)
+\eq{
+    \ell_B=\sqrt{\frac{\hbar}{|qB|}}.
+}
+它给出回旋轨道量子波包的典型横向尺度。量纲上，$|qB|$ 具有动量每面积的量纲，所以 $\hbar/|qB|$ 是面积。
+
+Landau 能级高度简并。若二维样品面积为 $A=L_xL_y$，周期或盒边界使 $k_x$ 离散，而振子中心 $y_0$ 必须落在样品内。可估算每个 Landau 能级的简并数为
+\eq{
+    N_\Phi=\frac{|qB|A}{h}=\frac{\Phi_B}{h/|q|}.
+}
+也就是说，每个磁通量子对应一个量子态。单位面积简并度为
+\eq{
+    \frac{N_\Phi}{A}=\frac{1}{2\pi\ell_B^2}.
+}
+这正是量子霍尔效应的基础：二维电子气在强磁场、低温和弱无序下，电子填充整数个 Landau 能级，Hall 电导出现精确平台
+\[
+    \sigma_{xy}=\nu\frac{e^2}{h}.
+\]
+这里 $\nu$ 是填充因子。更深层的稳定性来自拓扑 Chern 数，但其入口已经出现在 Landau 能级的简并和磁通量量子化中。
+
+也可取对称规范
+\[
+    \bm A=\frac{1}{2}\bm B\cross\bm x
+    =\frac{B}{2}(-y,x,0).
+\]
+这时旋转对称性明显，波函数按角动量分类。不同规范给出不同形式的波函数，但能级和简并度相同。这是规范不变性的又一体现：可观测谱不依赖 $\bm A$ 的具体表示。
+
+\section{Zeeman 效应}
+
+带电粒子的轨道运动形成磁矩。对质量 $m$、电荷 $q$ 的粒子，轨道角动量 $\bm L=\bm r\cross\bm p$ 对应磁矩
+\eq{
+    \bm\mu_L=\frac{q}{2m}\bm L.
+}
+在弱外磁场中，能量修正为
+\eq{
+    \Delta E=-\bm\mu\vdot\bm B.
+}
+若只考虑轨道磁矩且取 $\bm B=B\bm k$，则
+\[
+    \Delta E=-\frac{qB}{2m}L_z.
+\]
+对电子 $q=-e$，$L_z=m_\ell\hbar$，故
+\eq{
+    \Delta E=\mu_BBm_\ell,\quad
+    \mu_B=\frac{e\hbar}{2m_e}.
+}
+这给出\textbf{正常 Zeeman 效应}(normal Zeeman effect)：原本简并的轨道磁量子数 $m_\ell$ 被磁场线性劈裂。
+
+电子还具有自旋 $\bm S$。自旋磁矩为
+\eq{
+    \bm\mu_S=-g_s\frac{e}{2m_e}\bm S,
+}
+其中 Dirac 理论给出 $g_s\simeq2$。于是自旋 Zeeman 项为
+\eq{
+    H_Z=-\bm\mu_S\vdot\bm B
+    =g_s\mu_B\frac{\bm S\vdot\bm B}{\hbar}.
+}
+若 $\bm B=B\bm k$，$S_z=m_s\hbar$，$m_s=\pm1/2$，则
+\[
+    \Delta E_s=g_s\mu_BBm_s.
+\]
+包含自旋后，谱线劈裂通常不再是简单的三线结构，称为\textbf{反常 Zeeman 效应}(anomalous Zeeman effect)。在原子中还要同时考虑自旋-轨道耦合、总角动量 $\bm J=\bm L+\bm S$ 和相应的 Lande $g$ 因子。
+
+QED 对电子 $g$ 因子的修正是现代物理中最精确的检验之一。Dirac 方程给 $g=2$，而量子电磁涨落给出\textbf{反常磁矩}(anomalous magnetic moment)
+\eq{
+    a_e=\frac{g-2}{2}.
+}
+最低阶 Schwinger 修正为
+\eq{
+    a_e=\frac{\alpha}{2\pi}+\cdots,
+}
+其中 $\alpha=e^2/(4\pi\epsilon_0\hbar c)$ 是精细结构常数。实验和 QED 高阶计算的符合达到极高精度，说明自旋磁矩不是简单经典小电流环，而是量子场论结构的精密结果。
+
+\section{经典辐射与光子概念的冲突}
+
+经典电动力学中，加速电荷会连续辐射电磁波。非相对论 Larmor 公式为
+\eq{
+    P=\frac{q^2a^2}{6\pi\epsilon_0c^3}.
+}
+第七章已经从远区辐射场推导过这个结果。经典图像中，辐射是连续波，振幅可任意小，能量也可连续分配到各个频率模式中。
+
+但微观世界显示出一系列经典理论难以解释的现象。首先是原子稳定性：按经典理论，电子绕核运动有加速度，应持续辐射并迅速落入原子核；真实原子却有稳定基态。其次是黑体辐射：若电磁场每个模式按经典能均分得到平均能量 $k_BT$，高频模式无限多，会导致紫外灾难。Planck 的假设是频率 $\omega$ 的振子能量以 $\hbar\omega$ 为单位。第三是光电效应：电子逸出能量取决于光频率而不是单纯强度，Einstein 解释为光由能量量子
+\eq{
+    E=\hbar\omega
+}
+组成。第四是自发辐射：即使没有外加经典波，激发态原子也会跃迁并发出光子；这需要电磁场本身具有量子涨落。
+
+量子图像中，辐射和吸收不是任意连续地交换能量，而是以光子为基本量子。强经典波可近似看成大量同频光子的相干集体行为；单光子过程则没有经典连续波的直观对应。QED 正是为统一这两种图像而建立的理论：电磁场是量子场，光子是其激发；带电粒子也是量子场的激发；辐射、吸收和散射都是这些量子场之间相互作用的结果。
+
+\section{电磁场量子化的最简版本}
+
+完整电磁场量子化需要处理规范约束。这里先给出自由场的最简物理图像。取一个体积为 $V$ 的周期盒，并在 Coulomb 规范
+\[
+    \div\bm A=0,\quad \phi=0
+\]
+中讨论无源自由电磁场。规范条件去掉纵向自由度，只剩两个横向偏振。经典矢势可展开为
+\[
+    \bm A(\bm x,t)=\sum_{\bm k,\lambda}
+    A_{\bm k,\lambda}(t)\bm\epsilon_{\bm k,\lambda}\e^{i\bm k\vdot\bm x},
+\]
+其中
+\[
+    \bm k\vdot\bm\epsilon_{\bm k,\lambda}=0,\quad \lambda=1,2.
+\]
+每个模式满足
+\[
+    \ddot A_{\bm k,\lambda}+\omega_{\bm k}^2A_{\bm k,\lambda}=0,\quad
+    \omega_{\bm k}=c|\bm k|.
+\]
+因此自由电磁场等价于无穷多个简谐振子。
+
+量子化时，每个模式引入湮灭和产生算符
+\[
+    a_{\bm k,\lambda},\quad a^\dagger_{\bm k,\lambda},
+\]
+满足
+\eq{
+    [a_{\bm k,\lambda},a^\dagger_{\bm k',\lambda'}]
+    =\delta_{\bm k\bm k'}\delta_{\lambda\lambda'},\quad
+    [a_{\bm k,\lambda},a_{\bm k',\lambda'}]=0.
+}
+自由光子 Hamiltonian 为
+\eq{
+    H=\sum_{\bm k,\lambda}\hbar\omega_{\bm k}
+    \left(a^\dagger_{\bm k,\lambda}a_{\bm k,\lambda}+\frac{1}{2}\right).
+}
+数算符
+\[
+    N_{\bm k,\lambda}=a^\dagger_{\bm k,\lambda}a_{\bm k,\lambda}
+\]
+的本征值 $n_{\bm k,\lambda}=0,1,2,\ldots$ 表示该模式中的光子数。单个光子的能量为 $\hbar\omega_{\bm k}$，动量为 $\hbar\bm k$，偏振由 $\lambda$ 标记。
+
+零点能
+\[
+    E_0=\frac{1}{2}\sum_{\bm k,\lambda}\hbar\omega_{\bm k}
+\]
+形式上发散。许多普通过程只依赖能量差，可把共同的零点能略去；但边界改变零点模谱时，会产生可测效应，例如 Casimir 力。这里可见量子场论的一个常见主题：无穷大本身不是立即的灾难，关键是哪些差值、响应或重整化后的量可观测。
+
+由于规范约束，光子没有纵向偏振和静止系。自由实光子只有两个横向物理自由度。这与经典电磁波的横波性质一致，也与规范冗余密切相关：若不处理规范约束，会把非物理自由度也量子化进去，导致负范数或过计数。
+
+\section{光子、相干态与经典场极限}
+
+光子的数态或 Fock 态写作
+\[
+    |n_{\bm k,\lambda}\rangle.
+\]
+它有确定光子数，但电场相位极不确定。相反，经典激光束更接近\textbf{相干态}(coherent state)。单个模式的相干态定义为
+\eq{
+    a|\alpha\rangle=\alpha|\alpha\rangle.
+}
+它不是光子数本征态，而是数态叠加：
+\eq{
+    |\alpha\rangle=\e^{-|\alpha|^2/2}\sum_{n=0}^{\infty}
+    \frac{\alpha^n}{\sqrt{n!}}|n\rangle.
+}
+光子数服从 Poisson 分布，
+\[
+    \langle N\rangle=|\alpha|^2,\quad
+    \Delta N=|\alpha|.
+\]
+当 $|\alpha|^2\gg1$ 时，相对涨落
+\[
+    \frac{\Delta N}{\langle N\rangle}=\frac{1}{|\alpha|}
+\]
+很小，场的期望值近似满足经典 Maxwell 方程。
+
+更具体地，量子电场算符可写作
+\[
+    \hat{\bm E}(\bm x,t)=i\sum_{\bm k,\lambda}
+    \sqrt{\frac{\hbar\omega_{\bm k}}{2\epsilon_0V}}
+    \bm\epsilon_{\bm k,\lambda}
+    \left(a_{\bm k,\lambda}\e^{i(\bm k\vdot\bm x-\omega t)}
+    -a^\dagger_{\bm k,\lambda}\e^{-i(\bm k\vdot\bm x-\omega t)}\right).
+\]
+在相干态中，$a$ 的期望值就是复数 $\alpha$，所以
+\[
+    \langle\alpha|\hat{\bm E}|\alpha\rangle
+\]
+给出近似经典的正弦电磁波。由此可说：经典 Maxwell 场不是量子理论之外的对象，而是量子电磁场在相干态或大占有数态中的宏观极限。
+
+Fock 态和相干态适用于不同物理场景。单光子干涉、量子通信、原子单光子吸收需要 Fock 态语言；激光、无线电波和大多数经典光学实验则由相干态近似描述。两者都属于同一个量子电磁场的不同状态。
+
+\section{带电粒子与光子的相互作用}
+
+非相对论带电粒子与量子电磁场的耦合仍来自最小耦合：
+\eq{
+    H=\frac{1}{2m}\left(\bm p-q\bm A\right)^2+q\phi.
+}
+展开得
+\eq{
+    H=\frac{\bm p^2}{2m}
+    -\frac{q}{2m}(\bm p\vdot\bm A+\bm A\vdot\bm p)
+    +\frac{q^2}{2m}\bm A^2+q\phi.
+}
+在 Coulomb 规范且对横向辐射场，主要相互作用来自
+\eq{
+    H_{\mathrm{int}}^{(1)}
+    =-\frac{q}{2m}(\bm p\vdot\bm A+\bm A\vdot\bm p).
+}
+由于量子场 $\bm A$ 含有 $a$ 和 $a^\dagger$，这一项可湮灭或产生一个光子，对应吸收和发射。$\bm A^2$ 项含有 $aa,a^\dagger a,a^\dagger a^\dagger$ 等结构，对应双光子过程、散射中的接触项，或强场中的非线性效应。
+
+考虑原子从初态 $|i\rangle$ 跃迁到终态 $|f\rangle$，并吸收一个频率 $\omega$ 的光子。最低阶微扰振幅正比于
+\[
+    \langle f;N-1|H_{\mathrm{int}}^{(1)}|i;N\rangle.
+\]
+光子湮灭算符给出因子 $\sqrt{N}$，所以吸收率与入射光子数成正比。受激辐射中，产生算符给出 $\sqrt{N+1}$，包含与已有光子数成正比的受激部分；即使 $N=0$，仍有 $\sqrt{1}$，这就是自发辐射的量子来源。经典外场半经典理论可以描述吸收和受激辐射，但不能自然给出真空也能诱发跃迁的自发辐射。
+
+在长波近似下，若原子尺寸 $a$ 满足
+\[
+    ka\ll1,
+\]
+则可把光场在原子尺度内近似为常量，主要跃迁由电偶极算符 $q\bm r$ 控制。跃迁矩阵元为
+\[
+    \bm d_{fi}=q\langle f|\bm r|i\rangle.
+\]
+若该矩阵元因对称性为零，则电偶极跃迁禁戒，更高阶的磁偶极或电四极跃迁成为主导；这与第七章经典多极辐射的层级结构相呼应。
+
+\section{QED 入门}
+
+\textbf{量子电动力学}(quantum electrodynamics, QED)是电子、正电子和光子的相对论量子场论。其核心思想是：电子和正电子是 Dirac 场的激发，光子是 $U(1)$ 规范场的激发，电磁相互作用由局域规范对称性决定。
+
+在自然单位 $\hbar=c=1$ 下，QED Lagrange 密度写作
+\eq{
+    \Lag_{\mathrm{QED}}
+    =\bar\psi(i\gamma^\mu D_\mu-m)\psi
+    -\frac{1}{4}F_{\mu\nu}F^{\mu\nu}.
+}
+其中
+\eq{
+    D_\mu=\partial_\mu+i e Q A_\mu,\quad
+    F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu.
+}
+$Q$ 是以正元电荷 $e$ 为单位的电荷数；电子有 $Q=-1$。若保留 SI 单位，一种常见写法为
+\[
+    \Lag_{\mathrm{QED}}
+    =\bar\psi(i\hbar c\gamma^\mu D_\mu-mc^2)\psi
+    -\frac{1}{4\mu_0}F_{\mu\nu}F^{\mu\nu},
+\]
+但此时 $D_\mu$ 中的 $A_\mu$ 需带相应的 $\hbar,c$ 和单位约定。实际计算中常用自然单位以避免量纲因子遮蔽结构。
+
+局域 $U(1)$ 规范变换为
+\eq{
+    \psi\mapsto\e^{-i eQ\chi}\psi,\quad
+    A_\mu\mapsto A_\mu+\partial_\mu\chi.
+}
+协变导数保证
+\[
+    D_\mu\psi\mapsto\e^{-i eQ\chi}D_\mu\psi,
+\]
+所以物质项不变；$F_{\mu\nu}$ 本身规范不变，所以场强项也不变。展开协变导数可得
+\[
+    \bar\psi i\gamma^\mu D_\mu\psi
+    =\bar\psi i\gamma^\mu\partial_\mu\psi
+    -eQ\bar\psi\gamma^\mu A_\mu\psi.
+\]
+最后一项就是电子-光子的相互作用顶点。
+
+路径积分语言把量子振幅写成对所有场构型的求和：
+\eq{
+    Z=\int \mathcal D\bar\psi\,\mathcal D\psi\,\mathcal D A_\mu\,
+    \exp\left(i\int \Lag_{\mathrm{QED}}\,\d[4]x\right).
+}
+其有限维原型是 Gauss 积分
+\[
+    \int_{-\infty}^{\infty}\e^{-\frac{1}{2}ax^2+Jx}\,\d x
+    =\sqrt{\frac{2\pi}{a}}\e^{J^2/(2a)}.
+\]
+自由场理论对应无限维 Gauss 积分，传播子就是二次型算符的逆；相互作用项再按耦合常数 $e$ 作微扰展开，得到 Feynman 图。
+
+规范场路径积分还要处理规范冗余，因为许多 $A_\mu$ 描述同一个物理场。常见做法是加入规范固定项，例如 Lorenz 规范下
+\[
+    \Lag_{\mathrm{gf}}=-\frac{1}{2\xi}(\partial_\mu A^\mu)^2.
+\]
+在非 Abelian 规范理论中还必须引入 Faddeev-Popov ghost；QED 是 Abelian 理论，ghost 与光子退耦，通常不影响散射振幅。尽管如此，规范固定仍是定义光子传播子的必要步骤。
+
+Dirac 场量子化时，场算符展开为电子和正电子的产生湮灭算符：
+\[
+    \psi(x)=\sum_s\int\frac{\d[3]p}{(2\pi)^3}
+    \left[b_s(\bm p)u_s(\bm p)\e^{-ip\vdot x}
+    +d_s^\dagger(\bm p)v_s(\bm p)\e^{ip\vdot x}\right],
+\]
+其中 $b_s^\dagger$ 产生电子，$d_s^\dagger$ 产生正电子。它们满足反对易关系，而不是对易关系：
+\[
+    \{b_s(\bm p),b_{s'}^\dagger(\bm p')\}\propto\delta_{ss'}\delta(\bm p-\bm p'),
+\]
+这体现了电子的 Fermi-Dirac 统计。自由 Hamilton 算符形式上为
+\[
+    H_0=\sum_s\int\d[3]p\,E_{\bm p}
+    \left[b_s^\dagger(\bm p)b_s(\bm p)
+    +d_s^\dagger(\bm p)d_s(\bm p)\right]
+    +E_{\mathrm{vac}},
+\]
+其中 $E_{\bm p}=\sqrt{p^2c^2+m^2c^4}$，真空能通常需正规化处理。
+
+\section{Feynman 图的物理意义}
+
+Feynman 图不是粒子在时空中真实走过的轨迹，而是微扰展开中各项概率振幅的图像表示。QED 的基本元素包括：电子或正电子传播子、光子传播子，以及相互作用顶点
+\[
+    -eQ\bar\psi\gamma^\mu A_\mu\psi.
+\]
+在自然单位下，每个顶点给出因子大致为 $-ieQ\gamma^\mu$；内部线对应传播子；每个未固定的内部动量要积分；外线对应入射和出射粒子态。
+
+例如，一个电子发射光子的过程对应一条电子线在某顶点放出一条光子线。若电子是自由的，单独过程因能量动量守恒不能在真空中发生；但在原子、外场或散射中，其他系统可吸收反冲，发射就成为可能。电子-电子散射的最低阶图是一条虚光子在线间交换。这正是经典 Coulomb 相互作用的量子场论来源：非相对论低能极限下，单光子交换振幅回到 $1/r$ 势。
+
+Compton scattering
+\[
+    e^-+\gamma\to e^-+\gamma
+\]
+在最低阶有两个图：电子先吸收入射光子再发出出射光子，或先发出后吸收。两个图的振幅必须相加后再取模平方。这个例子说明 Feynman 图的核心规则：若过程的最终观测不能区分不同中间历史，则振幅相加；概率不是各图概率简单相加。
+
+物理可观测量来自散射矩阵元 $\mathcal M$。截面或衰变率通常与
+\[
+    |\mathcal M|^2
+\]
+成正比，并包含相空间因子。图像语言的价值在于系统组织微扰级数：树图给出最低阶经典或半经典过程，圈图给出量子修正，例如真空极化、自能和顶点修正。
+
+\section{真空极化、自能与重整化}
+
+QED 的微扰计算中会出现发散积分。这些发散不是简单的数学失误，而反映了点粒子和局域相互作用会探测任意短距离。其经典先声已经在静电点电荷自能中出现。
+
+\textbf{真空极化}(vacuum polarization)指虚电子-正电子对对光子传播的修正。直观地说，真空像可极化介质：裸电荷周围的虚对会改变远处看到的有效电荷。结果是电荷随探测尺度变化，称为 running coupling。低能处测得的是重整化后的精细结构常数 $\alpha$；在更短距离，屏蔽云被部分穿透，有效电荷略有变化。
+
+\textbf{电子自能}(electron self-energy)来自电子发出并重新吸收虚光子。它修正电子传播子，使质量从裸质量 $m_0$ 变为物理质量 $m$。类似地，光子自能修正光子传播，顶点修正改变电子-光子耦合。单个圈图往往紫外发散，必须先引入正规化，例如动量截断、Pauli-Villars 或维数正规化。
+
+\textbf{重整化}(renormalization)的思想是：裸质量、裸电荷和裸场归一化不是直接可观测量；实验测得的是物理质量、电荷和散射振幅。把 Lagrangian 中的参数写成
+\[
+    m_0=m+\delta m,\quad e_0=e+\delta e,\quad
+    \psi_0=Z_2^{1/2}\psi,\quad A_{0\mu}=Z_3^{1/2}A_\mu,
+\]
+再选择反项(counterterms)吸收发散，就能得到有限的物理预言。重整化群进一步描述物理参数随能标 $\mu$ 的变化：
+\[
+    \mu\dv{e(\mu)}{\mu}=\beta(e).
+\]
+QED 的 $\beta$ 函数在低阶为正，表示电荷在高能短距离下缓慢增大。
+
+完整规范理论中，路径积分规范固定会引入 Faddeev-Popov 行列式。对 QED 这样的 Abelian 理论，ghost 场不与光子相互作用，实际散射计算中常可忽略；但在 Yang-Mills 理论中 ghost 是保持幺正性和规范不变性的必要成分。重整化也必须尊重 Ward-Takahashi 恒等式，这些恒等式是量子层面的规范不变性，保证电荷重整化、顶点修正和电子波函数重整化之间有精确关系。
+
+QED 的成功不只是概念上的。它精确解释了 Lamb shift：氢原子能级因真空涨落和电子自能而发生微小位移；也给出电子反常磁矩
+\[
+    a_e=\frac{g-2}{2}
+\]
+的高精度理论值。现代实验与 QED 计算的符合程度，使 QED 成为物理学中检验最精确的理论之一。与此同时，QED 也显示出量子场论的一般结构：局域对称性决定相互作用，Feynman 图组织微扰，发散通过正规化和重整化转化为可测参数的尺度依赖。
+
+本章的主线可以概括为：经典场强 $F_{\mu\nu}$ 是局域可观测量；量子理论要求引入规范势 $A_\mu$ 作为联络；AB 效应和磁通量量子化显示联络的整体相位可观测；Landau 能级与 Zeeman 效应展示外电磁场对量子态的离散影响；光子概念和场量子化把经典波提升为量子场；最终 QED 把电子、正电子和光子统一为局域 $U(1)$ 规范场论中的量子激发。

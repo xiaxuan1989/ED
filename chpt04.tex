@@ -1,2 +1,512 @@
-\chapter{稳恒电流与静磁学}
+\chapter{测试粒子的运动}
 
+本章讨论外场中带电测试粒子的运动。所谓\textbf{测试粒子}(test particle)，是指给定外部电磁场
+\[
+    \bm E(\bm x,t),\quad \bm B(\bm x,t),
+\]
+随后求带电粒子轨道，但暂时忽略该粒子自身激发的电磁场。也就是说，本章研究的是 Lorentz 力方程
+\eq{
+    \dv{\bm p}{t}=q\left(\bm E+\bm v\cross\bm B\right),\quad
+    \bm p=\gamma m\bm v,\quad
+    \gamma=\frac{1}{\sqrt{1-v^2/c^2}},
+}
+作为一个给定外场下的动力系统。辐射、自力和粒子激发场的反作用属于后续辐射理论；本章只在需要时指出这种近似的适用范围。
+
+测试粒子近似要求粒子的电荷和电流对外场的修正可忽略。典型情形包括：单个粒子在实验装置提供的强外场中运动；等离子体中先研究单粒子轨道，再把集体效应作为下一层近似；或数值粒子方法中把场和粒子分步推进。外场可以是严格满足 Maxwell 方程的场，也可以是某种局部近似场。只要所关心区域和时间尺度内近似自洽，单粒子动力学就是有意义的第一步。
+
+\section{拉氏与哈氏形式}
+
+相对论自由粒子的作用量应与世界线参数选择无关，并且 Lorentz 不变。设世界线为 $x^\mu(\lambda)$，闵氏度规为 $\eta_{\mu\nu}=\diag(-1,1,1,1)$，则自由作用量为
+\eq{
+    S_0=-mc\int\sqrt{-\eta_{\mu\nu}\dv{x^\mu}{\lambda}\dv{x^\nu}{\lambda}}\,\d\lambda
+    =-mc^2\int\d\tau.
+}
+若取惯性系坐标时间 $t$ 为参数，$\d\tau=\d t/\gamma$，自由粒子 Lagrangian 为
+\eq{
+    L_0=-mc^2\sqrt{1-\frac{v^2}{c^2}}.
+}
+低速展开给出
+\[
+    L_0=-mc^2+\frac{1}{2}mv^2+O(v^4/c^2),
+\]
+其中常数 $-mc^2$ 不影响非相对论运动方程。
+
+带电粒子与外电磁场的耦合由四势 $A_\mu=(-\phi/c,\bm A)$ 给出。最小耦合项为
+\eq{
+    S_{\mathrm{int}}=q\int A_\mu\,\d x^\mu
+    =q\int\left(\bm A\vdot\bm v-\phi\right)\d t.
+}
+因此三维形式的 Lagrangian 是
+\eq{
+    L(\bm x,\bm v,t)
+    =-mc^2\sqrt{1-\frac{v^2}{c^2}}
+    +q\bm A(\bm x,t)\vdot\bm v-q\phi(\bm x,t).
+}
+这里的 $\phi,\bm A$ 是给定外势，满足
+\[
+    \bm E=-\grad\phi-\pdv{\bm A}{t},\quad
+    \bm B=\curl\bm A.
+\]
+
+正则动量为
+\eq{
+    \bm \Pi=\pdv{L}{\bm v}=\gamma m\bm v+q\bm A.
+}
+它不同于机械动量或动能动量
+\eq{
+    \bm p=\gamma m\bm v=\bm\Pi-q\bm A.
+}
+\textbf{正则动量}(canonical momentum)是 Hamilton 形式中的相空间变量，依赖规范势；\textbf{机械动量}(mechanical momentum, kinetic momentum)直接决定速度和动能，是规范不变的物理量。这个区别在含磁场的问题中非常重要：例如均匀磁场中 $\bm\Pi$ 的某些分量可因坐标循环而守恒，但粒子的实际速度并不等于 $\bm\Pi/m$。
+
+Hamiltonian 由 Legendre 变换得到：
+\begin{align*}
+    H&=\bm\Pi\vdot\bm v-L\\
+    &=\gamma mc^2+q\phi\\
+    &=\sqrt{m^2c^4+c^2(\bm\Pi-q\bm A)^2}+q\phi.
+\end{align*}
+Hamilton 方程为
+\eq{
+    \dot{\bm x}=\pdv{H}{\bm\Pi}
+    =\frac{c^2(\bm\Pi-q\bm A)}{H-q\phi}=\bm v,\quad
+    \dot{\bm\Pi}=-\pdv{H}{\bm x}.
+}
+若 $\phi,\bm A$ 显含时间，则这是一个\textbf{非自治 Hamilton 系统}(non-autonomous Hamiltonian system)。此时 $H$ 本身一般不守恒，
+\[
+    \dv{H}{t}=\pdv{H}{t},
+\]
+但机械能 $E=\gamma mc^2$ 的变化有更直接的物理表达。由 Lorentz 力方程点乘 $\bm v$ 可得
+\eq{
+    \dv{}{t}(\gamma mc^2)=q\bm E\vdot\bm v.
+}
+磁场力总与速度垂直，不能改变动能；只有电场做功。
+
+现在从 Lagrangian 推导运动方程。Euler-Lagrange 方程给出
+\[
+    \dv{}{t}\left(\gamma mv_i+qA_i\right)
+    =q\partial_iA_jv_j-q\partial_i\phi.
+\]
+展开左侧，
+\[
+    \dv{}{t}A_i=\partial_tA_i+v_j\partial_jA_i,
+\]
+于是
+\[
+    \dv{}{t}(\gamma mv_i)
+    =q\left[-\partial_i\phi-\partial_tA_i
+    +v_j(\partial_iA_j-\partial_jA_i)\right].
+\]
+利用
+\[
+    v_j(\partial_iA_j-\partial_jA_i)=(\bm v\cross\bm B)_i,
+\]
+得到 Lorentz 力定律
+\eq{
+    \dv{\bm p}{t}=q(\bm E+\bm v\cross\bm B).
+}
+所以最小耦合 Lagrangian 正是 Lorentz 力的作用量表述。
+
+规范变换
+\eq{
+    \bm A\mapsto \bm A+\grad\chi,\quad
+    \phi\mapsto \phi-\pdv{\chi}{t}
+}
+下，Lagrangian 变化为
+\eq{
+    L\mapsto L+q\left(\grad\chi\vdot\bm v+\pdv{\chi}{t}\right)
+    =L+q\dv{\chi}{t}.
+}
+作用量只改变端点项 $q[\chi(t_2)-\chi(t_1)]$。在端点固定的变分中，这个全导数不改变 Euler-Lagrange 方程。因此规范势不是唯一的，但轨道方程是规范不变的。
+
+\section{均匀静场中的运动}
+
+先讨论可解析的均匀静场。若只有均匀静电场 $\bm E=E\bm e$，$\bm B=\bm0$，则
+\eq{
+    \dv{\bm p}{t}=q\bm E.
+}
+平行于电场的动量线性变化，垂直分量保持不变：
+\[
+    \bm p_\parallel(t)=\bm p_{\parallel0}+q\bm E t,\quad
+    \bm p_\perp(t)=\bm p_{\perp0}.
+\]
+速度由
+\[
+    \bm v=\frac{\bm p}{\gamma m},\quad
+    \gamma=\sqrt{1+\frac{p^2}{m^2c^2}}
+\]
+给出。若粒子从静止出发并沿 $x$ 轴受力，则
+\eq{
+    p_x=qEt,\quad
+    v_x=\frac{qEt/m}{\sqrt{1+(qEt/mc)^2}},
+}
+轨道为
+\eq{
+    x(t)-x(0)=\frac{mc^2}{qE}
+    \left[\sqrt{1+\left(\frac{qEt}{mc}\right)^2}-1\right].
+}
+低速 $|qEt|\ll mc$ 时回到 $x-x(0)=qEt^2/(2m)$；长时间后 $v_x\to c$，体现了相对论速度上限。
+
+若只有均匀静磁场 $\bm B=B\bm b$，$\bm E=\bm0$，则
+\[
+    \dv{}{t}(\gamma mc^2)=q\bm E\vdot\bm v=0,
+\]
+故 $\gamma$ 和 $|\bm p|$ 守恒。平行于磁场的动量不变，垂直动量作匀速旋转：
+\eq{
+    \dv{\bm p_\perp}{t}=q\bm v_\perp\cross\bm B
+    =\frac{q}{\gamma m}\bm p_\perp\cross\bm B.
+}
+回旋角频率为
+\eq{
+    \Omega_c=\frac{qB}{\gamma m}.
+}
+非相对论极限中 $\gamma\simeq1$，得到 cyclotron frequency
+\[
+    \Omega_0=\frac{qB}{m}.
+\]
+相对论情形下频率降低为 $\Omega_0/\gamma$，这称为\textbf{相对论频移}(relativistic frequency shift)。Larmor 半径为
+\eq{
+    r_L=\frac{p_\perp}{|q|B}
+    =\frac{\gamma mv_\perp}{|q|B}.
+}
+轨道是沿磁场方向匀速前进、垂直方向圆周运动的螺旋线。带符号的 $\Omega_c$ 决定旋向，正负电荷旋向相反。
+
+再考虑均匀交叉场 $\bm E\perp\bm B$。先在非相对论极限下写方程：
+\eq{
+    m\dot{\bm v}=q(\bm E+\bm v\cross\bm B).
+}
+若令
+\eq{
+    \bm v_E=\frac{\bm E\cross\bm B}{B^2},
+}
+并写 $\bm v=\bm v_E+\bm w$，则由于
+\[
+    \bm v_E\cross\bm B=-\bm E
+\]
+在 $\bm E\perp\bm B$ 时成立，方程化为
+\[
+    m\dot{\bm w}=q\bm w\cross\bm B.
+\]
+所以轨道是以漂移速度 $\bm v_E$ 平移的回旋运动。这就是\textbf{$\bm E\cross\bm B$ 漂移}($E\times B$ drift)。它与 $q$、$m$ 无关，因为电场力和磁场偏转都正比于电荷；正负电荷在同一方向漂移，只是回旋方向相反。
+
+这个结论的适用条件是：外场在一个 Larmor 半径和一个 gyroperiod 内近似均匀、静止，即
+\[
+    \frac{r_L}{L}\ll1,\quad \frac{T_c}{\tau_{\mathrm{field}}}\ll1,\quad
+    T_c=\frac{2\pi}{|\Omega_c|}.
+\]
+此外，在相对论中若 $E<cB$，$\bm v_E$ 的大小小于 $c$，可解释为存在一个以 $\bm v_E$ 运动的惯性系，在该系中电场消失，粒子只作磁场回旋。若 $E>cB$，则不存在消去电场的参考系，粒子会持续被电场加速。
+
+\section{常量电磁场的协变化简}
+
+常量电磁场的运动可用 Lorentz 变换分类。电磁场有两个 Lorentz 不变量：
+\eq{
+    I_1=E^2-c^2B^2,\quad I_2=\bm E\vdot\bm B.
+}
+它们在任意惯性系中相同。若 $I_2\ne0$，则任何参考系中 $\bm E,\bm B$ 都不能互相垂直；总可找到一个惯性系使二者平行。若 $I_2=0$，场可分为三类：
+\[
+    I_1<0 \text{ 为 magnetic-like},\quad
+    I_1>0 \text{ 为 electric-like},\quad
+    I_1=0 \text{ 为 null field}.
+\]
+magnetic-like 场存在某个参考系使 $\bm E'=0$；electric-like 场存在某个参考系使 $\bm B'=0$；null field 则类似平面电磁波，满足 $E=cB$ 且 $\bm E\perp\bm B$，不存在把场变成纯电或纯磁的惯性系。
+
+场的 Lorentz 变换可写成平行和垂直于 boost 速度 $\bm u$ 的部分：
+\begin{align*}
+    \bm E'_\parallel&=\bm E_\parallel,\quad
+    \bm B'_\parallel=\bm B_\parallel,\\
+    \bm E'_\perp&=\Gamma(\bm E_\perp+\bm u\cross\bm B),\\
+    \bm B'_\perp&=\Gamma\left(\bm B_\perp-\frac{\bm u\cross\bm E}{c^2}\right),
+\end{align*}
+其中 $\Gamma=1/\sqrt{1-u^2/c^2}$ 是参考系 boost 的 Lorentz 因子。若 $\bm E\perp\bm B$ 且 $E<cB$，取
+\eq{
+    \bm u=\frac{\bm E\cross\bm B}{B^2}
+}
+即可使 $\bm E'=0$。这正是上一节 $E\times B$ 漂移速度。换言之，交叉场漂移不是一种依赖粒子内部性质的特殊动力学，而是“随消电场参考系一起运动”的运动学结果。
+
+若 $\bm E\perp\bm B$ 且 $E>cB$，则可选择
+\eq{
+    \bm u=\frac{c^2\bm E\cross\bm B}{E^2}
+}
+使 $\bm B'=0$。在该参考系中粒子只受纯电场加速，再变回实验室系即可得到轨道。若 $E=cB$，上述两种速度都达到 $c$，没有合法惯性系能消去某一场；这就是 null field 的特殊性。平面电磁波就是这种情形。
+
+对于一般常量场，先用不变量判断类型，再变到 $\bm E'\parallel\bm B'$ 的参考系。此时运动分解为沿共同方向的电加速和垂直方向的磁回旋，解析结构最简单。最后再作 Lorentz 反变换回实验室系。这个方法体现了相对论电动力学的现代观点：许多看似不同的三维运动，其实只是同一四维场在不同惯性系中的投影。
+
+在这个平行场参考系中，场强大小可直接由不变量决定。设该系中 $\bm E_0\parallel\bm B_0$，并取 $E_0B_0$ 的符号与 $I_2$ 相同，则
+\eq{
+    E_0^2=\frac{1}{2}\left(I_1+\sqrt{I_1^2+4c^2I_2^2}\right),\quad
+    c^2B_0^2=\frac{1}{2}\left(-I_1+\sqrt{I_1^2+4c^2I_2^2}\right).
+}
+若 $I_2=0,I_1>0$，则 $B_0=0$，化为纯电场；若 $I_2=0,I_1<0$，则 $E_0=0$，化为纯磁场；若 $I_1=I_2=0$ 且场不为零，则是 null field，不能化为纯电、纯磁或平行非零场；若场本身为零，则当然在所有惯性系中都为零。一般常量场的轨道因此可按如下流程构造：先找使 $\bm E_0\parallel\bm B_0$ 的惯性系，在该系中解
+\[
+    \dot p_\parallel=qE_0,\quad
+    \dot{\bm p}_\perp=\frac{q}{\gamma m}\bm p_\perp\cross\bm B_0,
+\]
+再用 Lorentz 反变换得到实验室系轨道。相对论耦合只体现在 $\gamma$ 同时依赖平行动量和垂直动量；在纯磁场中 $\gamma$ 守恒，而有平行电场时 $\gamma$ 随电场做功增长。
+
+\section{缓变场、绝热不变量与漂移}
+
+真实磁场很少处处均匀。若场在一个回旋半径和一个回旋周期内变化很小，可以把粒子运动分解为快速回旋和慢速\textbf{引导中心}(guiding center)运动。设外场典型空间尺度为 $L$，时间变化尺度为 $\tau_{\mathrm{field}}$，则 guiding center 近似要求
+\eq{
+    \epsilon=\frac{r_L}{L}\ll1,\quad
+    \frac{T_c}{\tau_{\mathrm{field}}}\ll1.
+}
+在这个近似中，粒子位置写作
+\[
+    \bm x=\bm R+\bm\rho,
+\]
+其中 $\bm R$ 是引导中心，$\bm\rho$ 是快速回旋半径矢量。漂移速度通常是一阶小量，量级为 $\epsilon v$ 或 $T_c/\tau_{\mathrm{field}}$ 乘以特征速度。
+
+最重要的绝热不变量是第一绝热不变量，即磁矩
+\eq{
+    \mu=\frac{m v_\perp^2}{2B}
+}
+在非相对论缓变磁场中近似守恒。相对论形式常写为
+\[
+    \mu=\frac{p_\perp^2}{2mB},
+\]
+在无强辐射损失且场缓变时也是一阶绝热不变量。物理上，$\mu$ 是回旋电流环的磁偶极矩。若粒子沿磁力线进入更强磁场区域，$B$ 增大而 $\mu$ 近似不变，因此垂直动能增大；总能量若守恒，则平行动能减小。
+
+这导致\textbf{磁镜}(magnetic mirror)。设粒子在 $B_0$ 处的 pitch angle 为 $\alpha_0$，即
+\[
+    \sin\alpha_0=\frac{v_{\perp0}}{v}.
+\]
+能量守恒和 $\mu$ 守恒给出
+\[
+    \frac{v_\perp^2}{B}=\frac{v_{\perp0}^2}{B_0}.
+\]
+当 $v_\parallel=0$ 时粒子反射，此处磁场 $B_m$ 满足
+\eq{
+    \frac{B_m}{B_0}=\frac{1}{\sin^2\alpha_0}.
+}
+若磁场最大值不足以达到此条件，粒子会穿过磁瓶；否则被反射。这是磁约束和空间等离子体中 loss cone 的基本机制。
+
+任意慢外力 $\bm F_\perp$ 作用在回旋粒子上，会产生漂移
+\eq{
+    \bm v_F=\frac{\bm F_\perp\cross\bm B}{qB^2}.
+}
+电场力 $\bm F=q\bm E_\perp$ 给出 $E\times B$ 漂移
+\eq{
+    \bm v_E=\frac{\bm E\cross\bm B}{B^2},
+}
+这是零阶漂移，通常不要求 $r_L/L$ 小，只要求场在回旋尺度上近似均匀。
+
+非均匀磁场还导致\textbf{梯度漂移}(grad-B drift)。回旋环在强磁场一侧 Larmor 半径较小、弱磁场一侧半径较大，平均后产生横向漂移。等效力为
+\[
+    \bm F_\mu=-\mu\grad B.
+\]
+于是
+\eq{
+    \bm v_{\grad B}=\frac{\mu}{qB}\bm b\cross\grad B
+    =\frac{m v_\perp^2}{2qB^2}\bm b\cross\grad B,
+}
+其中 $\bm b=\bm B/B$。这是 $O(r_L/L)$ 的一阶漂移，正负电荷方向相反。
+
+若磁力线弯曲，即
+\[
+    \bm\kappa=(\bm b\vdot\grad)\bm b\ne\bm0,
+\]
+粒子沿弯曲磁力线运动时需要向心加速度。引导中心系中等效离心力产生\textbf{曲率漂移}(curvature drift)
+\eq{
+    \bm v_{\mathrm c}=\frac{m v_\parallel^2}{qB}\bm b\cross\bm\kappa.
+}
+它也是一阶漂移，依赖平行速度平方。梯度漂移和曲率漂移在环形磁约束装置中都会造成电荷分离，因此必须通过场线扭转、环向电场或等离子体集体响应加以控制。
+
+若垂直电场随时间缓慢变化，$E\times B$ 漂移速度也随时间改变，粒子的惯性会带来\textbf{极化漂移}(polarization drift)
+\eq{
+    \bm v_{\mathrm{pol}}=\frac{m}{qB^2}\dv{\bm E_\perp}{t},
+}
+这里的导数应理解为沿引导中心的慢变导数。适用条件是
+\[
+    \omega\ll|\Omega_c|,
+\]
+其中 $\omega$ 是电场变化频率。极化漂移与 $q^{-1}$ 成正比，因此离子贡献通常远大于电子贡献，它在低频等离子体波和介质极化电流中很重要。
+
+这些漂移公式都来自有序近似。若 $r_L/L$ 不小、场变化频率接近回旋频率、或电场强到使一次回旋内速度显著改变，则 guiding center 近似会失效。此时必须回到完整 Lorentz 方程，通常需要数值积分。
+
+\section{一般时变外场}
+
+一般外场中，粒子动力学是非自治 Hamilton 系统：
+\eq{
+    H(\bm x,\bm\Pi,t)=
+    \sqrt{m^2c^4+c^2(\bm\Pi-q\bm A(\bm x,t))^2}
+    +q\phi(\bm x,t).
+}
+若外势显含时间，Hamiltonian 沿轨道变化为
+\[
+    \dv{H}{t}=\pdv{H}{t}.
+\]
+但这个式子本身含规范势，不如机械能方程直观。规范不变的能量交换公式仍是
+\eq{
+    \dv{}{t}(\gamma mc^2)=q\bm E(\bm x,t)\vdot\bm v.
+}
+电场做正功时粒子动能增加，做负功时动能减少；磁场只改变动量方向。
+
+处理一般时变外场通常有几种方法。若场变化慢于 gyroperiod，可用 guiding center 或绝热理论；若场是小扰动，可在线性响应中展开轨道；若场周期变化，可用 Floquet 理论、平均法或共振分析；若没有小参数，通常只能数值积分。无论哪种方法，都要区分场变化时间尺度 $\tau_{\mathrm{field}}$、粒子回旋周期 $T_c$、穿越场非均匀区的时间 $L/v$。不同尺度排序对应不同近似。
+
+当外场变化显著时，能量不守恒并不意味着总能量不守恒，而是外部场源或电源在对粒子做功。若把产生外场的装置也纳入动力系统，总能量仍应包括场能、装置机械能和粒子能量。本章把外场作为给定背景，所以能量可以在粒子和背景之间交换。
+
+一般时变外场还可能产生混沌轨道。原因是非自治 Lorentz 方程等价于更高维的自治 Hamilton 系统，周期或准周期驱动可让相空间中的共振岛、分离曲线和随机层同时出现。若多个共振满足近似重叠条件，粒子相位会在共振之间随机游走，轨道对初值高度敏感；这在磁约束边缘区、波粒相互作用和强场加速问题中都很常见。
+
+绝热理论的失效通常发生在小参数突然消失的地方。典型机制包括：场变化频率接近回旋频率，破坏磁矩不变量；粒子穿过 separatrix，使慢变量周期趋于无穷大；磁镜点附近受到附加波场扰动，pitch angle 被散射进 loss cone；或粒子能量增长导致 $r_L/L$ 不再很小。此时所谓 adiabatic breakdown 并不只是高阶修正变大，而是轨道拓扑发生改变，必须改用完整方程、映射方法或数值积分分析。
+
+\section{周期驱动系统}
+
+周期外场会产生受迫运动和共振。最简单的例子是在均匀磁场中加入小的振荡电场
+\[
+    \bm E_1(t)=\operatorname{Re}\left(\bm{\mathcal E}\e^{-\i\omega t}\right).
+\]
+非相对论线性化方程为
+\[
+    m\dot{\bm v}=q(\bm E_1+\bm v\cross\bm B_0).
+\]
+若 $\bm B_0=B_0\bm k$，圆偏振分量满足
+\[
+    v_\pm=\frac{q\mathcal E_\pm/m}{-i(\omega\mp\Omega_0)}\e^{-i\omega t},
+\]
+其中 $\Omega_0=qB_0/m$。当
+\eq{
+    \omega\simeq |\Omega_0|
+}
+时出现\textbf{回旋共振}(cyclotron resonance)。若波具有空间相位 $\e^{\i\bm k\vdot\bm x-i\omega t}$，粒子沿磁场的平行运动带来 Doppler 位移，更一般的共振条件为
+\eq{
+    \omega-k_\parallel v_\parallel=n\Omega_c,\quad n\in\mathbb Z.
+}
+这也是等离子体波粒相互作用的核心条件。
+
+高频电场若振幅随空间缓慢变化，会产生平均力。设非相对论、无强磁场时
+\[
+    \bm E(\bm x,t)=\operatorname{Re}\left[\bm{\mathcal E}(\bm x)\e^{-i\omega t}\right],
+\]
+并要求振幅变化尺度 $L$ 满足 quiver 振幅 $|\bm\xi|\ll L$。令快速振荡位移满足
+\[
+    m\ddot{\bm\xi}=q\operatorname{Re}\left[\bm{\mathcal E}(\bm R)\e^{-i\omega t}\right],
+\]
+则
+\[
+    \bm\xi=\operatorname{Re}\left[-\frac{q\bm{\mathcal E}(\bm R)}{m\omega^2}\e^{-i\omega t}\right].
+\]
+把场在慢变量 $\bm R$ 附近展开并对一个周期平均，得到\textbf{有质动力}(ponderomotive force)
+\eq{
+    \bm F_{\mathrm p}=-\grad U_{\mathrm p},\quad
+    U_{\mathrm p}=\frac{q^2|\bm{\mathcal E}|^2}{4m\omega^2}.
+}
+它与电荷符号无关，总是把粒子推向高频场较弱的区域。该公式要求 $\omega$ 远离内部共振，并且
+\[
+    \frac{q|\bm{\mathcal E}|}{m\omega^2L}\ll1.
+\]
+
+加速器利用周期电场与粒子相位同步。非相对论 cyclotron accelerator 中，均匀磁场给出几乎固定的回旋频率 $\Omega_0=qB/m$，射频电场每半圈加速一次。随着粒子相对论化，$\gamma$ 增大使 $\Omega_c=\Omega_0/\gamma$ 下降，粒子会与固定频率 RF 场失相。synchrotron accelerator 则随粒子能量调节磁场和 RF 频率，使参考粒子保持在同步轨道。同步相位附近的粒子会发生纵向相位振荡；横向稳定则依赖聚焦磁场，使小偏离满足近似的 Hill 方程
+\eq{
+    \dv[2]{x}{s}+K(s)x=0,\quad K(s+L)=K(s).
+}
+若参数周期调制落在不稳定带中，会出现参数共振。最简单模型是 Mathieu 方程
+\eq{
+    \dv[2]{x}{\tau}+(a-2q_M\cos2\tau)x=0.
+}
+稳定图决定哪些工作点可用于束流聚焦，哪些会导致振幅指数增长。
+
+这些单粒子轨道也是 plasma physics 的基础。等离子体中的每个粒子在局部平均场中回旋、漂移、被磁镜反射；这些运动决定了电流、压力各向异性和输运系数。但等离子体并不是独立粒子的简单集合，因为电荷分离会激发自洽电场并被 Debye shielding 屏蔽。Debye 长度大致为
+\eq{
+    \lambda_D=\sqrt{\frac{\epsilon_0k_BT_e}{n_e e^2}}.
+}
+尺度远小于 $\lambda_D$ 的电荷扰动不能被充分屏蔽，尺度远大于 $\lambda_D$ 时准中性近似通常有效。单粒子近似适用于外场主导、碰撞和集体场在一个 gyroperiod 内较小的情形；当波粒共振、集体不稳定或强碰撞重要时，必须使用 Vlasov 或流体理论。
+
+\section{电磁波中的带电粒子}
+
+平面电磁波是时变外场中最重要的例子。设波沿 $\bm n$ 传播，
+\[
+    \bm E=\operatorname{Re}\left(\bm{\mathcal E}\e^{i(\bm k\vdot\bm x-\omega t)}\right),\quad
+    \bm B=\frac{1}{c}\bm n\cross\bm E.
+\]
+非相对论且振荡速度远小于 $c$ 时，可忽略磁力的二阶贡献，得到 quiver motion：
+\eq{
+    \bm v_{\mathrm q}(t)\simeq
+    -\frac{q}{m\omega}\operatorname{Im}\left(\bm{\mathcal E}\e^{-i\omega t}\right),\quad
+    |\bm v_{\mathrm q}|_{\mathrm{amp}}=\frac{|q|E_0}{m\omega}.
+}
+对应位移振幅为
+\[
+    \xi_{\mathrm q}=\frac{|q|E_0}{m\omega^2}.
+\]
+
+强激光场中常用无量纲强度参数
+\eq{
+    a_0=\frac{|q|E_0}{m\omega c}.
+}
+它就是非相对论 quiver 速度振幅与 $c$ 的比值。若 $a_0\ll1$，振荡非相对论；若 $a_0\gtrsim1$，粒子在一个光学周期内就获得相对论动量，称为\textbf{相对论 quiver motion}(relativistic quiver motion)。此时磁力 $q\bm v\cross\bm B$ 与电力同阶，会把粒子沿波传播方向推送。
+
+经典平面波中存在若干守恒量。对只依赖相位 $\theta=k_\mu x^\mu$ 的平面波，横向正则动量以及 $k_\mu p^\mu$ 守恒。这是量子 Dirac 方程在平面波背景中的 Volkov 解的经典对应。在线偏振波中，粒子横向动量随矢势振荡，
+\[
+    \bm p_\perp-q\bm A_\perp=\text{常数},
+\]
+纵向动量由相对论质壳关系随之振荡。有限脉冲在真空中对自由粒子的净加速受到 Lawson-Woodward 型限制；若要产生净能量增益，通常需要聚焦、边界、等离子体、静磁场或相位同步结构。
+
+对初始静止并与平面波相互作用的粒子，强度参数也控制平均相对论因子。圆偏振情形中横向动量幅值约为
+\[
+    p_\perp\simeq mc\,a_0,
+\]
+平均运动可看成质量被场中振荡运动重整为
+\eq{
+    m_\ast=m\sqrt{1+a_0^2}
+}
+的准粒子；线偏振时周期平均常给出 $m_\ast=m\sqrt{1+a_0^2/2}$。这就是 Volkov 解中有效质量的经典对应，也说明强激光场中即使平均电场为零，粒子仍可因 quiver motion 获得显著的相对论惯性。
+
+电磁波携带动量，因此会产生 radiation pressure。对完全吸收的表面，压力为强度除以 $c$；对理想反射表面，压力约为两倍。对单个粒子或稀薄等离子体，空间变化的波强还会给出 ponderomotive effect：粒子被推出强场区。这和上一节平均法得到的有质动力是同一物理机制。强激光等离子体中，$a_0$ 控制 quiver 能量、有效质量增大、非线性 Thomson/Compton 散射以及激光驱动加速的强弱。
+
+\section{数值积分方法}
+
+Lorentz 力方程经常需要数值积分。普通显式 Euler 方法
+\[
+    \bm v^{n+1}=\bm v^n+\Delta t\,\frac{q}{m}
+    \left(\bm E^n+\bm v^n\cross\bm B^n\right)
+\]
+不适合长期追踪回旋运动：即使 $\bm E=\bm0$、$\bm B$ 均匀，真实运动应保持速度大小不变，Euler 步却会系统地改变能量，使轨道螺旋发散或衰减。带电粒子运动的数值格式应尽量保持磁场旋转的几何结构。
+
+最常用的方法是 leapfrog 与 Boris pusher。leapfrog 把位置放在整数步、速度或动量放在半整数步：
+\[
+    \bm x^{n+1}=\bm x^n+\Delta t\,\bm v^{n+1/2}.
+\]
+Boris 方法把一个时间步分成三步：先用电场推进半步，再用磁场旋转，再用电场推进半步。非相对论形式为
+\[
+    \bm v^-=\bm v^{n-1/2}+\frac{q\Delta t}{2m}\bm E^n,
+\]
+\[
+    \bm t=\frac{q\Delta t}{2m}\bm B^n,\quad
+    \bm s=\frac{2\bm t}{1+t^2},
+\]
+\[
+    \bm v'=\bm v^-+\bm v^-\cross\bm t,\quad
+    \bm v^+=\bm v^-+\bm v'\cross\bm s,
+\]
+\[
+    \bm v^{n+1/2}=\bm v^++\frac{q\Delta t}{2m}\bm E^n.
+\]
+磁场子步是一个近似 Cayley 旋转，能在 $\bm E=\bm0$ 时保持 $|\bm v|$ 不变，因此长期能量行为远好于 Euler 方法。
+
+相对论 Boris pusher 使用动量
+\[
+    \bm u=\frac{\bm p}{m}=\gamma\bm v
+\]
+作为变量。电场半步更新 $\bm u$，磁场旋转时使用半步动量对应的
+\[
+    \gamma^-=\sqrt{1+\frac{|\bm u^-|^2}{c^2}},
+\]
+并把旋转向量改为
+\[
+    \bm t=\frac{q\Delta t}{2m\gamma^-}\bm B.
+\]
+最后由
+\[
+    \bm v^{n+1/2}=\frac{\bm u^{n+1/2}}{\gamma^{n+1/2}}
+\]
+更新位置。更高阶的 relativistic volume-preserving 或 symplectic integrator 可用于强场、长时间问题，但 Boris 方法因稳定、简单和近似保持相空间体积，仍是 plasma simulation 和 particle-in-cell 方法的标准工具。
+
+时间步长必须解析最快的物理时间尺度。对回旋运动，一般要求
+\eq{
+    |\Omega_c|\Delta t\ll1
+}
+以获得准确相位；若只需定性稳定，Boris 方法可允许稍大的步长，但回旋相位会有误差。若场含高频波，还需满足 $\omega\Delta t\ll1$。空间步长也要小于场变化尺度，粒子一步跨越距离应满足
+\[
+    |\bm v|\Delta t\ll L.
+\]
+否则即使用了结构保持算法，也是在错误的离散外场上积分。
+
+最后还要注意变量选择。Hamilton 形式的正则动量 $\bm\Pi$ 依赖规范势，适合分析对称性和守恒量；数值推进 Lorentz 力时通常用机械动量 $\bm p$，因为它规范不变且直接给速度。若在规范势形式下构造辛积分，必须保持离散规范结构，否则可能产生虚假的规范依赖。现代几何积分的目标正是让离散算法尽可能继承连续系统的辛结构、体积保持、规范不变性和能量长期有界性。

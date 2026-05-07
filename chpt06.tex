@@ -1,2 +1,514 @@
 \chapter{变化电磁场与势论}
 
+\section{从静态场到时变场}
+
+静电学和静磁学的共同特点是源不随时间变化。静电学中
+\[
+    \curl\bm E=\bm0,\quad \bm E=-\grad\phi,\quad
+    \nabla^2\phi=-\frac{\rho}{\epsilon_0},
+\]
+于是电场看似由同一时刻的电荷密度通过 Coulomb 积分给出。静磁学中恒稳电流满足
+\[
+    \pdv{\rho}{t}=0,\quad \div\bm J=0,
+\]
+并有
+\[
+    \curl\bm B=\mu_0\bm J,\quad \div\bm B=0.
+\]
+这些方程适用于真正静态的情形，也可在低频、小尺寸系统中作为准静态近似。若系统尺度为 $L$，变化时间尺度为 $T$，则准静态近似要求
+\[
+    \frac{L}{cT}\ll1.
+\]
+这意味着光穿过系统所需时间 $L/c$ 远小于源变化时间 $T$，推迟效应和辐射效应可以作为高阶修正。但若 $\omega L/c\not\ll1$，或我们关心远处辐射场，就必须使用完整时变 Maxwell 方程。
+
+时变问题的第一条约束仍然是电荷守恒。对任意固定体积 $\Omega$，电荷守恒要求
+\[
+    \dv{t}\iiint_\Omega\rho\,\d[3]x
+    =-\oiint_{\partial\Omega}\bm J\vdot\d\bm S.
+\]
+由 Gauss 定理得微分形式
+\eq{
+    \pdv{\rho}{t}+\div\bm J=0.
+}
+这不是额外的电磁假设，而是电荷作为物质属性的守恒律。完整 Maxwell 方程必须与它相容。
+
+若直接把静磁 Ampere 定律 $\curl\bm B=\mu_0\bm J$ 推广到时变情形，取散度会得到
+\[
+    0=\div(\curl\bm B)=\mu_0\div\bm J,
+\]
+即强迫 $\div\bm J=0$，这与一般连续性方程矛盾。另一方面，Faraday 实验证明变化磁场会产生旋涡电场，故静电条件 $\curl\bm E=\bm0$ 也不能保留。完整方程必须包含时变项：
+\begin{align*}
+    \div\bm E&=\frac{\rho}{\epsilon_0},&
+    \curl\bm E&=-\pdv{\bm B}{t},\\
+    \div\bm B&=0,&
+    \curl\bm B&=\mu_0\bm J+\mu_0\epsilon_0\pdv{\bm E}{t}.
+\end{align*}
+其中 $-\partial_t\bm B$ 表示变化磁场产生感生电场，$\epsilon_0\partial_t\bm E$ 是 Maxwell 引入的位移电流项。
+
+完整时变电动力学的物理图像不同于静态作用。电荷和电流不是瞬时“拉动”远处电荷，而是先改变附近电磁场，场的扰动再以有限速度向外传播。Maxwell 方程是局域偏微分方程：某点场的变化只由该点附近的场和源决定。经过求解后，有限传播速度表现为推迟势和推迟场。因而电磁相互作用的因果结构不是“电荷直接超距作用”，而是“电荷激发场，场再作用于电荷”。
+
+\section{Faraday 电磁感应定律}
+
+Faraday 电磁感应定律的微分形式为
+\eq{
+    \curl\bm E=-\pdv{\bm B}{t}.
+}
+对任意固定曲面 $S$ 积分，并使用 Stokes 定理，可得固定回路的积分形式
+\eq{
+    \oint_{\partial S}\bm E\vdot\d\bm x
+    =\iint_S\curl\bm E\vdot\d\bm S
+    =-\dv{t}\iint_S\bm B\vdot\d\bm S.
+}
+右边的面积分称为磁通量
+\eq{
+    \Phi_B=\iint_S\bm B\vdot\d\bm S.
+}
+若 $\partial S$ 固定，则上式说明磁通量的时间变化会沿回路产生非零环量的电场。
+
+磁通量表达式看似依赖曲面 $S$ 的选择，但只要两张曲面 $S_1,S_2$ 有同一边界，且它们之间没有磁单极子，则
+\[
+    \iint_{S_1}\bm B\vdot\d\bm S-\iint_{S_2}\bm B\vdot\d\bm S
+    =\oiint_{\Sigma}\bm B\vdot\d\bm S
+    =\iiint_V\div\bm B\,\d[3]x=0.
+\]
+所以磁通量只依赖回路边界而不依赖所选跨接曲面。这正是 $\div\bm B=0$ 的一个重要物理后果。
+
+感生电场与静电场的根本区别在于旋度。静电场可写成 $-\grad\phi$，沿任意闭合回路积分为零；而当 $\partial_t\bm B\ne0$ 时，
+\[
+    \oint\bm E\vdot\d\bm x\ne0.
+\]
+这时电场线不再从正电荷出发到负电荷终止，而可形成闭合涡旋。Faraday 定律中的负号是 Lenz 定律的微分表述：感生效应总是反抗磁通量的改变。
+
+一个典型例子是圆形区域内有均匀但随时间变化的磁场
+\[
+    \bm B(t)=B(t)\bm k.
+\]
+由圆对称性，感生电场沿方位角方向，记为 $\bm E=E_\varphi(s,t)\bm e_\varphi$。若取半径 $s$ 的圆周，且磁场在该圆内均匀，则
+\[
+    2\pi sE_\varphi=-\pi s^2\dot B,
+\]
+故
+\eq{
+    E_\varphi(s,t)=-\frac{s}{2}\dot B(t).
+}
+若磁场只限制在半径 $R$ 的长螺线管内部，则对 $s>R$，
+\[
+    2\pi sE_\varphi=-\pi R^2\dot B,
+\]
+于是
+\eq{
+    E_\varphi(s,t)=-\frac{R^2}{2s}\dot B(t),\quad s>R.
+}
+这表明即使观测点处 $\bm B=0$，只要穿过回路的磁通量变化，回路上仍可有感生电场。这里的局域微分方程并未失效：在理想无限长螺线管模型中，外部感生电场来自矢势的时间变化，实际有限装置中场的建立仍以有限速度传播。
+
+若回路本身运动，电动势不能只写成 $\oint\bm E\vdot\d\bm x$。单位电荷受 Lorentz 力为
+\[
+    \bm f=q(\bm E+\bm v\cross\bm B),
+\]
+其中 $\bm v$ 是回路元相对所选惯性系的速度。因此运动回路中的完整电动势为
+\eq{
+    \mathcal E=\oint_{\partial S(t)}(\bm E+\bm v\cross\bm B)\vdot\d\bm x.
+}
+利用运动曲面的输运公式，并用 $\div\bm B=0$，可得
+\eq{
+    \mathcal E=-\dv{t}\iint_{S(t)}\bm B\vdot\d\bm S.
+}
+其中
+\[
+    \oint\bm E\vdot\d\bm x
+\]
+称为\textbf{感生电动势}(transformer emf)，来自变化磁场产生的非保守电场；而
+\[
+    \oint(\bm v\cross\bm B)\vdot\d\bm x
+\]
+称为\textbf{动生电动势}(motional emf)，来自导体运动时磁场对移动电荷的 Lorentz 力。二者在不同惯性系中可以相互转化，但完整表达式给出的可测电动势相同。
+
+\section{位移电流与 Ampere-Maxwell 定律}
+
+静磁学中的 Ampere 定律为
+\[
+    \curl\bm B=\mu_0\bm J.
+\]
+它只适用于恒稳电流。若电荷密度随时间变化，连续性方程给出 $\div\bm J=-\partial_t\rho$，一般不为零。为了使磁场方程与电荷守恒相容，Maxwell 注意到 Gauss 方程
+\[
+    \div\bm E=\rho/\epsilon_0
+\]
+的时间导数为
+\[
+    \epsilon_0\pdv{}{t}\div\bm E=\pdv{\rho}{t}.
+\]
+于是
+\[
+    \div\left(\bm J+\epsilon_0\pdv{\bm E}{t}\right)
+    =\div\bm J+\pdv{\rho}{t}=0.
+\]
+因此应把 Ampere 定律推广为
+\eq{
+    \curl\bm B=\mu_0\bm J+\mu_0\epsilon_0\pdv{\bm E}{t}.
+}
+这里
+\eq{
+    \bm J_{\mathrm d}=\epsilon_0\pdv{\bm E}{t}
+}
+称为\textbf{位移电流密度}(displacement current density)。
+
+位移电流不是普通物质电流。它不是带电粒子穿过截面的输运，而是电场随时间变化所产生的项。但在产生磁场这件事上，$\epsilon_0\partial_t\bm E$ 与普通电流 $\bm J$ 出现在同一个方程中，具有等效作用。正因为如此，电磁波才能在真空中传播：即使 $\rho=\bm J=\bm0$，变化电场仍产生磁场，变化磁场又产生电场。
+
+电容器充电是最清楚的例子。设两圆形极板半径为 $R$，导线中传导电流为 $I(t)$，忽略边缘效应。极板间无传导电流，$\bm J=\bm0$，但电场近似均匀：
+\[
+    E(t)=\frac{Q(t)}{\epsilon_0\pi R^2}.
+\]
+因此极板间穿过半径 $r<R$ 圆面的位移电流为
+\[
+    I_{\mathrm d}(r)=\epsilon_0\dv{t}\left(E\pi r^2\right)
+    =I(t)\frac{r^2}{R^2}.
+\]
+由 Ampere-Maxwell 定律
+\[
+    \oint\bm B\vdot\d\bm x
+    =\mu_0 I_{\mathrm{enc}}+\mu_0\epsilon_0\dv{\Phi_E}{t}
+\]
+得
+\eq{
+    B_\varphi(r,t)=\frac{\mu_0 I(t)r}{2\pi R^2},\quad r<R.
+}
+若取 $r>R$，总位移电流等于导线电流 $I(t)$，故
+\[
+    B_\varphi(r,t)=\frac{\mu_0 I(t)}{2\pi r}.
+\]
+这说明无论跨接曲面穿过导线还是穿过极板间隙，计算出的磁场环量一致。没有位移电流项时，Ampere 定律会对同一条边界曲线给出相互矛盾的结果。
+
+\section{势论与规范自由度}
+
+由于
+\[
+    \div\bm B=0,
+\]
+至少局部可以引入磁矢势 $\bm A$，使
+\eq{
+    \bm B=\curl\bm A.
+}
+把它代入 Faraday 定律，
+\[
+    \curl\bm E=-\pdv{}{t}\curl\bm A,
+\]
+得到
+\[
+    \curl\left(\bm E+\pdv{\bm A}{t}\right)=\bm0.
+\]
+因此存在标势 $\phi$，使
+\eq{
+    \bm E=-\grad\phi-\pdv{\bm A}{t},\quad
+    \bm B=\curl\bm A.
+}
+这正是静电势和静磁矢势在时变情形中的统一推广。静态极限下 $\partial_t\bm A=0$，回到 $\bm E=-\grad\phi$；若电流恒稳，$\bm A$ 可取为静磁矢势。
+
+势并不唯一。任取足够光滑的标量函数 $\chi(\bm x,t)$，作变换
+\eq{
+    \bm A\mapsto\bm A+\grad\chi,\qquad
+    \phi\mapsto\phi-\pdv{\chi}{t},
+}
+则
+\[
+    \curl(\bm A+\grad\chi)=\curl\bm A,
+\]
+且
+\[
+    -\grad\left(\phi-\pdv{\chi}{t}\right)
+    -\pdv{}{t}(\bm A+\grad\chi)
+    =-\grad\phi-\pdv{\bm A}{t}.
+\]
+所以 $\bm E,\bm B$ 不变。这称为\textbf{规范自由度}(gauge freedom)。
+
+规范自由度表示势中含有冗余描述。经典电动力学中局域可观测量是 $\bm E,\bm B$ 以及它们对电荷的 Lorentz 力；不同规范下的 $\phi,\bm A$ 可给出同一物理场。不过势不是毫无意义的数学技巧。它们使 Maxwell 方程自动满足两条无源方程，揭示规范对称性，并在量子理论中通过 Aharonov-Bohm 效应显示出更直接的物理角色。因此现代观点通常把势看作带有规范冗余的基本变量，而把场强看作规范不变量。
+
+两个常用规范是 Lorenz 规范和 Coulomb 规范。Lorenz 规范为
+\eq{
+    \div\bm A+\frac{1}{c^2}\pdv{\phi}{t}=0.
+}
+它的优点是相对论协变，并使势方程解耦为波动方程。Coulomb 规范为
+\eq{
+    \div\bm A=0.
+}
+它强调横向自由度，常用于辐射场和量子化。Coulomb 规范中标势满足瞬时 Poisson 方程，看似不因果；但完整电场中的 $-\partial_t\bm A$ 会补偿相应的纵向部分，最终的 $\bm E,\bm B$ 仍由推迟源决定。
+
+\section{势的波动方程}
+
+将
+\[
+    \bm E=-\grad\phi-\pdv{\bm A}{t},\quad \bm B=\curl\bm A
+\]
+代入 Gauss 方程，得到
+\begin{align*}
+    \div\bm E
+    &=-\nabla^2\phi-\pdv{}{t}\div\bm A
+    =\frac{\rho}{\epsilon_0},
+\end{align*}
+即
+\eq{
+    \nabla^2\phi+\pdv{}{t}(\div\bm A)
+    =-\frac{\rho}{\epsilon_0}.
+}
+再代入 Ampere-Maxwell 方程，
+\[
+    \curl\curl\bm A=\mu_0\bm J+\mu_0\epsilon_0\pdv{}{t}\left(-\grad\phi-\pdv{\bm A}{t}\right).
+\]
+利用 $\curl\curl\bm A=\grad(\div\bm A)-\nabla^2\bm A$ 和 $c^{-2}=\mu_0\epsilon_0$，整理得
+\eq{
+    \nabla^2\bm A-\frac{1}{c^2}\pdv[2]{\bm A}{t}
+    -\grad\left(\div\bm A+\frac{1}{c^2}\pdv{\phi}{t}\right)
+    =-\mu_0\bm J.
+}
+这两个方程显示，任意规范下 $\phi$ 和 $\bm A$ 一般是耦合的。
+
+定义
+\eq{
+    \Box:=\nabla^2-\frac{1}{c^2}\pdv[2]{}{t}.
+}
+在 Lorenz 规范下，耦合项消失，得到
+\eq{
+    \Box\phi=-\frac{\rho}{\epsilon_0},\qquad
+    \Box\bm A=-\mu_0\bm J.
+}
+这说明势以速度
+\[
+    c=\frac{1}{\sqrt{\mu_0\epsilon_0}}
+\]
+传播。此速度由静电常数和静磁常数共同决定，正是 Maxwell 将光解释为电磁波的核心线索。
+
+Lorenz 规范本身与电荷守恒相容。对 $\Box\bm A=-\mu_0\bm J$ 取散度，并对 $\Box\phi=-\rho/\epsilon_0$ 取时间导数，可知若初始时满足
+\[
+    \div\bm A+\frac{1}{c^2}\pdv{\phi}{t}=0,
+\]
+则连续性方程保证该条件随时间保持。换言之，Lorenz 规范不是任意附加的动力学约束，而是从规范自由度中选取一个与源守恒相协调的代表。
+
+在 Coulomb 规范 $\div\bm A=0$ 下，Gauss 方程直接给出
+\eq{
+    \nabla^2\phi=-\frac{\rho}{\epsilon_0}.
+}
+这看似意味着 $\phi$ 由同一时刻的 $\rho$ 决定。矢势方程则为
+\eq{
+    \Box\bm A=-\mu_0\bm J+\frac{1}{c^2}\grad\pdv{\phi}{t}.
+}
+把电流分解为横向和纵向部分
+\[
+    \bm J=\bm J_{\mathrm T}+\bm J_{\mathrm L},\quad
+    \div\bm J_{\mathrm T}=0,\quad \curl\bm J_{\mathrm L}=\bm0,
+\]
+由连续性方程和 Poisson 方程可得
+\[
+    \bm J_{\mathrm L}=\epsilon_0\grad\pdv{\phi}{t}.
+\]
+因此 Coulomb 规范下
+\eq{
+    \Box\bm A=-\mu_0\bm J_{\mathrm T}.
+}
+真正传播的是横向矢势；标势的瞬时部分只负责维持约束方程。最终的电场
+\[
+    \bm E=-\grad\phi-\partial_t\bm A
+\]
+中，瞬时纵向贡献不会传递超光速信号。
+
+\section{推迟势}
+
+非齐次波动方程的解可由 Green 函数给出。对
+\[
+    \Box f(\bm x,t)=-s(\bm x,t)
+\]
+定义 Green 函数
+\eq{
+    \Box G(\bm x,t;\bm x',t')=-\delta(\bm x-\bm x')\delta(t-t').
+}
+自由空间中有两个基本选择。推迟 Green 函数为
+\eq{
+    G_{\mathrm{ret}}(\bm x,t;\bm x',t')
+    =\frac{\delta(t'-t+|\bm x-\bm x'|/c)}{4\pi|\bm x-\bm x'|},
+}
+它只在
+\[
+    t'=t-\frac{|\bm x-\bm x'|}{c}
+\]
+有贡献；先进 Green 函数为
+\eq{
+    G_{\mathrm{adv}}(\bm x,t;\bm x',t')
+    =\frac{\delta(t'-t-|\bm x-\bm x'|/c)}{4\pi|\bm x-\bm x'|},
+}
+它对应未来的源影响现在。两者都满足数学方程，但通常经典电动力学选取推迟解，因为它满足因果边界条件：没有源的过去扰动就没有现在场。
+
+在 Lorenz 规范中，势满足
+\[
+    \Box\phi=-\rho/\epsilon_0,\quad \Box\bm A=-\mu_0\bm J.
+\]
+取推迟 Green 函数，得到推迟势
+\eq{
+    \phi(\bm x,t)=\frac{1}{4\pi\epsilon_0}
+    \iiint\frac{\rho(\bm x',t_r)}{|\bm x-\bm x'|}\,\d[3]x',
+}
+\eq{
+    \bm A(\bm x,t)=\frac{\mu_0}{4\pi}
+    \iiint\frac{\bm J(\bm x',t_r)}{|\bm x-\bm x'|}\,\d[3]x',
+}
+其中
+\eq{
+    t_r=t-\frac{|\bm x-\bm x'|}{c}.
+}
+这表示源点 $\bm x'$ 在过去时刻 $t_r$ 的状态影响观测点 $\bm x$ 在时刻 $t$ 的势。距离越远，影响越晚到达。
+
+若源为静态，$\rho(\bm x',t_r)=\rho(\bm x')$，$\bm J(\bm x',t_r)=\bm J(\bm x')$，则推迟时间不再重要，立即回到
+\[
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}\iiint
+    \frac{\rho(\bm x')}{|\bm x-\bm x'|}\,\d[3]x',
+\]
+以及静磁矢势
+\[
+    \bm A(\bm x)=\frac{\mu_0}{4\pi}\iiint
+    \frac{\bm J(\bm x')}{|\bm x-\bm x'|}\,\d[3]x'.
+\]
+因此 Coulomb 势和 Biot-Savart 矢势是推迟势的静态极限，而不是独立于传播性的基本定律。
+
+推迟时间的求导需要小心。记
+\[
+    \bm R=\bm x-\bm x',\quad R=|\bm R|,\quad \bm n=\frac{\bm R}{R},\quad [F]=F(\bm x',t-R/c).
+\]
+则对观测点求导时
+\eq{
+    \pdv{}{t}[F]=[\dot F],\quad
+    \grad[F]=-\frac{\bm n}{c}[\dot F],
+}
+并有
+\[
+    \grad\frac{1}{R}=-\frac{\bm n}{R^2}.
+\]
+这些关系是从推迟势推出显式电磁场公式的关键。
+
+\section{Jefimenko 方程}
+
+从推迟势直接计算
+\[
+    \bm E=-\grad\phi-\pdv{\bm A}{t},\quad \bm B=\curl\bm A
+\]
+可得 Jefimenko 方程。仍用
+\[
+    \bm R=\bm x-\bm x',\quad R=|\bm R|,\quad \bm n=\bm R/R,\quad [F]=F(\bm x',t-R/c)
+\]
+表示推迟量。首先
+\[
+    -\grad\frac{[\rho]}{R}
+    =\frac{[\rho]\bm n}{R^2}
+    +\frac{[\dot\rho]\bm n}{cR},
+\]
+而
+\[
+    -\pdv{}{t}\frac{[\bm J]}{R}
+    =-\frac{[\dot{\bm J}]}{R}.
+\]
+于是
+\eq{
+    \bm E(\bm x,t)=\frac{1}{4\pi\epsilon_0}\iiint
+    \left(
+    \frac{[\rho]\bm n}{R^2}
+    +\frac{[\dot\rho]\bm n}{cR}
+    -\frac{[\dot{\bm J}]}{c^2R}
+    \right)\d[3]x'.
+}
+类似地，
+\[
+    \curl\frac{[\bm J]}{R}
+    =\left(\frac{[\bm J]}{R^2}+\frac{[\dot{\bm J}]}{cR}\right)\cross\bm n,
+\]
+故
+\eq{
+    \bm B(\bm x,t)=\frac{\mu_0}{4\pi}\iiint
+    \left(
+    \frac{[\bm J]}{R^2}
+    +\frac{[\dot{\bm J}]}{cR}
+    \right)\cross\bm n\,\d[3]x'.
+}
+这就是\textbf{Jefimenko 方程}(Jefimenko equations)。
+
+Jefimenko 方程中的贡献有清楚的物理含义。电场第一项
+\[
+    \frac{[\rho]\bm n}{R^2}
+\]
+具有 Coulomb 场的形式，但源取推迟时刻；第二项
+\[
+    \frac{[\dot\rho]\bm n}{cR}
+\]
+来自电荷密度的时间变化，衰减较慢；第三项
+\[
+    -\frac{[\dot{\bm J}]}{c^2R}
+\]
+来自电流变化，是辐射场的重要来源。磁场第一项是 Biot-Savart 形式的推迟版本，第二项来自电流的时间变化。所有量都在同一推迟时刻 $t_R=t-R/c$ 取值，因此场由过去光锥上的源决定。
+
+静态极限下，$\dot\rho=\dot{\bm J}=\bm0$，Jefimenko 方程化为
+\[
+    \bm E(\bm x)=\frac{1}{4\pi\epsilon_0}\iiint
+    \frac{\rho(\bm x')\bm R}{R^3}\,\d[3]x',
+\]
+\[
+    \bm B(\bm x)=\frac{\mu_0}{4\pi}\iiint
+    \frac{\bm J(\bm x')\cross\bm R}{R^3}\,\d[3]x',
+\]
+即 Coulomb 定律和 Biot-Savart 定律的连续分布形式。
+
+Jefimenko 方程不是新的 Maxwell 方程，而是 Maxwell 方程在给定源 $\rho,\bm J$ 并选取推迟边界条件后的显式解。它的重要性在于消除了“场是否由同一时刻源决定”的误解：完整时变场由推迟源及其时间导数决定，而非由瞬时 Coulomb 或 Biot-Savart 作用给出。
+
+\section{典型近似：缓慢变化电偶极子}
+
+设局域中性电荷分布的尺度为 $a$，观测距离为 $r$，变化角频率为 $\omega$。若
+\eq{
+    a\ll r,\quad a\ll \lambda=\frac{2\pi c}{\omega},
+}
+则源区可近似为一个随时间变化的电偶极矩
+\eq{
+    \bm p(t)=\iiint\rho(\bm x',t)\bm x'\,\d[3]x'.
+}
+在远离源区处，保留到偶极阶，可得势的近似结构
+\eq{
+    \phi(\bm x,t)\simeq\frac{1}{4\pi\epsilon_0}
+    \left[
+    \frac{\bm n\vdot\bm p(t_r)}{r^2}
+    +\frac{\bm n\vdot\dot{\bm p}(t_r)}{cr}
+    \right],
+}
+\eq{
+    \bm A(\bm x,t)\simeq\frac{\mu_0}{4\pi}
+    \frac{\dot{\bm p}(t_r)}{r},
+}
+其中 $t_r=t-r/c$。由此得到电场的三种尺度：
+\[
+    \frac{1}{r^3}\text{ 近场项},\quad
+    \frac{1}{r^2}\text{ 感应项},\quad
+    \frac{1}{r}\text{ 辐射项}.
+\]
+最远处主导的是辐射场
+\eq{
+    \bm E_{\mathrm{rad}}(\bm x,t)
+    =\frac{1}{4\pi\epsilon_0c^2r}
+    \bm n\cross\left(\bm n\cross\ddot{\bm p}(t_r)\right),
+}
+\eq{
+    \bm B_{\mathrm{rad}}(\bm x,t)=\frac{1}{c}\bm n\cross\bm E_{\mathrm{rad}}.
+}
+这些公式的适用条件是源区远小于波长、观测点远离源区且非相对论。它们展示了时变源如何产生向外传播的横向电磁扰动：辐射场垂直于传播方向 $\bm n$，并按 $1/r$ 衰减，因此能把有限功率带到无穷远。完整辐射理论将在后续章节系统展开。
+
+这个例子也说明“开始变化”的局域电荷分布如何影响远处。若源在 $t=0$ 前静止，之后才改变，则距离 $r$ 处的辐射场在 $t<r/c$ 前仍保持原来的静态形式；只有当推迟时间 $t_r=t-r/c$ 进入源改变后的时段，观测点才会看到扰动。因果性在这里表现得非常直接。
+
+\section{因果性与电磁相互作用传播}
+
+完整 Maxwell 方程是双曲型场方程。取真空且无源区域，分别对 Faraday 定律和 Ampere-Maxwell 定律取旋度，可得
+\[
+    \nabla^2\bm E-\frac{1}{c^2}\pdv[2]{\bm E}{t}=0,\quad
+    \nabla^2\bm B-\frac{1}{c^2}\pdv[2]{\bm B}{t}=0.
+\]
+波动方程的特征速度为 $c$。这意味着初始扰动的影响只沿光锥传播，而不是瞬间充满空间。
+
+推迟势把这种因果结构写得最清楚。观测点 $(\bm x,t)$ 的势由源点 $\bm x'$ 在
+\[
+    t_r=t-\frac{|\bm x-\bm x'|}{c}
+\]
+的状态决定。先进势也满足形式上的波动方程，但它要求未来源决定现在场，不符合通常的因果边界条件。选择推迟解等价于规定：无源的过去没有入射扰动，源的变化向未来传播。
+
+规范选择中出现的瞬时量不代表超光速信号。Coulomb 规范下 $\phi$ 满足瞬时 Poisson 方程，但它不是单独可观测量；可观测电场还包含 $-\partial_t\bm A$。纵向电场的约束部分可以在某些规范中显得瞬时，这是约束方程的数学表达，而不是可传递信息的自由波。任何可测场变化、能量流和对测试电荷的作用都由完整的 $\bm E,\bm B$ 决定，并满足推迟因果性。
+
+现代电动力学的局域场观点可总结为：电荷产生场，场携带能量、动量和信息，并以有限速度传播；另一电荷只与其所在位置的局域场相互作用。静态 Coulomb 定律和 Biot-Savart 定律是时变理论在特殊极限下的简化，而不是完整理论中的瞬时相互作用。这个观点将在辐射理论、相对论协变形式和 QED 中继续深化。

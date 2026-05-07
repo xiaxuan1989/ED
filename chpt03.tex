@@ -1,2 +1,583 @@
-\chapter{带电粒子的运动}
+\chapter{稳恒电流与静磁学}
 
+\section{电流密度与电荷守恒}
+
+电流描述电荷穿过曲面的输运。设在时间 $t$，带电粒子种类 $a$ 的数密度为 $n_a(\bm x,t)$，电荷为 $q_a$，平均速度为 $\bm v_a(\bm x,t)$。则电荷密度和电流密度分别为
+\eq{
+    \rho=\sum_a q_a n_a,\quad
+    \bm J=\sum_a q_a n_a\bm v_a.
+}
+单位上，$\rho$ 是 $\mathrm{C}/\mathrm{m}^3$，$\bm J$ 是 $\mathrm{A}/\mathrm{m}^2$。若取一个有向曲面 $A$，其面元为 $\d\bm S=\bm n\,\d S$，则穿过此曲面的总电流定义为
+\eq{
+    I_A=\iint_A \bm J\vdot\d\bm S.
+}
+这个式子是电流密度的基本物理意义：$\bm J\vdot\bm n$ 是单位时间、单位面积穿过面元的电荷量。若 $\bm J$ 与面元方向相反，贡献就是负的。
+
+若电荷只分布在一薄层表面上，用\textbf{面电流密度} $\bm K$ 描述，单位为 $\mathrm{A}/\mathrm{m}$。设曲面 $S$ 上电荷面密度为 $\sigma_s$，并沿曲面以速度 $\bm v$ 运动，则
+\eq{
+    \bm K=\sigma_s\bm v,\quad \bm K\vdot\bm n_S=0,
+}
+其中 $\bm n_S$ 是曲面法矢。穿过曲面 $S$ 上一条有向曲线 $C$ 的电流为
+\eq{
+    I_C=\int_C \bm K\vdot\bm n_C\,\d \ell,
+}
+这里 $\bm n_C$ 是在曲面切平面内、垂直于 $C$ 的单位法矢。若用三维体电流表示薄层面电流，可形式上写为
+\eq{
+    \bm J(\bm x)=\bm K(\bm x_\parallel)\delta(n),
+}
+其中 $n$ 是离开曲面的法向坐标。这个记号的意思是：对跨过薄层的小厚度积分，体电流还原为面电流。
+
+若电流被约束在细导线 $\ell$ 上，则使用线电流 $I$。沿导线正方向的线元为 $\d\bm x'$，相应的分布式体电流可写为
+\eq{
+    \bm J(\bm x)=I\int_\ell \delta(\bm x-\bm x')\,\d\bm x'.
+}
+它的检验方式是对任意截断导线的横截面 $A$ 积分，得到
+\[
+    \iint_A \bm J\vdot\d\bm S=I.
+\]
+线电流模型忽略了导线半径内的电流分布细节，适合观测距离远大于导线半径的情形。
+
+电荷守恒给出电流密度的基本约束。取固定体积 $\Omega$，总电荷为
+\[
+    Q_\Omega(t)=\iiint_\Omega\rho(\bm x,t)\,\d[3]x.
+\]
+若没有电荷在体积内产生或消灭，则 $Q_\Omega$ 的减少率等于电荷穿出边界的流率：
+\eq{
+    \dv{Q_\Omega}{t}=-\oiint_{\partial\Omega}\bm J\vdot\d\bm S.
+}
+用 Gauss 定理化为
+\[
+    \iiint_\Omega\left(\pdv{\rho}{t}+\div\bm J\right)\d[3]x=0.
+\]
+由于 $\Omega$ 任意，得到\textbf{连续性方程}
+\eq{
+    \pdv{\rho}{t}+\div\bm J=0.
+}
+这是局域电荷守恒，不依赖于具体电磁力学模型。
+
+\textbf{稳恒电流}指 $\rho,\bm J$ 不随时间变化，特别地 $\partial_t\rho=0$，因此
+\eq{
+    \div\bm J=0.
+}
+这并不意味着 $\bm J$ 处处为零，而是说电流线不能在空间中开始或终止。若某区域内没有电极注入或抽取电荷，则任意闭曲面上的电流通量为零：
+\[
+    \oiint_{\partial\Omega}\bm J\vdot\d\bm S=0.
+\]
+在电路节点处，这个条件退化为 Kirchhoff 电流定律：流入节点的电流等于流出节点的电流。细导线中的稳恒电流必须形成闭合回路，或经由电源、电极和外部回路闭合；孤立的一段“有头有尾”的稳恒线电流不是自洽的静磁源。
+
+\section{局域 Ohm 定律与电阻}
+
+在普通导体中，低频、低场强、接近热平衡时，电流密度通常与电场近似成正比：
+\eq{
+    \bm J=\sigma\bm E.
+}
+这称为 Ohm 定律的局域形式。$\sigma$ 是\textbf{电导率}，单位为 $\mathrm{S}/\mathrm{m}$；其倒数
+\[
+    \rho_{\mathrm e}=\frac{1}{\sigma}
+\]
+称为电阻率。这里用 $\rho_{\mathrm e}$ 避免和电荷密度 $\rho$ 混淆。各向异性材料中 $\sigma$ 是二阶张量，
+\[
+    J_i=\sigma_{ij}E_j.
+\]
+若材料存在 Hall 效应，$\sigma_{ij}$ 还可含反对称部分；本章先限于无 Hall 效应的各向同性情形。
+
+局域 Ohm 定律不是 Maxwell 方程的一部分，而是材料响应关系。它有适用条件：载流子多次碰撞后形成稳态漂移速度，外场变化慢到足以忽略迟滞和电容效应，温度和材料结构在所考虑尺度上可视为给定。理想金属静电平衡时内部 $\bm E=\bm0$，但有稳恒电流流过有电阻的导体时，导体内部必须有一个很小但非零的电场来维持电流。
+
+稳恒导电问题由
+\eq{
+    \div\bm J=0,\quad \bm J=\sigma\bm E,\quad \bm E=-\grad\phi
+}
+给出。因此电势满足
+\eq{
+    \div(\sigma\grad\phi)=0.
+}
+若 $\sigma$ 是常数，就化为 Laplace 方程
+\[
+    \nabla^2\phi=0.
+\]
+电极表面通常给定电势，绝缘边界给定
+\[
+    \bm J\vdot\bm n=0.
+\]
+在两种导体介质界面上，稳恒条件要求没有表面电荷继续积累，因此法向电流连续：
+\eq{
+    \bm n\vdot(\bm J_2-\bm J_1)=0.
+}
+而静电场的切向分量连续，
+\eq{
+    \bm n\cross(\bm E_2-\bm E_1)=\bm0.
+}
+若 $\sigma_1\ne\sigma_2$，则法向电场一般不连续，这对应界面上可存在稳定的表面电荷，它正是用来弯折电流线、维持稳恒导电状态的电荷分布。
+
+宏观电阻公式可由局域 Ohm 定律推出。考虑一根截面积 $A$、长度 $L$ 的均匀导线，忽略端部效应并假定电流密度均匀，则
+\[
+    J=\frac{I}{A},\quad E=\frac{J}{\sigma},\quad V=\int_0^L E\,\d \ell=\frac{IL}{\sigma A}.
+\]
+于是
+\eq{
+    R=\frac{V}{I}=\rho_{\mathrm e}\frac{L}{A}.
+}
+若截面或电导率沿导线缓慢变化，则可写作
+\eq{
+    R=\int \frac{\d \ell}{\sigma(\ell)A(\ell)}.
+}
+一般三维导体的电阻则是一个边值问题的结果，而不是单纯几何长度和面积的代数比。
+
+电场对载流子做功，单位体积的焦耳热功率为
+\eq{
+    p=\bm J\vdot\bm E=\sigma E^2=\frac{J^2}{\sigma}.
+}
+对整个导体积分得
+\[
+    P=\iiint \bm J\vdot\bm E\,\d[3]x=IV=I^2R=\frac{V^2}{R}.
+\]
+这说明稳恒电路并非“静态无能量流”的系统。电池维持电场，电磁场通过空间输运能量，最终在电阻中转化为热。严格地说，直流电路的完整能量流由 Poynting 矢量描述；这里的 Ohm 定律只是把微观耗散压缩成局域材料关系。
+
+\section{Biot--Savart 定律}
+
+稳恒电流产生静磁场。对局域体电流，Biot--Savart 定律写作
+\eq{
+    \bm B(\bm x)=\frac{\mu_0}{4\pi}\iiint
+    \bm J(\bm x')\cross
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\,\d[3]x'.
+}
+这里积分源点为 $\bm x'$，观测点为 $\bm x$。此式适用于电流稳恒、局域、场不随时间变化的情形；若电荷密度和电流随时间变化，就必须使用推迟势，而不能把同一时刻的 $\bm J(\bm x',t)$ 直接代入。
+
+对细导线上的稳恒电流，代入线电流分布可得
+\eq{
+    \bm B(\bm x)=\frac{\mu_0 I}{4\pi}\int_\ell
+    \d\bm x'\cross\frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}.
+}
+若导线是闭合回路，此式自洽地描述静磁场；若只取一段开口导线而不说明端点处电荷如何积累、外部回路如何闭合，则它只能作为近似局部模型。
+
+长直导线是最基本例子。设导线沿 $z$ 轴，电流沿 $+\bm k$ 方向。观测点距导线垂直距离为 $s$。由对称性，磁场只可能沿方位方向 $\bm e_\varphi$，且只依赖 $s$。直接由 Biot--Savart 积分，
+\[
+    \d\bm x'=\d z'\bm k,\quad
+    \bm x-\bm x'=s\bm e_s-z'\bm k,
+\]
+故
+\[
+    \d\bm x'\cross(\bm x-\bm x')=s\,\d z'\,\bm e_\varphi.
+\]
+于是
+\begin{align*}
+    \bm B(s)
+    &=\frac{\mu_0 I}{4\pi}\int_{-\infty}^{\infty}
+    \frac{s\,\d z'}{(s^2+z'^2)^{3/2}}\bm e_\varphi\\
+    &=\frac{\mu_0 I}{2\pi s}\bm e_\varphi.
+\end{align*}
+方向由右手定则给出。
+
+再考虑半径为 $R$ 的圆形电流环，位于 $xy$ 平面，电流为 $I$。在轴线上 $\bm x=z\bm k$，由对称性，横向磁场相互抵消，只剩 $z$ 分量。取
+\[
+    \bm x'=R\bm e_r',\quad \d\bm x'=R\,\d\varphi'\,\bm e_\varphi',
+\]
+则
+\[
+    \d\bm x'\cross(\bm x-\bm x')
+    =R\,\d\varphi'\,\bm e_\varphi'\cross(z\bm k-R\bm e_r')
+    =R\,\d\varphi'(z\bm e_r'+R\bm k).
+\]
+积分后径向部分为零，得到
+\eq{
+    \bm B(z)=\frac{\mu_0IR^2}{2(R^2+z^2)^{3/2}}\bm k.
+}
+在环心处
+\[
+    \bm B(0)=\frac{\mu_0 I}{2R}\bm k.
+\]
+当 $|z|\gg R$ 时，
+\[
+    \bm B(z)\simeq \frac{\mu_0 I R^2}{2|z|^3}\bm k
+    =\frac{\mu_0}{2\pi}\frac{\bm m}{|z|^3},
+\]
+其中 $\bm m=I\pi R^2\bm k$ 是电流环磁偶极矩。这个远场行为预示了后面的磁偶极展开。
+
+低速运动的点电荷也可近似看成瞬时电流源。若电荷 $q$ 位于 $\bm x_q$，速度为 $\bm v$，则
+\[
+    \bm J(\bm x')=q\bm v\,\delta(\bm x'-\bm x_q).
+\]
+代入 Biot--Savart 定律得
+\eq{
+    \bm B(\bm x)=\frac{\mu_0}{4\pi}q\bm v\cross
+    \frac{\bm x-\bm x_q}{|\bm x-\bm x_q|^3}.
+}
+这个式子只在 $v\ll c$ 且场变化传播延迟可忽略时成立。严格的匀速或加速点电荷电磁场需要 Lienard-Wiechert 势。
+
+\section{Ampere 定律}
+
+静磁学的 Ampere 定律为
+\eq{
+    \curl\bm B=\mu_0\bm J.
+}
+它的积分形式由 Stokes 定理得到：
+\eq{
+    \oint_{\partial S}\bm B\vdot\d\bm x
+    =\iint_S\curl\bm B\vdot\d\bm S
+    =\mu_0\iint_S\bm J\vdot\d\bm S
+    =\mu_0 I_{\mathrm{enc}}.
+}
+这里 $I_{\mathrm{enc}}$ 是穿过任一以回路 $\partial S$ 为边界的曲面的总电流。由于稳恒电流满足 $\div\bm J=0$，穿过不同跨接曲面的电流相同；若 $\div\bm J\ne0$，积分形式将依赖曲面选择，静磁 Ampere 定律就不再自洽。这正是 Maxwell 后来引入位移电流的原因。
+
+Ampere 定律可由 Biot--Savart 定律推出。对局域稳恒电流，
+\[
+    \bm B(\bm x)=\frac{\mu_0}{4\pi}\iiint
+    \bm J(\bm x')\cross\frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\,\d[3]x'.
+\]
+对 $\bm x$ 取旋度，并使用恒等式
+\[
+    \curl(\bm a\cross\bm F)=\bm a\,\div\bm F-(\bm a\vdot\grad)\bm F
+\]
+其中 $\bm a=\bm J(\bm x')$ 对 $\bm x$ 为常量，又用
+\[
+    \div\frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}=4\pi\delta(\bm x-\bm x'),
+\]
+可得
+\begin{align*}
+    \curl\bm B
+    &=\mu_0\bm J(\bm x)
+    -\frac{\mu_0}{4\pi}\iiint
+    \left(\bm J(\bm x')\vdot\grad\right)
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\,\d[3]x'\\
+    &=\mu_0\bm J(\bm x)
+    +\frac{\mu_0}{4\pi}\iiint
+    \left(\bm J(\bm x')\vdot\grad'\right)
+    \frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}\,\d[3]x'.
+\end{align*}
+最后一项对局域稳恒电流为零，因为分部积分给出边界项和 $\grad'\vdot\bm J$ 项，而二者分别因电流局域和 $\div\bm J=0$ 消失。故得到 $\curl\bm B=\mu_0\bm J$。
+
+反过来，若已知 Ampere 定律和 $\div\bm B=0$，再加上无穷远衰减条件，也可推出 Biot--Savart 定律。这说明二者在静磁学中是等价表述：Biot--Savart 定律直接给出积分解，Ampere 定律给出局域微分方程。
+
+Ampere 定律最适合高对称问题。对长直导线，取半径 $s$ 的圆形 Ampere 回路，由对称性 $\bm B=B_\varphi(s)\bm e_\varphi$，所以
+\[
+    \oint\bm B\vdot\d\bm x=B_\varphi(s)2\pi s=\mu_0 I,
+\]
+得
+\[
+    B_\varphi(s)=\frac{\mu_0 I}{2\pi s}.
+\]
+对理想长螺线管，单位长度匝数为 $n$，电流为 $I$。忽略端部效应时，管内磁场近似均匀，管外近似为零。取跨过管壁的矩形回路，有
+\eq{
+    B=\mu_0 nI.
+}
+对环形螺线管，半径为 $s$ 的圆回路包围 $N$ 匝电流，得到
+\eq{
+    B_\varphi(s)=\frac{\mu_0NI}{2\pi s}.
+}
+这些结果都依赖对称性；没有足够对称性时，Ampere 环路积分本身仍正确，但未必足以解出 $\bm B$。
+
+\section{磁矢势}
+
+由于磁场满足
+\eq{
+    \div\bm B=0,
+}
+至少局部可引入\textbf{磁矢势} $\bm A$：
+\eq{
+    \bm B=\curl\bm A.
+}
+磁矢势并不唯一，因为任意标量函数 $\chi$ 都给出规范变换
+\eq{
+    \bm A\mapsto \bm A+\grad\chi,
+}
+而 $\curl\grad\chi=\bm0$。在静磁学中常选 Coulomb 规范
+\eq{
+    \div\bm A=0.
+}
+代入 Ampere 定律，
+\[
+    \curl\bm B=\curl\curl\bm A
+    =\grad(\div\bm A)-\nabla^2\bm A
+    =-\nabla^2\bm A,
+\]
+于是
+\eq{
+    \nabla^2\bm A=-\mu_0\bm J.
+}
+这就是三个分量各自满足的 Poisson 方程，前提是采用 Coulomb 规范并且源为稳恒局域电流。
+
+利用自由空间 Green 函数，可得
+\eq{
+    \bm A(\bm x)=\frac{\mu_0}{4\pi}\iiint
+    \frac{\bm J(\bm x')}{|\bm x-\bm x'|}\,\d[3]x'.
+}
+对细导线，
+\eq{
+    \bm A(\bm x)=\frac{\mu_0 I}{4\pi}\int_\ell
+    \frac{\d\bm x'}{|\bm x-\bm x'|}.
+}
+取旋度即可回到 Biot--Savart 定律，因为
+\[
+    \curl\frac{\bm J(\bm x')}{|\bm x-\bm x'|}
+    =\grad\frac{1}{|\bm x-\bm x'|}\cross\bm J(\bm x')
+    =\bm J(\bm x')\cross\frac{\bm x-\bm x'}{|\bm x-\bm x'|^3}.
+\]
+
+Coulomb 规范与稳恒条件相容。对上式求散度，
+\[
+    \div\bm A=\frac{\mu_0}{4\pi}\iiint
+    \bm J(\bm x')\vdot\grad\frac{1}{|\bm x-\bm x'|}\,\d[3]x'
+    =-\frac{\mu_0}{4\pi}\iiint
+    \bm J(\bm x')\vdot\grad'\frac{1}{|\bm x-\bm x'|}\,\d[3]x'.
+\]
+分部积分后得到边界项和 $\grad'\vdot\bm J$ 项。对局域稳恒电流，两者均为零，故 $\div\bm A=0$。
+
+磁矢势不仅是数学工具。量子力学中，带电粒子的相位会直接耦合到 $\bm A$，即使某些区域内 $\bm B=\bm0$，$\bm A$ 的环量仍可产生可观测的 Aharonov-Bohm 效应。经典静磁学中我们主要把它当作求解 $\bm B$ 的势函数；现代观点则强调势和规范结构本身更基本。
+
+\section{磁偶极矩}
+
+小电流环的远场由磁偶极矩控制。若平面电流环电流为 $I$，取环面有向面积矢量
+\[
+    \bm S=S\bm n,
+\]
+其中 $\bm n$ 由右手定则确定，则定义
+\eq{
+    \bm m=I\bm S.
+}
+对任意局域稳恒体电流分布，磁偶极矩定义为
+\eq{
+    \bm m=\frac{1}{2}\iiint \bm x'\cross\bm J(\bm x')\,\d[3]x'.
+}
+这个式子对线电流回路化为
+\[
+    \bm m=\frac{I}{2}\oint \bm x'\cross\d\bm x'=I\bm S,
+\]
+其中
+\[
+    \bm S=\frac{1}{2}\oint \bm x'\cross\d\bm x'
+\]
+是回路的有向面积矢量。
+
+从磁矢势的远场展开可推出磁偶极场。对局域电流，
+\[
+    \bm A(\bm x)=\frac{\mu_0}{4\pi}\iiint
+    \frac{\bm J(\bm x')}{|\bm x-\bm x'|}\,\d[3]x'.
+\]
+当 $r=|\bm x|$ 远大于源区尺度时，
+\[
+    \frac{1}{|\bm x-\bm x'|}=\frac{1}{r}+\frac{\bm x\vdot\bm x'}{r^3}+\cdots.
+\]
+第一项含
+\[
+    \iiint\bm J\,\d[3]x.
+\]
+对局域稳恒电流，这个积分为零。证明可取任意常矢量 $\bm a$，有
+\[
+    \bm a\vdot\iiint\bm J\,\d[3]x
+    =\iiint\div[(\bm a\vdot\bm x)\bm J]\,\d[3]x
+    -\iiint(\bm a\vdot\bm x)\div\bm J\,\d[3]x=0.
+\]
+因此不存在磁单极型的 $1/r$ 矢势项。下一项可整理为
+\eq{
+    \bm A(\bm x)=\frac{\mu_0}{4\pi}\frac{\bm m\cross\bm x}{r^3}
+    =\frac{\mu_0}{4\pi}\frac{\bm m\cross\bm n}{r^2}.
+}
+取旋度得到磁偶极远场
+\eq{
+    \bm B(\bm x)=\frac{\mu_0}{4\pi r^3}
+    \left[3\bm n(\bm m\vdot\bm n)-\bm m\right],
+    \quad \bm n=\frac{\bm x}{r},
+}
+源点以外还可能有与 $\delta(\bm x)$ 有关的接触项；远场讨论中通常不写。
+
+磁偶极在外磁场中的势能和力矩为
+\eq{
+    U=-\bm m\vdot\bm B,\quad
+    \bm N=\bm m\cross\bm B.
+}
+对小电流环可由 Lorentz 力
+\[
+    \d\bm F=I\,\d\bm x\cross\bm B
+\]
+直接推出：均匀磁场中总力为零，但力矩使 $\bm m$ 试图转向与 $\bm B$ 平行。若外场缓慢非均匀，则磁偶极还受到净力
+\eq{
+    \bm F=\grad(\bm m\vdot\bm B),
+}
+其中假定 $\bm m$ 的大小和方向由外部约束固定，或场变化尺度远大于偶极尺寸。
+
+\section{磁多极展开}
+
+磁多极展开从磁矢势
+\[
+    \bm A(\bm x)=\frac{\mu_0}{4\pi}\iiint
+    \frac{\bm J(\bm x')}{|\bm x-\bm x'|}\,\d[3]x'
+\]
+出发。对远场作 Taylor 展开：
+\begin{align*}
+    \frac{1}{|\bm x-\bm x'|}
+    &=\frac{1}{r}+\frac{x^i x'^i}{r^3}
+    +\frac{1}{2}\frac{(3x^i x^j-r^2\delta^{ij})x'^i x'^j}{r^5}
+    +\cdots.
+\end{align*}
+这里仍使用张量指标记号，重复指标求和。代入后
+\[
+    A_i(\bm x)=\frac{\mu_0}{4\pi}\left[
+    \frac{1}{r}\iiint J_i\,\d[3]x'
+    +\frac{x^j}{r^3}\iiint x'^jJ_i\,\d[3]x'
+    +\cdots\right].
+\]
+第一项为零，反映\textbf{无磁单极子}。更准确地说，磁场本身满足 $\div\bm B=0$，因此不存在类似电荷 $Q/r$ 的磁标势远场；对矢势而言，局域稳恒电流的总电流积分也为零。
+
+第二项可分解为反对称部分和对称部分。反对称部分正是磁偶极矩：
+\[
+    m^k=\frac{1}{2}\epsilon^{k\ell i}\iiint x'^\ell J_i\,\d[3]x'.
+\]
+它给出
+\[
+    \bm A_{\mathrm{dip}}=\frac{\mu_0}{4\pi}\frac{\bm m\cross\bm x}{r^3}.
+\]
+对称部分可以通过规范变换移入 $\grad\chi$，不改变 $\bm B$ 的远场偶极结构。这说明磁多极展开比电多极展开更依赖矢势的规范；真正物理的是由 $\bm B=\curl\bm A$ 得到的不可约多极场。
+
+更高阶项称为磁四极、磁八极等。它们由更高阶的电流矩
+\[
+    \iiint x'^{i_1}\cdots x'^{i_\ell}J^j(\bm x')\,\d[3]x'
+\]
+经过去迹、取不可约张量部分和规范整理得到。物理上，高阶磁多极描述电流分布比一个小电流环更复杂的角结构；它们的远场随距离更快衰减。若磁偶极矩因对称性为零，磁四极或更高阶矩才成为主导远场。例如两个大小相等、方向相反且相距很近的电流环，总磁偶极矩可相互抵消，远场主项便不再是偶极而是更高阶磁多极。
+
+在实践中，磁多极展开通常按如下方式使用：先判断源区是否局域且观测点是否远离源区；再由对称性确定最低非零磁多极矩；若最低非零项是磁偶极，则直接使用 $\bm m$ 的公式；若偶极矩消失，再保留更高阶电流矩。与电多极展开类似，低阶矩决定远场主导行为，高阶矩给出角分布的精细修正。
+
+\section{磁介质}
+
+物质内部的微观电流包括电子轨道运动、自旋磁矩以及原子尺度的环流。宏观上用\textbf{磁化强度} $\bm M$ 表示单位体积磁偶极矩：
+\eq{
+    \bm M=\dv{\bm m}{V}.
+}
+磁化介质等效地产生束缚电流。若 $\bm M$ 在空间中变化，则体束缚电流密度为
+\eq{
+    \bm J_{\mathrm b}=\curl\bm M.
+}
+若介质表面法矢 $\bm n$ 指向介质外部，则面束缚电流密度为
+\eq{
+    \bm K_{\mathrm b}=\bm M\cross\bm n.
+}
+这些公式可从许多微小电流环的叠加理解：相邻环流在体内相互抵消，只有磁化不均匀处和边界处留下净电流。
+
+总电流分为自由电流和束缚电流：
+\[
+    \bm J=\bm J_{\mathrm f}+\bm J_{\mathrm b}.
+\]
+静磁 Ampere 定律为
+\[
+    \curl\bm B=\mu_0(\bm J_{\mathrm f}+\curl\bm M).
+\]
+移项后定义辅助场
+\eq{
+    \bm H=\frac{1}{\mu_0}\bm B-\bm M,
+}
+得到介质中的 Ampere 定律
+\eq{
+    \curl\bm H=\bm J_{\mathrm f}.
+}
+同时仍有
+\eq{
+    \div\bm B=0.
+}
+与电介质中的 $\bm D$ 类似，$\bm H$ 把束缚电流的影响移入材料响应，方程右端只剩自由电流。真正的磁感应强度仍是 $\bm B$，Lorentz 力中出现的是 $\bm B$ 而不是 $\bm H$。
+
+在线性、各向同性、均匀磁介质中，常写
+\eq{
+    \bm M=\chi_m\bm H.
+}
+于是
+\eq{
+    \bm B=\mu_0(\bm H+\bm M)=\mu_0(1+\chi_m)\bm H=\mu\bm H,
+}
+其中 $\chi_m$ 是磁化率，$\mu=\mu_0\mu_r$ 是磁导率。抗磁体有 $\chi_m<0$，顺磁体有小的 $\chi_m>0$，铁磁体则非线性、强烈依赖历史，不能用常数 $\mu$ 完整描述。
+
+边界条件由积分形式给出。设 $\bm n$ 从介质 1 指向介质 2。由 $\div\bm B=0$ 得
+\eq{
+    \bm n\vdot(\bm B_2-\bm B_1)=0.
+}
+由 $\curl\bm H=\bm J_{\mathrm f}$ 得
+\eq{
+    \bm n\cross(\bm H_2-\bm H_1)=\bm K_{\mathrm f},
+}
+其中 $\bm K_{\mathrm f}$ 是界面自由面电流密度。若界面无自由面电流，则 $\bm H$ 的切向分量连续。对线性介质且无自由面电流，
+\[
+    B_{1n}=B_{2n},\quad \frac{B_{1t}}{\mu_1}=\frac{B_{2t}}{\mu_2}.
+\]
+这可看作磁场线在不同磁导率介质中的折射关系。
+
+一个重要例子是均匀磁化的长圆柱。若 $\bm M=M\bm k$ 沿轴向，体束缚电流 $\curl\bm M=\bm0$，圆柱侧面有
+\[
+    \bm K_{\mathrm b}=\bm M\cross\bm n=M\bm e_\varphi.
+\]
+这等效于一个表面电流密度为 $M$ 的长螺线管，因此柱内
+\[
+    \bm B\simeq \mu_0\bm M,
+\]
+柱外近似为零。这个例子说明磁化强度可以直观地看成“每单位长度的等效环流”。
+
+\section{静磁边值问题}
+
+静磁边值问题可用 $\bm A$ 或磁标势处理。若区域内有给定自由电流，最直接的方法是选 Coulomb 规范，求
+\eq{
+    \nabla^2\bm A=-\mu\bm J_{\mathrm f}
+}
+或在真空中求 $\nabla^2\bm A=-\mu_0\bm J$，再由 $\bm B=\curl\bm A$ 得到磁场。边界上需要匹配 $\bm B$ 的法向分量和 $\bm H$ 的切向分量。矢势本身的边界条件受规范影响，不如 $\bm B,\bm H$ 的边界条件直接；但在高对称问题或数值计算中，$\bm A$ 仍是最常用变量。
+
+在无自由电流区域，
+\[
+    \curl\bm H=\bm0.
+\]
+若该区域单连通，则可引入\textbf{磁标势}
+\eq{
+    \bm H=-\grad\Phi_m.
+}
+若介质线性均匀，$\bm B=\mu\bm H$，再用 $\div\bm B=0$ 得
+\eq{
+    \nabla^2\Phi_m=0.
+}
+这与静电边值问题形式相同，但要注意磁标势只在无自由电流的单连通区域内可全局定义。若区域环绕着电流，如长直导线外部的穿孔空间，$\curl\bm H=\bm0$ 局域成立，但 $\oint\bm H\vdot\d\bm x=I_{\mathrm f}\ne0$，全局单值磁标势不存在。
+
+用磁标势时，界面条件变为
+\eq{
+    \bm n\vdot(\mu_2\grad\Phi_{m2}-\mu_1\grad\Phi_{m1})=0,
+}
+以及在无自由面电流时
+\eq{
+    \bm n\cross(\grad\Phi_{m2}-\grad\Phi_{m1})=\bm0.
+}
+后者意味着 $\Phi_m$ 在界面上连续到一个常数；通常把常数并入势零点，取 $\Phi_{m1}=\Phi_{m2}$。
+
+无限平面介质界面是最简单的边值框架。若界面 $z=0$ 分隔磁导率 $\mu_1,\mu_2$ 的两种线性介质，且附近无自由面电流，则
+\[
+    H_{1t}=H_{2t},\quad \mu_1H_{1n}=\mu_2H_{2n}.
+\]
+给定一侧远处的均匀磁场，可以仿照电介质界面问题求出折射后的场方向。若有自由面电流 $\bm K_{\mathrm f}$，则切向 $\bm H$ 跳变正好等于 $\bm K_{\mathrm f}$，这就是理想电流片产生磁场的边界描述。
+
+均匀磁化球体是另一个典型问题。设半径为 $R$ 的球具有均匀磁化 $\bm M=M\bm k$，空间其它地方是真空，且没有自由电流。束缚体电流为零，表面束缚电流为
+\[
+    \bm K_{\mathrm b}=\bm M\cross\bm n=M\sin\theta\,\bm e_\varphi.
+\]
+球外磁场等效于位于球心的磁偶极子，其磁矩为
+\[
+    \bm m=\frac{4\pi R^3}{3}\bm M.
+\]
+球内磁场均匀，结果为
+\eq{
+    \bm B_{\mathrm{in}}=\frac{2}{3}\mu_0\bm M,\quad
+    \bm H_{\mathrm{in}}=-\frac{1}{3}\bm M.
+}
+其中 $\bm H_{\mathrm{in}}$ 与 $\bm M$ 反向，称为退磁场。这个例子说明，即使没有自由电流，磁化介质内部也可因边界束缚电流产生非平凡磁场。
+
+长螺线管则展示自由电流边界条件的威力。设理想无限长螺线管半径为 $R$，单位长度匝数为 $n$，电流为 $I$。它等效于圆柱面上的自由面电流
+\[
+    \bm K_{\mathrm f}=nI\,\bm e_\varphi.
+\]
+由边界条件
+\[
+    \bm n\cross(\bm H_{\mathrm{out}}-\bm H_{\mathrm{in}})=\bm K_{\mathrm f}
+\]
+并结合对称性，可得管内
+\eq{
+    \bm B_{\mathrm{in}}=\mu_0 nI\,\bm k,
+}
+管外磁场近似为零。若管内填充线性磁介质，则在忽略端部效应时
+\eq{
+    \bm H_{\mathrm{in}}=nI\,\bm k,\quad
+    \bm B_{\mathrm{in}}=\mu nI\,\bm k.
+}
+这也是磁路近似的基础：自由电流决定 $\bm H$ 的环量，材料磁导率决定同一 $\bm H$ 下的 $\bm B$。
+
+实际求解静磁边值问题时，可按如下判断选择方法：若源电流分布已知且空间无复杂介质，优先使用 Biot--Savart 或 $\bm A$ 的 Green 函数；若有高对称自由电流，优先使用 Ampere 定律；若无自由电流但存在磁介质边界，磁标势和 Laplace 方程最接近静电边值问题；若几何复杂，则通常使用矢势的数值边值问题，并在边界上实施 $\bm B,\bm H$ 的匹配条件。所有方法的共同约束是 $\div\bm B=0$ 和稳恒电流条件，它们保证磁场线闭合、自由电流连续，并使静磁学成为自洽的 Maxwell 静态极限。
