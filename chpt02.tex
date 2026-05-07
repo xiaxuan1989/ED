@@ -193,6 +193,140 @@
 \end{align*}
 这里假定源区附近没有外部电荷，使 $\nabla^2\phi_{\mathrm{ext}}=0$。第一项给总电荷在外势中的能量，第二项给偶极子在外电场中的能量，第三项说明四极矩耦合的不是均匀电场本身，而是电场梯度。
 
+\section{多极矩与外场相互作用}
+
+上一节主要用多极展开描述局域电荷分布在远处产生的电势。反过来，若一个局域电荷分布放在缓慢变化的外电势 $\phi_{\mathrm{ext}}$ 中，其相互作用能可系统地写作多极矩与外场导数的耦合。对源区中心取为原点，有
+\[
+    \phi_{\mathrm{ext}}(\bm x)=\phi_{\mathrm{ext}}(\bm0)
+    +x^i\partial_i\phi_{\mathrm{ext}}(\bm0)
+    +\frac{1}{2}x^i x^j\partial_i\partial_j\phi_{\mathrm{ext}}(\bm0)
+    +\cdots.
+\]
+于是
+\begin{align*}
+    V
+    &=\iiint\rho(\bm x)\phi_{\mathrm{ext}}(\bm x)\,\d[3]x\\
+    &=Q\phi_{\mathrm{ext}}(\bm0)+p^i\partial_i\phi_{\mathrm{ext}}(\bm0)
+    +\frac{1}{2}M^{ij}\partial_i\partial_j\phi_{\mathrm{ext}}(\bm0)+\cdots\\
+    &=Q\phi_{\mathrm{ext}}(\bm0)-\bm p\vdot\bm E_{\mathrm{ext}}(\bm0)
+    +\frac{1}{6}Q^{ij}_{(2)}\partial_i\partial_j\phi_{\mathrm{ext}}(\bm0)+\cdots.
+\end{align*}
+最后一步假定源区无外部电荷，使 $\nabla^2\phi_{\mathrm{ext}}=0$，从而只有二阶矩的无迹部分参与耦合。一般地，第 $\ell$ 阶无迹多极矩只耦合外势在原点的第 $\ell$ 阶无迹导数。
+
+多极矩依赖于展开原点。若把坐标原点平移到 $\bm a$，即新坐标为
+\[
+    \bm y=\bm x-\bm a,
+\]
+则总电荷不变，而偶极矩变为
+\eq{
+    Q'=Q,\quad \bm p'=\iiint\rho\bm y\,\d[3]y=\bm p-Q\bm a.
+}
+所以带净电荷体系的偶极矩不是原点无关的；只有 $Q=0$ 的中性体系，$\bm p$ 才是内禀量。原始二阶矩
+\[
+    M^{ij}=\iiint\rho x^i x^j\,\d[3]x
+\]
+在平移下变为
+\eq{
+    M'^{ij}=M^{ij}-a^ip^j-a^jp^i+a^ia^jQ.
+}
+若 $Q=0$ 但 $\bm p\ne\bm0$，二阶矩仍依赖原点；若 $Q=0,\bm p=\bm0$，二阶矩才成为内禀量。一般规律是：最低非零多极矩与原点选择无关，更高阶矩会随原点改变而混入低阶矩。
+
+用对称无迹张量可以避免迹项带来的冗余。记角括号表示对指标取完全对称并去掉所有迹，例如
+\[
+    x^{\langle i}x^{j\rangle}=x^ix^j-\frac{1}{3}r^2\delta^{ij},
+\]
+以及
+\[
+    x^{\langle i}x^jx^{k\rangle}
+    =x^ix^jx^k-\frac{r^2}{5}
+    (\delta^{ij}x^k+\delta^{ik}x^j+\delta^{jk}x^i).
+\]
+则第 $\ell$ 阶笛卡尔 STF 多极矩可定义为
+\eq{
+    \mathcal Q^{L}=\iiint\rho(\bm x)\,x^{\langle L\rangle}\,\d[3]x,\quad
+    L=i_1i_2\cdots i_\ell.
+}
+这里 $x^{\langle L\rangle}$ 表示 $x^{\langle i_1}\cdots x^{i_\ell\rangle}$。前文采用的四极矩满足
+\[
+    Q^{ij}_{(2)}=3\mathcal Q^{ij},
+\]
+八极矩满足
+\[
+    Q^{ijk}_{(3)}=15\mathcal Q^{ijk}.
+\]
+用 STF 记号，多极展开可紧凑写为
+\eq{
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}
+    \sum_{\ell=0}^{\infty}\frac{(2\ell-1)!!}{\ell!}
+    \frac{\mathcal Q^L n^{\langle L\rangle}}{r^{\ell+1}},
+}
+其中 $\bm n=\bm x/r$，约定 $(-1)!!=1$。这种写法把“无迹”直接内建到角分布中，使每个 $\ell$ 阶矩只含 $2\ell+1$ 个独立分量，正好对应球谐函数的维数。
+
+球谐多极矩是同一信息的另一种表示。利用球谐函数的正交性，可定义
+\eq{
+    q_{\ell m}=\iiint\rho(\bm x)\,r^\ell Y_{\ell m}^*(\theta,\varphi)\,\d[3]x.
+}
+在源区外部，电势可写为
+\eq{
+    \phi(\bm x)=\frac{1}{4\pi\epsilon_0}
+    \sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell}
+    \frac{4\pi}{2\ell+1}\frac{q_{\ell m}}{r^{\ell+1}}Y_{\ell m}(\theta,\varphi).
+}
+例如 $\ell=0$ 给出总电荷，$\ell=1$ 与偶极矩三个分量等价，$\ell=2$ 与对称无迹四极矩五个分量等价。球谐形式在球边界、原子分子角动量和辐射理论中更自然；STF 张量形式在 Cartesian 计算、平移变换和与外场梯度耦合时更直接。两者没有物理差别，只是基底不同。
+
+外场相互作用也可用 STF 张量写成
+\eq{
+    V=\sum_{\ell=0}^{\infty}\frac{1}{\ell!}
+    \mathcal Q^L\partial_{\langle L\rangle}\phi_{\mathrm{ext}}(\bm0),
+}
+其中 $\partial_{\langle L\rangle}$ 表示对导数指标取 STF 部分。前几项为
+\eq{
+    V=Q\phi_{\mathrm{ext}}-\bm p\vdot\bm E_{\mathrm{ext}}
+    -\frac{1}{2}\mathcal Q^{ij}\partial_iE_{\mathrm{ext}}^j+\cdots.
+}
+由此可直接读出力和力矩。理想偶极子在外场中的能量为
+\[
+    V_{\mathrm{dip}}=-\bm p\vdot\bm E,
+\]
+所以在非均匀场中受到
+\eq{
+    \bm F=\grad(\bm p\vdot\bm E),\quad
+    \bm N=\bm p\cross\bm E.
+}
+四极矩则主要感受电场梯度，而不是均匀电场本身。
+
+分子极化率是多极观点在物质响应中的直接应用。中性分子若没有永久偶极矩，在弱外场下会被诱导出偶极矩
+\eq{
+    p_i=\alpha_{ij}E_j+\frac{1}{2}\beta_{ijk}E_jE_k+\cdots.
+}
+$\alpha_{ij}$ 称为电极化率张量，$\beta_{ijk}$ 是一阶超极化率。对各向同性分子，$\alpha_{ij}=\alpha\delta_{ij}$，于是
+\[
+    \bm p=\alpha\bm E.
+\]
+建立诱导偶极的能量不是 $-\bm p\vdot\bm E$，而是
+\eq{
+    V_{\mathrm{ind}}=-\frac{1}{2}\alpha_{ij}E_iE_j,
+}
+因为偶极矩本身随外场从零逐步长大。对各向同性分子即
+\[
+    V_{\mathrm{ind}}=-\frac{1}{2}\alpha E^2.
+\]
+因此中性可极化分子在非均匀电场中受到
+\eq{
+    \bm F=\frac{1}{2}\alpha\grad E^2.
+}
+这解释了为什么即便没有永久偶极矩，分子也会被吸向强电场区域。若分子已有永久偶极矩 $\bm p_0$，弱场能量则从
+\[
+    V=-\bm p_0\vdot\bm E-\frac{1}{2}\alpha_{ij}E_iE_j+\cdots
+\]
+开始。
+
+极化率还可推广到四极响应。外场梯度会诱导四极矩，例如
+\[
+    \mathcal Q^{ij}=A^{ij,kl}\partial_{\langle k}E_{l\rangle}+\cdots,
+\]
+其中 $A^{ij,kl}$ 是四极极化率张量。对高度对称的分子，许多张量分量会被旋转、反演或镜面对称性强制为零。这个事实在分子光谱、介电响应、非线性光学中非常重要：多极矩不仅是远场展开的系数，也是物质如何同外场及其空间变化耦合的响应参数。
+
 \section{边值问题与唯一性定理}
 
 静电学中的基本求解问题可以统一写成：在某一区域 $\Omega$ 内给定电荷密度 $\rho$，求电势 $\phi$ 满足
@@ -298,7 +432,7 @@ Neumann 问题类似。若 $\phi_1,\phi_2$ 满足同一个 Poisson 方程，并�
 
 还有一个常用等价观点是最大值原理。若 $\nabla^2\phi=0$，则 $\phi$ 在无电荷区域内部不能有严格的局部最大值或最小值，极值只能出现在边界上。否则若内部某点是最大值，直观上该点附近的平均值应低于中心值，但 Laplace 方程要求调和函数的中心值等于任意小球面上的平均值，矛盾。最大值原理说明：无电荷区域中的电势形状完全受边界控制；这也解释了为什么封闭导体腔若内部无电荷且边界为等势面，则腔内电势为常数，电场为零。
 
-唯一性定理的实用意义很大。它告诉我们，只要某个构造出来的函数满足 Poisson/Laplace 方程和正确边界条件，它就一定是物理解。因此镜像法、分离变量、Green 函数、数值解法虽然形式不同，但只要满足同一边值问题，得到的结果必然相同。也正因为如此，静电学的许多技巧不是在“猜一个可能的解”，而是在构造唯一解。
+唯一性定理的实用意义很大：只要某个构造出来的函数满足 Poisson/Laplace 方程和正确边界条件，它就一定是物理解。因此镜像法、分离变量、Green 函数、数值解法虽然形式不同，但只要满足同一边值问题，得到的结果必然相同。也正因为如此，静电学的许多技巧不是在“猜一个可能的解”，而是在构造唯一解。
 
 从变分角度也可看出同一结构。对给定 Dirichlet 边界值，定义泛函
 \eq{
@@ -770,5 +904,396 @@ Dirichlet Green 函数还能直接给出接地边界上的感应面电荷。若�
     R''+\frac{1}{s}R'-\left(\frac{m^2}{s^2}+k^2\right)R=0,
 \]
 其解是修正 Bessel 函数 $I_m(ks),K_m(ks)$。因此圆柱边界上同时含有角向和轴向变化的数据时，解通常写成 Fourier-Bessel 展开。选择 $I_m$ 还是 $K_m$ 取决于区域是否包含轴线以及无穷远是否要求衰减。
+若改取 $Z''=k^2Z$，径向方程变为普通 Bessel 方程
+\[
+    R''+\frac{1}{s}R'+\left(k^2-\frac{m^2}{s^2}\right)R=0,
+\]
+其解为 $J_m(ks),Y_m(ks)$。在包含轴线的有限圆柱内通常舍去奇异的 $Y_m$，并由边界条件
+\[
+    J_m(k_{mn}R)=0
+\]
+选出离散本征值 $k_{mn}$。这就是许多圆柱边值问题中所谓“柱函数展开”的来源。
 
 分离变量法的实际流程可以概括为：选择贴合边界的坐标系；写出 Laplace/Poisson 方程；令解为乘积形式并引入分离常数；用边界条件选出正交本征函数；把给定边界值或源项展开到这组本征函数上；最后由唯一性定理确认所得级数就是所求解。它的局限在于坐标曲面必须足够简单；但在可分离几何中，它给出的级数解往往比镜像法更系统，也比一般 Green 函数积分更适合实际计算。
+
+\section{导体与电容}
+
+理想导体的定义是其中存在可自由移动的电荷。静电平衡时导体内部不能有电场，否则自由电荷将继续运动，因此
+\eq{
+    \bm E=\bm0,\quad \phi=\text{常数}
+}
+在每个连通导体内部成立。由 Gauss 定律可知，导体体内的净电荷密度为零，净电荷只能分布在表面。导体表面是等势面，外侧电场没有切向分量，否则表面电荷仍会沿表面流动。若 $\bm n$ 是从导体指向外部真空区域的单位法矢，则表面电荷密度满足
+\eq{
+    \bm E_{\mathrm{out}}=E_n\bm n,\quad
+    \sigma=\epsilon_0E_n=-\epsilon_0\partial_n\phi_{\mathrm{out}}.
+}
+尖端效应也由此可理解：曲率大的地方为了让整块导体保持同一电势，表面电荷往往更集中，法向电场更强。
+
+\textbf{静电屏蔽}是导体等势性和唯一性定理的直接结果。设一块封闭导体包围出一个空腔，空腔内没有电荷。导体本身处于静电平衡，因此空腔边界是等势面：
+\[
+    \phi|_{\partial\Omega_{\mathrm{cav}}}=V_0.
+\]
+空腔内又满足 Laplace 方程。由 Dirichlet 唯一性定理，唯一解就是
+\eq{
+    \phi=V_0,\quad \bm E=\bm0.
+}
+所以无论导体外部有多强的静电场，只要导体连续闭合且处于静电平衡，外部静电场都不能进入无源空腔。这就是 Faraday 笼的静电版本。屏蔽并不要求导体接地；接地只是在额外固定导体电势为零。
+
+若空腔内放入电荷 $q$，情形改变。取一个完全位于导体材料内部、包围空腔的 Gaussian 面。由于导体内部 $\bm E=\bm0$，通量为零，故该 Gaussian 面包围的总电荷必须为零。因此空腔内壁感应总电荷为
+\eq{
+    Q_{\mathrm{inner}}=-q.
+}
+如果导体整体原本带总电荷 $Q$，则外表面总电荷为
+\eq{
+    Q_{\mathrm{outer}}=Q+q.
+}
+这说明腔内电荷会在内壁感应出等量异号电荷；若导体孤立，外壁还必须重新分布电荷以保持导体总电荷守恒。外部区域能感受到的不是腔内电荷的细节，而是外表面电荷分布以及导体整体电势所决定的场。
+
+接地导体腔还有更强的屏蔽性质。若空腔内有电荷，而导体外表面接地，则外部区域满足 Laplace 方程，边界为 $\phi=0$，无穷远也取 $\phi\to0$。由唯一性定理，外部电势恒为零：
+\eq{
+    \phi_{\mathrm{outside}}=0,\quad \bm E_{\mathrm{outside}}=\bm0.
+}
+因此接地封闭导体不仅屏蔽外场进入腔内，也屏蔽腔内电荷对外部的静电影响。若导体不接地而是孤立，则腔内电荷一般会改变外表面总电荷，从而可能在外部产生场；但外部场只由外表面总电荷和导体几何决定，不携带腔内电荷位置的详细信息。
+
+若空腔内没有电荷，而空腔壁上有一个小孔，严格的唯一性证明不再适用，外场会有少量漏入；孔越小、导体越接近理想，漏场越弱。真实金属还涉及有限电导率和时间变化场的穿透深度，这属于准静态和波动问题；本节的静电屏蔽结论针对理想导体的严格静态极限。
+
+考虑 $N$ 个彼此绝缘的导体，外部空间无体电荷，导体电势分别为 $V_a$，总电荷分别为 $Q_a$。由于 Laplace 方程和边界条件对电势是线性的，导体总电荷必是电势的线性函数：
+\eq{
+    Q_a=\sum_{b=1}^{N}C_{ab}V_b.
+}
+$C_{ab}$ 称为\textbf{电容系数矩阵}。为定义它，可令第 $b$ 个导体电势为 $1$，其余导体电势为 $0$，解出此时第 $a$ 个导体上的总电荷；这个电荷就是 $C_{ab}$。由 Green 互易定理可得
+\eq{
+    C_{ab}=C_{ba}.
+}
+此外，对 $a\ne b$ 通常有 $C_{ab}\leqslant0$，因为提高第 $b$ 个导体电势会在其它接地导体上感应异号电荷；而 $C_{aa}>0$。若整个系统孤立而无无穷远接地边界，则所有电势同时加一个常数不改变电场，因此矩阵有一个零模；若把无穷远视为接地导体，电势零点被固定，矩阵就变为非奇异。
+
+实际电路中更常用两导体间的\textbf{电容}。设两导体带电 $+Q$ 与 $-Q$，电势差为
+\[
+    V=V_1-V_2.
+\]
+定义
+\eq{
+    C=\frac{Q}{V}.
+}
+它只依赖几何和介质，而不依赖 $Q,V$ 的大小。平行板电容器若板面积为 $A$、间距为 $d$，忽略边缘效应，则
+\eq{
+    C=\frac{\epsilon_0A}{d}.
+}
+半径分别为 $a<b$ 的同心球形电容器满足
+\[
+    E(r)=\frac{Q}{4\pi\epsilon_0r^2},\quad
+    V=\int_a^b E(r)\,\d r=\frac{Q}{4\pi\epsilon_0}\left(\frac{1}{a}-\frac{1}{b}\right),
+\]
+故
+\eq{
+    C=4\pi\epsilon_0\frac{ab}{b-a}.
+}
+若外球半径 $b\to\infty$，得到孤立导体球的电容
+\eq{
+    C=4\pi\epsilon_0a.
+}
+半径 $a<b$ 的同轴圆柱电容器，长度 $L$ 远大于半径，忽略端部效应时
+\[
+    E(s)=\frac{\lambda}{2\pi\epsilon_0s},\quad
+    V=\frac{\lambda}{2\pi\epsilon_0}\ln\frac{b}{a},
+\]
+因此
+\eq{
+    C=\frac{2\pi\epsilon_0L}{\ln(b/a)}.
+}
+
+电容矩阵也给出电场能。导体外无体电荷时
+\[
+    U=\frac{\epsilon_0}{2}\iiint |\bm E|^2\,\d[3]x
+    =\frac{1}{2}\sum_a Q_aV_a
+    =\frac{1}{2}\sum_{a,b}C_{ab}V_aV_b.
+\]
+对两导体电容器，这化为熟悉的
+\eq{
+    U=\frac{1}{2}QV=\frac{Q^2}{2C}=\frac{1}{2}CV^2.
+}
+这些等价形式在力学问题中要按实验约束谨慎使用：孤立电容器固定的是 $Q$，接在理想电源上固定的是 $V$，两种情形下可变几何参数对能量的导数符号并不相同。
+
+\section{静电能、自能与力}
+
+前面已经从自能角度得到静电场能
+\[
+    U_E=\frac{\epsilon_0}{2}\iiint |\bm E|^2\,\d[3]x.
+\]
+在有导体边界时，更一般的表示为
+\eq{
+    U=\frac{1}{2}\iiint_\Omega\rho\phi\,\d[3]x
+    +\frac{1}{2}\sum_a Q_aV_a,
+}
+其中体积分只包括空间中的体电荷，第二项包括导体表面电荷的贡献。若所有电荷分布都显式写入 $\rho$，则也可统一为
+\[
+    U=\frac{1}{2}\int \rho_{\mathrm{all}}\phi\,\d[3]x,
+\]
+但要记住点电荷自能通常发散，需要截断或把不可观测的自能吸收到粒子参数中。
+
+静电力可以从 Coulomb 力直接计算，也可以从能量的虚功得到。若系统由某个几何参数 $\lambda$ 描述，且变化足够缓慢，使每一步都可看作静电平衡，则机械力的广义分量满足
+\eq{
+    F_\lambda=-\left.\pdv{U}{\lambda}\right|_{\text{固定自由电荷}}.
+}
+这里的“固定自由电荷”表示系统与外部电源断开，导体总电荷不变。例如孤立平行板电容器中
+\[
+    U(Q,d)=\frac{Q^2}{2C}=\frac{Q^2d}{2\epsilon_0A},
+\]
+故板间吸引力大小为
+\eq{
+    F=-\pdv{U}{d}=-\frac{Q^2}{2\epsilon_0A}.
+}
+负号表示力试图减小板间距。
+
+若电容器接在理想电源上，固定的是电势差 $V$，电源会在几何变化时做功。单独的场能
+\[
+    U_E(V,d)=\frac{1}{2}C(d)V^2
+\]
+随 $d$ 增大而减小或增大并不直接等于机械势能。对固定电势问题，应对电源自由度作 Legendre 变换，使用
+\eq{
+    \widetilde U=U_E-\sum_aQ_aV_a.
+}
+两导体电容器中 $\widetilde U=-\frac{1}{2}CV^2$，所以
+\eq{
+    F_\lambda=-\left.\pdv{\widetilde U}{\lambda}\right|_{\text{固定电势}}
+    =\frac{1}{2}V^2\pdv{C}{\lambda}.
+}
+对平行板，$C=\epsilon_0A/d$，仍得
+\[
+    F=-\frac{\epsilon_0AV^2}{2d^2},
+\]
+与固定电荷结果在代入 $Q=CV$ 后一致。差别在于能量收支：固定电势时，电源吸收或提供的能量与场能变化同量级，不能忽略。
+
+在含点电荷与导体的问题中，自力也要小心。用镜像法求点电荷受力时，点电荷不受自身 Coulomb 场作用，只受感应电荷等效的像电荷场作用。因此可写
+\eq{
+    \bm F=q\bm E_{\mathrm{image}}(\bm x_q),
+}
+而不是把真实电荷自己的奇异场也代入。能量对应
+\[
+    U=\frac{1}{2}q\phi_{\mathrm{image}}(\bm x_q),
+\]
+这里的 $1/2$ 表示感应电荷随真实电荷逐步建立。若像电荷代表的是外部固定电荷，而不是感应响应，则不应加入这个因子。区分“外源给定”和“自洽感应”是静电能量法中最容易出错的地方。
+
+力还可以由局域能量密度给出。设导体表面外侧电场为 $E_n\bm n$，导体内电场为零。若表面向外虚移 $\delta \ell$，场能减少的体积约为 $\delta \ell\,\d S$，得到单位面积上的电压力
+\eq{
+    p=\frac{\epsilon_0}{2}E_n^2=\frac{\sigma^2}{2\epsilon_0}.
+}
+方向总是把导体表面向外拉。这一结果将在 Maxwell 应力张量中得到更系统的表达。
+
+\section{介质中的静电学}
+
+真实物质中的电荷可分为自由电荷和束缚电荷。自由电荷是可由外电路注入或抽取的电荷；束缚电荷来自原子、分子内部正负电荷中心的微小位移。用\textbf{极化强度} $\bm P$ 描述单位体积的电偶极矩：
+\eq{
+    \bm P(\bm x)=\dv{\bm p}{V}.
+}
+对一个小体积元，极化等效于许多微小偶极子。其体束缚电荷密度和面束缚电荷密度为
+\eq{
+    \rho_{\mathrm b}=-\div\bm P,\quad
+    \sigma_{\mathrm b}=\bm P\vdot\bm n.
+}
+因此总电荷密度为
+\[
+    \rho=\rho_{\mathrm f}+\rho_{\mathrm b}
+    =\rho_{\mathrm f}-\div\bm P.
+\]
+代入 Gauss 方程
+\[
+    \div\bm E=\frac{\rho}{\epsilon_0}
+\]
+得到
+\eq{
+    \div(\epsilon_0\bm E+\bm P)=\rho_{\mathrm f}.
+}
+定义\textbf{电位移场}
+\eq{
+    \bm D=\epsilon_0\bm E+\bm P,
+}
+则介质中的静电 Gauss 方程为
+\eq{
+    \div\bm D=\rho_{\mathrm f},\quad \curl\bm E=\bm0.
+}
+注意 $\bm D$ 只是把束缚电荷的贡献移入材料响应后的辅助场，真正对电荷施力的仍是 $\bm E$。
+
+有时会说“介质中的 Maxwell 电动力学直到 1990 年代才真正完成”，这句话若按字面理解并不准确：宏观 Maxwell 方程、$\bm P,\bm D$ 和边界条件在经典层面早已建立。真正到 1990 年代才被澄清的是更深一层的问题：\textbf{周期性量子晶体中的体极化 $\bm P$ 到底如何定义}。对有限中性物体，偶极矩除以体积即可给出平均极化；但对无限周期晶体，直接写“一个晶胞的偶极矩”并不可靠，因为晶胞选取可平移，电子位置算符也和周期边界条件不相容。结果是，绝对极化不是普通单值可观测量，真正有物理意义的是极化在绝热变化过程中的改变，以及由它决定的束缚面电荷。
+
+现代极化理论给出的结论是：绝缘晶体的电子极化是占据能带在 Brillouin 区上的 Berry phase。略去自旋简并因子时，可写作
+\eq{
+    \bm P_{\mathrm{el}}
+    =-e\sum_{n\in\mathrm{occ}}\int_{\mathrm{BZ}}
+    \frac{\d[3]k}{(2\pi)^3}\,
+    \i\left\langle u_{n\bm k}\middle|\grad_{\bm k}u_{n\bm k}\right\rangle,
+}
+再加上离子芯贡献
+\eq{
+    \bm P_{\mathrm{ion}}=\frac{e}{\Omega}\sum_s Z_s\bm R_s.
+}
+这里 $\Omega$ 是原胞体积，$u_{n\bm k}$ 是 Bloch 波函数的周期部分。Berry phase 的规范多值性意味着
+\eq{
+    \bm P\sim \bm P+\frac{e}{\Omega}\bm R,
+}
+其中 $\bm R$ 是晶格矢量；这称为极化量子。它并非缺陷，而是说明体极化只有模去极化量子才有意义。不同表面终止方式可相差一个整数面电荷，正与这种多值性对应。
+
+因此，经典公式
+\[
+    \rho_{\mathrm b}=-\div\bm P,\quad \sigma_{\mathrm b}=\bm P\vdot\bm n
+\]
+在宏观介质中仍然正确，但在晶体微观理论中，$\bm P$ 不是简单的局域电荷乘位置平均，而是一个几何相位量。这个认识奠定了现代铁电、压电、Born 有效电荷和拓扑材料中极化响应的理论基础。与之相邻但不同的问题还有介质中的电磁动量（Abraham-Minkowski 问题）和吸收色散介质中的场量子化；它们更适合放到后面的时变介质、电磁动量或 QED 章节中讨论。
+
+在各向同性线性介质中，极化强度常近似为
+\eq{
+    \bm P=\epsilon_0\chi_e\bm E,
+}
+于是
+\eq{
+    \bm D=\epsilon\bm E,\quad \epsilon=\epsilon_0(1+\chi_e)=\epsilon_0\epsilon_r.
+}
+若 $\epsilon$ 是常数，则电势满足
+\eq{
+    \nabla^2\phi=-\frac{\rho_{\mathrm f}}{\epsilon}.
+}
+因此在均匀介质中，许多真空静电公式只需把 $\epsilon_0$ 替换为 $\epsilon$。但在非均匀介质中，
+\[
+    \div(\epsilon(\bm x)\grad\phi)=-\rho_{\mathrm f},
+\]
+不能简单替换常数。
+
+介质界面边界条件由 Maxwell 方程积分得到。设 $\bm n$ 从介质 1 指向介质 2，则
+\eq{
+    \bm n\cross(\bm E_2-\bm E_1)=\bm0,
+}
+即电场切向分量连续；若界面自由面电荷密度为 $\sigma_{\mathrm f}$，则
+\eq{
+    \bm n\vdot(\bm D_2-\bm D_1)=\sigma_{\mathrm f}.
+}
+在无自由面电荷的线性介质界面上，
+\[
+    E_{1t}=E_{2t},\quad \epsilon_2E_{2n}=\epsilon_1E_{1n}.
+\]
+这意味着电场线在介质界面发生“折射”：
+\eq{
+    \frac{\tan\theta_2}{\tan\theta_1}=\frac{\epsilon_2}{\epsilon_1},
+}
+其中 $\theta_i$ 是电场与法线的夹角。
+
+一个简单应用是平行板电容器完全填充均匀介质。若板上自由电荷为 $\pm Q$，则
+\[
+    D=\frac{Q}{A},\quad E=\frac{D}{\epsilon},\quad V=Ed.
+\]
+电容变为
+\eq{
+    C=\frac{\epsilon A}{d}=\epsilon_r C_0.
+}
+若介质只填充部分空间，则可按电场方向把系统看成串联或并联电容。电场垂直穿过多层介质时，各层 $D_n$ 相同，电势差相加；电场平行于分界面时，各部分电势差相同，自由电荷相加。
+
+另一个典型例子是介电球置于均匀外场中。半径 $R$、介电常数 $\epsilon$ 的球放在真空中，外加 $\bm E_0=E_0\bm k$。轴对称解取
+\[
+    \phi_{\mathrm{out}}=-E_0r\cos\theta+\frac{A\cos\theta}{r^2},\quad
+    \phi_{\mathrm{in}}=-B E_0r\cos\theta.
+\]
+在 $r=R$ 处要求 $\phi$ 连续、$D_n$ 连续，解得
+\eq{
+    B=\frac{3\epsilon_0}{\epsilon+2\epsilon_0},\quad
+    A=E_0R^3\frac{\epsilon-\epsilon_0}{\epsilon+2\epsilon_0}.
+}
+外部第二项等效于诱导偶极矩
+\eq{
+    \bm p=4\pi\epsilon_0R^3\frac{\epsilon-\epsilon_0}{\epsilon+2\epsilon_0}\bm E_0.
+}
+这给出了介质极化率的一个经典模型，也说明导体球极限 $\epsilon\to\infty$ 会回到前面导体球在均匀外场中的结果。
+
+介质中的“场”还要区分宏观平均场和分子实际感受到的局域场。宏观场 $\bm E$ 是对许多分子尺度平均后的场，适合写 Maxwell 方程；但某个分子处的局域场 $\bm E_{\mathrm{loc}}$ 要扣除该分子自身并考虑周围介质的空腔效应。最常用的模型是 Lorentz 球形空腔：在均匀极化介质中挖去一个很小的球形空腔，空腔外宏观场为 $\bm E$、极化强度为 $\bm P$。球面束缚电荷产生的空腔场为
+\eq{
+    \bm E_{\mathrm{cav}}=\frac{\bm P}{3\epsilon_0},
+}
+因此分子感受到的 Lorentz 局域场近似为
+\eq{
+    \bm E_{\mathrm{loc}}=\bm E+\frac{\bm P}{3\epsilon_0}.
+}
+这个公式不是新的 Maxwell 方程，而是一个微观模型：它把均匀介质的近邻结构简化为球形空腔，并忽略晶格各向异性和短程相关。
+
+若每单位体积有 $n$ 个相同分子，分子极化率为 $\alpha$，并取
+\[
+    \bm p=\alpha\bm E_{\mathrm{loc}},\quad \bm P=n\bm p,
+\]
+则
+\[
+    \bm P=n\alpha\left(\bm E+\frac{\bm P}{3\epsilon_0}\right).
+\]
+与宏观线性关系 $\bm P=\epsilon_0\chi_e\bm E$ 比较，得到 Clausius-Mossotti 关系
+\eq{
+    \frac{\epsilon_r-1}{\epsilon_r+2}=\frac{n\alpha}{3\epsilon_0}.
+}
+它把微观分子极化率和宏观介电常数联系起来，是从物质微观响应走向连续介质电动力学的经典桥梁。真实晶体中局域场会依赖晶格结构、分子形状和频率；在强场、非线性、吸收或接近共振时，简单的 Lorentz 局域场模型需要修正。
+
+介质中的能量密度在一般非线性材料中应写成建立场的功：
+\eq{
+    u=\int_{\bm0}^{\bm E}\bm D(\bm E')\vdot\d\bm E'.
+}
+在线性介质中化为
+\eq{
+    u=\frac{1}{2}\bm E\vdot\bm D=\frac{1}{2}\epsilon E^2.
+}
+若介质可运动，电场会对介质产生力；能量法通常比逐个处理束缚电荷更有效。但在有介质时，力的局域表达牵涉材料内部的机械应力，必须明确哪些自由度属于电磁场，哪些属于物质。
+
+\section{Maxwell 应力张量与能量方法}
+
+静电力的局域表达可由 Maxwell 应力张量给出。在真空静电学中定义
+\eq{
+    T_{ij}=\epsilon_0\left(E_iE_j-\frac{1}{2}E^2\delta_{ij}\right).
+}
+利用
+\[
+    \curl\bm E=\bm0,\quad \div\bm E=\rho/\epsilon_0
+\]
+可验证
+\eq{
+    \partial_jT_{ij}=\rho E_i.
+}
+右边正是电荷密度受到的力密度。因此区域 $V$ 内所有电荷受到的总电场力为
+\eq{
+    F_i=\iiint_V\rho E_i\,\d[3]x
+    =\oiint_{\partial V}T_{ij}n_j\,\d S.
+}
+矢量形式为
+\eq{
+    \bm F=\oiint_{\partial V}\bm T\vdot\bm n\,\d S.
+}
+这里的积分面可以选在真空中，只要它包围目标物体而不穿过其它未知受力源。这个公式把力的计算从体电荷分布转化为包围面的电场分布，特别适合导体和介质问题。
+
+应力张量的物理含义可以从面元受力看出。给定法矢 $\bm n$，面元上传递的电磁牵引力密度为
+\eq{
+    \bm t=\bm T\vdot\bm n
+    =\epsilon_0\left[(\bm E\vdot\bm n)\bm E-\frac{1}{2}E^2\bm n\right].
+}
+第一项表现为沿电场线的张力，第二项表现为垂直于电场线的压力。对导体表面，外侧电场纯法向 $\bm E=E_n\bm n$，于是
+\eq{
+    \bm t=\frac{\epsilon_0}{2}E_n^2\bm n
+    =\frac{\sigma^2}{2\epsilon_0}\bm n.
+}
+这就是前一节由能量法得到的电压力。
+
+能量方法和应力张量方法是一致的。若某物体发生小位移 $\delta\bm a$，外部约束条件固定为自由电荷不变，则电场能变化满足
+\[
+    \delta U=-\bm F\vdot\delta\bm a.
+\]
+若固定的是导体电势，则必须把电源做功包括进去，使用 Legendre 变换后的势能。应力张量方法通常不需要显式区分电源做功，因为它直接积分局域场给出目标物体此刻受到的机械力；但在用能量导数求力时，固定 $Q$ 还是固定 $V$ 必须先说清楚。
+
+例如平行板电容器忽略边缘效应时，板间电场为 $E$。取一个紧贴上极板、位于真空中的小盒形 Gaussian 面。导体内侧无场，只有面向间隙的一面贡献应力。于是上板受到向下吸引力
+\eq{
+    \frac{F}{A}=\frac{\epsilon_0}{2}E^2.
+}
+代入 $E=Q/(\epsilon_0A)$ 或 $E=V/d$，分别得到固定电荷或固定电势描述下同一个瞬时力。
+
+对应力张量还可定义力矩。区域内电荷受到的总力矩为
+\eq{
+    \bm N=\iiint_V \bm x\cross(\rho\bm E)\,\d[3]x
+    =\oiint_{\partial V}\bm x\cross(\bm T\vdot\bm n)\,\d S.
+}
+这在讨论偶极子、介质颗粒或非对称导体在外场中的取向时很有用。例如理想偶极矩 $\bm p$ 在近似均匀外场中受到的力矩为
+\[
+    \bm N=\bm p\cross\bm E.
+\]
+
+在介质中使用应力张量要更谨慎。若积分面选在真空中，真空 Maxwell 应力张量总是可靠的，因为面上只有真空电磁场。若积分面穿过介质，必须同时考虑介质的机械应力；简单地把 $\epsilon_0$ 替换为 $\epsilon$ 只在某些线性均匀、边界处理清楚的情形下成立。现代观点通常把总能动量守恒作为基础：电磁场把动量传给物质，物质内部再通过弹性、压力等机械应力传递。静电学中我们常通过选择位于真空中的积分面，避免这些微观复杂性。
+
+总结来说，静电力有三种等价但侧重点不同的算法：直接积分 $\rho\bm E$ 适合已知电荷分布；能量法适合含有少数几何参数和明确约束的系统；Maxwell 应力张量适合已知边界附近电场、但不想显式求出所有感应电荷的系统。唯一性定理保证这些算法若使用同一物理边值问题，必然给出一致结果。
