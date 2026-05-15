@@ -339,8 +339,8 @@ Lorentz 力定律为 $\bm F=\dot{\bm p}=q(\bm E+\bm v\cross\bm B)$。
 
 \subsection{电磁感应}
 
-设闭合线圈的（最小）面积为 $A$，线圈正方向按照右手螺旋给出法矢 $\bm n$，则线圈的磁通量定义为 $\iint_A \bm B\vdot\d\bm S$。
-如果默认无散性 $\div\bm B=0$，则具有相同 $\partial A$ 的不同 $A$ 具有相同的磁通量，即磁通量无关 $A$ 的选择。
+设闭合线圈的曲面为 $A$，线圈正方向按照右手螺旋给出法矢 $\bm n$，则线圈的磁通量定义为 $\iint_A \bm B\vdot\d\bm S$。
+如果默认无散性 $\div\bm B=0$，则具有相同 $\partial A$ 的不同 $A$ 具有相同的磁通量，即磁通量只关于 $\partial A$ 的选择。
 设线圈固定不动，Faraday 定律为
 \eq{
     \oint_{\partial A} \bm E\vdot\d\bm x=-\dv{t}\iint_A \bm B\vdot\d\bm S \iff \curl\bm E=-\pdv{\bm B}{t}.
@@ -348,7 +348,7 @@ Lorentz 力定律为 $\bm F=\dot{\bm p}=q(\bm E+\bm v\cross\bm B)$。
 左边正是固定不动线圈的感生电动势，等于磁通量变化率的负值。
 这时，电场就不再保守。
 
-对一般的可运动面积 $A(t)$，设其速度场为 $\bm v$，则根据 Leibniz 积分求导法则可有
+对一般的可运动曲面 $A(t)$，设其速度场为 $\bm v$，则根据 Leibniz 积分求导法则可有
 \eq{
     \dv{t}\iint_{A} \bm{B} \vdot \d\bm S
     =\iint_{A} \left(\pdv{\bm{B}}{t}+(\div\bm B)\bm v\right) \vdot \d \bm S+\oint_{\partial A}\bm B\cross\bm v\vdot\d\bm x.
